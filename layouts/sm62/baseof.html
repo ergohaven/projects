@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>window.sm62ReducedMotion = matchMedia('(max-width:980px) and (prefers-reduced-motion: reduce)');</script>
+{{ if or hugo.IsServer (not site.Params.sm62FixedLocale) }}
 {{ $alternate := site.Params.sm62AlternateURL | default (printf "%ssm62/" site.Params.alternateBaseURL) }}
 {{ if hugo.IsServer }}{{ with index .Translations 0 }}{{ $alternate = .RelPermalink }}{{ else }}{{ $alternate = "" }}{{ end }}{{ end }}
 <script>
@@ -20,6 +21,7 @@
   if (url.href !== location.href) location.replace(url.href);
 })();
 </script>
+{{ end }}
 {{ $desktopScaleJS := resources.Get "js/sm62-desktop-scale-v01.js" | minify | fingerprint "sha256" }}
 <script src="{{ $desktopScaleJS.RelPermalink }}" integrity="{{ $desktopScaleJS.Data.Integrity }}"></script>
 {{ partial "product/sm62-hero-fonts.html" . }}

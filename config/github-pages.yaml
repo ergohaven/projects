@@ -3,6 +3,7 @@
 baseURL: https://ergohaven.github.io/projects/
 params:
   defaultLocaleBaseURL: https://ergohaven.github.io/projects/
+  sm62FixedLocale: true
 languages:
   en:
     params:

@@ -4,3 +4,4 @@ disableLanguages:
   - ru
 params:
   sm62AlternateURL: https://ergohaven.github.io/projects/ru/sm62/
+  sm62FixedLocale: true

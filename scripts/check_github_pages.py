@@ -59,6 +59,8 @@ def check(root, base_url, *, include_sm62=False):
         if slug or relative == prefix + "index.html":
             assert canonicals == [base_url + prefix + (slug or "phenom") + "/"], f"wrong canonical: {relative}"
         if slug:
+            if slug == "sm62":
+                assert not re.search(r"navigator\.languages|location\.replace\(", text), f"explicit SM62 locale redirects: {relative}"
             alternates = {a.get("hreflang"): a.get("href") for t, a in page.tags if t == "link" and a.get("rel") == "alternate"}
             english = "https://projects.eh.industries/sm62/" if slug == "sm62" and language == "ru" else base_url + slug + "/"
             assert alternates == {"en": english, "ru": base_url + "ru/" + slug + "/", "x-default": base_url + slug + "/"}, f"wrong hreflang: {relative}"
