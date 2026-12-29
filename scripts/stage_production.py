@@ -80,12 +80,12 @@ def pages_base(base_url: str) -> tuple[str, str]:
     return f"{parsed.scheme}://{parsed.netloc}{prefix}", prefix
 
 
-def stage_github_pages(source: Path, destination: Path, page: str, language: str, *, base_url: str) -> None:
+def stage_github_pages(source: Path, destination: Path, page: str, language: str, *, base_url: str, additional_pages=()) -> None:
     """Compose native multilingual output through the existing scoping owner."""
     base_url, prefix = pages_base(base_url)
     stage(source, destination, page, language, prefix=prefix,
-          sitemap_file=source / "en/sitemap.xml", excluded_dirs=("en", "ru"))
-    stage(source / "ru", destination / "ru", page, "ru", prefix=prefix + "ru/")
+          sitemap_file=source / "en/sitemap.xml", excluded_dirs=("en", "ru"), additional_pages=additional_pages)
+    stage(source / "ru", destination / "ru", page, "ru", prefix=prefix + "ru/", additional_pages=additional_pages)
     (destination / "en").mkdir()
     shutil.move(destination / "sitemap.xml", destination / "en/sitemap.xml")
     index = ET.Element(f"{{{SITEMAP_NS}}}sitemapindex")
@@ -108,11 +108,9 @@ def main() -> None:
     args = parser.parse_args()
     if args.github_pages != bool(args.pages_base_url):
         parser.error("--pages-base-url is required exactly when --github-pages is selected")
-    if args.github_pages and args.additional_page:
-        parser.error("--additional-page is supported only for domain-root staging")
     try:
         if args.github_pages:
-            stage_github_pages(args.source, args.destination, args.page, args.language, base_url=args.pages_base_url)
+            stage_github_pages(args.source, args.destination, args.page, args.language, base_url=args.pages_base_url, additional_pages=args.additional_page)
         else:
             stage(args.source, args.destination, args.page, args.language, additional_pages=args.additional_page)
     except (OSError, ValueError, ET.ParseError) as error:

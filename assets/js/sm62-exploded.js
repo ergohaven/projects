@@ -75,8 +75,8 @@ window.sm62CollapseRunway = root => {
   // The accepted contact bridge is the desktop default. Keep explicit
   // diagnostics and the previous raster player available for comparison.
   const layerMode = warmMode === 'layers' || (!warmMode && quality === null && legacyScheduler);
-  const layerRoot = '/prototypes/sm62-exploded-layers-v02/';
-  const contactRoot = '/prototypes/sm62-exploded-contact-v03/';
+  const layerRoot = track.dataset.layerRoot || '/prototypes/sm62-exploded-layers-v02/';
+  const contactRoot = track.dataset.contactRoot || '/prototypes/sm62-exploded-contact-v03/';
   const contactEnd = 14;
   let layerDeck = null, layerAssets = null, layerFailed = false, layerLoading = false;
   let layerStack, contactFrames, shownContact = -1;

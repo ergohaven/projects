@@ -23,13 +23,14 @@ class Page(HTMLParser):
         self.tags.append((tag, dict(attrs)))
 
 
-def check(root, base_url):
+def check(root, base_url, *, include_sm62=False):
     base_url, url_prefix = pages_base(base_url)
     origin = urlsplit(base_url).netloc
     root = root.resolve()
+    slugs = ("phenom", "sm62") if include_sm62 else ("phenom",)
     expected = {prefix + name for prefix in ("", "ru/")
-                for name in ("index.html", "404.html", "phenom/index.html")}
-    assert {str(p.relative_to(root)) for p in root.rglob("*.html")} == expected, "HTML inventory is not Phenom-only"
+                for name in ("index.html", "404.html", *(f"{slug}/index.html" for slug in slugs))}
+    assert {str(p.relative_to(root)) for p in root.rglob("*.html")} == expected, "unexpected HTML inventory"
     assert not any(p.is_symlink() for p in root.rglob("*")), "symlink in artifact"
     references = 0
 
@@ -54,11 +55,12 @@ def check(root, base_url):
         document = base_url + relative
         assert any(tag == "html" and attrs.get("lang") in (language, "ru-RU" if language == "ru" else "en-US") for tag, attrs in page.tags), f"wrong language: {relative}"
         canonicals = [a.get("href") for t, a in page.tags if t == "link" and a.get("rel") == "canonical"]
-        if relative.endswith("phenom/index.html") or relative == prefix + "index.html":
-            assert canonicals == [base_url + prefix + "phenom/"], f"wrong canonical: {relative}"
-        if relative.endswith("phenom/index.html"):
+        slug = next((name for name in slugs if relative == f"{prefix}{name}/index.html"), None)
+        if slug or relative == prefix + "index.html":
+            assert canonicals == [base_url + prefix + (slug or "phenom") + "/"], f"wrong canonical: {relative}"
+        if slug:
             alternates = {a.get("hreflang"): a.get("href") for t, a in page.tags if t == "link" and a.get("rel") == "alternate"}
-            assert alternates == {"en": base_url + "phenom/", "ru": base_url + "ru/phenom/", "x-default": base_url + "phenom/"}, f"wrong hreflang: {relative}"
+            assert alternates == {"en": base_url + slug + "/", "ru": base_url + "ru/" + slug + "/", "x-default": base_url + slug + "/"}, f"wrong hreflang: {relative}"
         if relative == prefix + "index.html":
             assert any(t == "meta" and a.get("http-equiv", "").lower() == "refresh" and
                        a.get("content", "").endswith("url=" + url_prefix + prefix + "phenom/")
@@ -89,7 +91,8 @@ def check(root, base_url):
                 local(url, base_url + str(path.relative_to(root)))
     for language, prefix in (("en", ""), ("ru", "ru/")):
         sitemap = ET.parse(root / language / "sitemap.xml")
-        assert [n.text for n in sitemap.findall("s:url/s:loc", NS)] == [base_url + prefix + "phenom/"], "unfiltered locale sitemap"
+        addresses = [n.text for n in sitemap.findall("s:url/s:loc", NS)]
+        assert sorted(addresses) == sorted(base_url + prefix + slug + "/" for slug in slugs), "unfiltered locale sitemap"
     index = ET.parse(root / "sitemap.xml")
     assert [n.text for n in index.findall("s:sitemap/s:loc", NS)] == [base_url + lang + "/sitemap.xml" for lang in ("en", "ru")], "wrong sitemap index"
     return references
@@ -99,12 +102,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--public", required=True, type=Path)
     parser.add_argument("--pages-base-url", required=True)
+    parser.add_argument("--include-sm62", action="store_true")
     args = parser.parse_args()
     try:
-        references = check(args.public, args.pages_base_url)
+        references = check(args.public, args.pages_base_url, include_sm62=args.include_sm62)
     except (AssertionError, OSError, ValueError, ET.ParseError) as error:
         parser.exit(1, f"Pages validation failed: {error}\n")
-    print(f"Pages OK: 6 HTML files, EN/RU canonicals/hreflang/redirects, filtered sitemaps, {references} local references and SRI")
+    print(f"Pages OK: EN/RU canonicals/hreflang/redirects, filtered sitemaps, {references} local references and SRI")
 
 
 if __name__ == "__main__":
