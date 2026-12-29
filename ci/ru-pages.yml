@@ -34,7 +34,7 @@ jobs:
                       and not any(x in ('.', '..', '.git') for x in p.parts)
                       and not any(ord(c) < 32 or c in '\\\x7f' for c in name), 'unsafe path')
               require(not name.lower().endswith('.html') or name in
-                      ('index.html', '404.html', 'phenom/index.html'), 'unexpected HTML')
+                      ('index.html', '404.html', 'phenom/index.html', 'sm62/index.html'), 'unexpected HTML')
           def sha(data):
               return hashlib.sha256(data).hexdigest()
           publication = json.loads(Path('publication.json').read_bytes())

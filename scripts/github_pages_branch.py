@@ -28,8 +28,8 @@ def safe_path(name):
             or any(p in ('.', '..', '.git') for p in path.parts)
             or any(ord(c) < 32 or c in '\\\x7f' for c in name)):
         raise ValueError('unsafe inventory path')
-    if name.lower().endswith('.html') and name not in ('index.html', '404.html', 'phenom/index.html'):
-        raise ValueError('unexpected HTML outside Phenom scope')
+    if name.lower().endswith('.html') and name not in ('index.html', '404.html', 'phenom/index.html', 'sm62/index.html'):
+        raise ValueError('unexpected HTML outside approved landing scope')
 
 
 class Git:

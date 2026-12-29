@@ -75,8 +75,12 @@ jobs:
         env:
           SOURCE_SHA: ${{ steps.source.outputs.sha }}
         run: |
+          extra=()
+          if [[ -f source/ci/sm62-production ]]; then
+            extra=(--additional-page sm62)
+          fi
           for locale in ru en; do
-            python3 trusted/scripts/stage_production.py --source "source/public/$locale" --destination "production/$locale" --page phenom --language "$locale"
+            python3 trusted/scripts/stage_production.py --source "source/public/$locale" --destination "production/$locale" --page phenom --language "$locale" "${extra[@]}"
           done
           python3 trusted/scripts/check_phenom_isolation.py --public production --canonical source/public
           python3 trusted/scripts/cloudflare_pages.py manifest --root production --source-sha "$SOURCE_SHA"
@@ -122,6 +126,9 @@ jobs:
           SOURCE_SHA: ${{ needs.build.outputs.source_sha }}
           WRANGLER_SEND_METRICS: 'false'
         run: |
+          if [[ -f production/en/sm62/index.html ]]; then
+            curl --fail --silent --show-error --max-time 20 --output /dev/null https://projects.eh.works/sm62/
+          fi
           python3 trusted/scripts/cloudflare_pages.py publish --root "$GITHUB_WORKSPACE/production" --source-sha "$SOURCE_SHA" --wrangler "$RUNNER_TEMP/cloudflare-cli/node_modules/.bin/wrangler" --locale en
 
   publish_ru:
