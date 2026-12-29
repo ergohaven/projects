@@ -1,0 +1,2569 @@
+{
+  "provenance": {
+    "keyboard.json": {
+      "url": "https://raw.githubusercontent.com/ergohaven/vial-qmk/8bd528239a8ae1bc0747af53a6f0ba5a32f63fbc/keyboards/ergohaven/sm62/keyboard.json",
+      "commit": "8bd528239a8ae1bc0747af53a6f0ba5a32f63fbc",
+      "sha256": "cffdcbdf3e9462dc45c03436fab3cd5663294d28cfca51d7043d5f703e117eb4"
+    },
+    "keymap.c": {
+      "url": "https://raw.githubusercontent.com/ergohaven/vial-qmk/8bd528239a8ae1bc0747af53a6f0ba5a32f63fbc/keyboards/ergohaven/sm62/keymaps/v1/keymap.c",
+      "commit": "8bd528239a8ae1bc0747af53a6f0ba5a32f63fbc",
+      "sha256": "c6b4048dcea0d6aa3f59c455426f4e63e6616989f14f110bfc754ba111ba8e79"
+    }
+  },
+  "legend_convention": "QMK physical keycodes; RU standard OS Cyrillic labels with Latin secondary legends. Transparent NAV assignments remain blank. hold/toggle indicate MO/TG, not additional keys.",
+  "halves": [
+    {
+      "side": "left",
+      "viewbox": "-3.9995 -6.2400 910.6794 637.4409",
+      "keys": [
+        {
+          "position": 0,
+          "matrix": "0,5",
+          "geometry": {
+            "matrix": [
+              0,
+              5
+            ],
+            "x": 1.2497,
+            "y": 0.439,
+            "label": "`",
+            "w": 1.0388,
+            "h": 1.0388,
+            "r": -9.0,
+            "rx": 1.2697,
+            "ry": 0.459
+          },
+          "x": 128.97,
+          "y": 47.9,
+          "w": 95.88,
+          "h": 95.88,
+          "cx": 176.91,
+          "cy": 95.84,
+          "r": -9.0,
+          "rx": 126.97,
+          "ry": 45.9,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_GRV",
+              "en": "`",
+              "ru": "Ё",
+              "secondary": "`",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_F1",
+              "en": "F1",
+              "ru": "F1",
+              "secondary": "",
+              "kind": "modifier"
+            }
+          }
+        },
+        {
+          "position": 1,
+          "matrix": "0,4",
+          "geometry": {
+            "matrix": [
+              0,
+              4
+            ],
+            "x": 2.4193,
+            "y": 0.159,
+            "label": "1",
+            "w": 1.0388,
+            "h": 1.0388
+          },
+          "x": 245.92999999999998,
+          "y": 19.9,
+          "w": 95.88,
+          "h": 95.88,
+          "cx": 293.87,
+          "cy": 67.84,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_1",
+              "en": "1",
+              "ru": "1",
+              "secondary": "",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_F2",
+              "en": "F2",
+              "ru": "F2",
+              "secondary": "",
+              "kind": "modifier"
+            }
+          }
+        },
+        {
+          "position": 2,
+          "matrix": "0,3",
+          "geometry": {
+            "matrix": [
+              0,
+              3
+            ],
+            "x": 3.4707,
+            "y": 0.0176,
+            "label": "2",
+            "w": 1.0388,
+            "h": 1.0388
+          },
+          "x": 351.07,
+          "y": 5.76,
+          "w": 95.88,
+          "h": 95.88,
+          "cx": 399.01,
+          "cy": 53.699999999999996,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_2",
+              "en": "2",
+              "ru": "2",
+              "secondary": "",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_F3",
+              "en": "F3",
+              "ru": "F3",
+              "secondary": "",
+              "kind": "modifier"
+            }
+          }
+        },
+        {
+          "position": 3,
+          "matrix": "0,2",
+          "geometry": {
+            "matrix": [
+              0,
+              2
+            ],
+            "x": 4.7516,
+            "y": 0.0176,
+            "label": "3",
+            "w": 1.0388,
+            "h": 1.0388
+          },
+          "x": 479.15999999999997,
+          "y": 5.76,
+          "w": 95.88,
+          "h": 95.88,
+          "cx": 527.0999999999999,
+          "cy": 53.699999999999996,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_3",
+              "en": "3",
+              "ru": "3",
+              "secondary": "",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_F4",
+              "en": "F4",
+              "ru": "F4",
+              "secondary": "",
+              "kind": "modifier"
+            }
+          }
+        },
+        {
+          "position": 4,
+          "matrix": "0,1",
+          "geometry": {
+            "matrix": [
+              0,
+              1
+            ],
+            "x": 5.8013,
+            "y": 0.1605,
+            "label": "4",
+            "w": 1.0388,
+            "h": 1.0388
+          },
+          "x": 584.13,
+          "y": 20.05,
+          "w": 95.88,
+          "h": 95.88,
+          "cx": 632.0699999999999,
+          "cy": 67.99,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_4",
+              "en": "4",
+              "ru": "4",
+              "secondary": "",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_F5",
+              "en": "F5",
+              "ru": "F5",
+              "secondary": "",
+              "kind": "modifier"
+            }
+          }
+        },
+        {
+          "position": 5,
+          "matrix": "0,0",
+          "geometry": {
+            "matrix": [
+              0,
+              0
+            ],
+            "x": 6.855,
+            "y": 0.3034,
+            "label": "5",
+            "w": 1.0388,
+            "h": 1.0388
+          },
+          "x": 689.5,
+          "y": 34.34,
+          "w": 95.88,
+          "h": 95.88,
+          "cx": 737.44,
+          "cy": 82.28,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_5",
+              "en": "5",
+              "ru": "5",
+              "secondary": "",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_F6",
+              "en": "F6",
+              "ru": "F6",
+              "secondary": "",
+              "kind": "modifier"
+            }
+          }
+        },
+        {
+          "position": 12,
+          "matrix": "0,6",
+          "geometry": {
+            "matrix": [
+              0,
+              6
+            ],
+            "x": 0.0445,
+            "y": 1.4656,
+            "label": "Print",
+            "w": 1.0388,
+            "h": 1.0388,
+            "r": -15.0,
+            "rx": 0.0645,
+            "ry": 1.4856
+          },
+          "x": 8.45,
+          "y": 150.56,
+          "w": 95.88,
+          "h": 95.88,
+          "cx": 56.39,
+          "cy": 198.5,
+          "r": -15.0,
+          "rx": 6.45,
+          "ry": 148.56,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_PSCR",
+              "en": "PrtSc",
+              "ru": "PrtSc",
+              "secondary": "",
+              "kind": "modifier"
+            },
+            "NAV": {
+              "keycode": "KC_VOLU",
+              "en": "Vol +",
+              "ru": "Vol +",
+              "secondary": "",
+              "kind": "modifier"
+            }
+          }
+        },
+        {
+          "position": 13,
+          "matrix": "1,5",
+          "geometry": {
+            "matrix": [
+              1,
+              5
+            ],
+            "x": 1.4249,
+            "y": 1.5116,
+            "label": "Esc",
+            "w": 1.0388,
+            "h": 1.0388,
+            "r": -9.0,
+            "rx": 1.4449,
+            "ry": 1.5316
+          },
+          "x": 146.49,
+          "y": 155.16,
+          "w": 95.88,
+          "h": 95.88,
+          "cx": 194.43,
+          "cy": 203.1,
+          "r": -9.0,
+          "rx": 144.49,
+          "ry": 153.16,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_ESC",
+              "en": "Esc",
+              "ru": "Esc",
+              "secondary": "",
+              "kind": "modifier"
+            },
+            "NAV": {
+              "keycode": "KC_MPRV",
+              "en": "⏮",
+              "ru": "⏮",
+              "secondary": "",
+              "kind": "normal"
+            }
+          }
+        },
+        {
+          "position": 14,
+          "matrix": "1,4",
+          "geometry": {
+            "matrix": [
+              1,
+              4
+            ],
+            "x": 2.9405,
+            "y": 1.2104,
+            "label": "Q",
+            "w": 1.0388,
+            "h": 1.0388
+          },
+          "x": 298.05,
+          "y": 125.03999999999999,
+          "w": 95.88,
+          "h": 95.88,
+          "cx": 345.99,
+          "cy": 172.98,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_Q",
+              "en": "Q",
+              "ru": "Й",
+              "secondary": "Q",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_TRNS",
+              "en": "",
+              "ru": "",
+              "secondary": "",
+              "kind": "inherited"
+            }
+          }
+        },
+        {
+          "position": 15,
+          "matrix": "1,3",
+          "geometry": {
+            "matrix": [
+              1,
+              3
+            ],
+            "x": 3.9919,
+            "y": 1.0659,
+            "label": "W",
+            "w": 1.0388,
+            "h": 1.0388
+          },
+          "x": 403.19,
+          "y": 110.59,
+          "w": 95.88,
+          "h": 95.88,
+          "cx": 451.13,
+          "cy": 158.53,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_W",
+              "en": "W",
+              "ru": "Ц",
+              "secondary": "W",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_UP",
+              "en": "↑",
+              "ru": "↑",
+              "secondary": "",
+              "kind": "normal"
+            }
+          }
+        },
+        {
+          "position": 16,
+          "matrix": "1,2",
+          "geometry": {
+            "matrix": [
+              1,
+              2
+            ],
+            "x": 5.0433,
+            "y": 1.2104,
+            "label": "E",
+            "w": 1.0388,
+            "h": 1.0388
+          },
+          "x": 508.33000000000004,
+          "y": 125.03999999999999,
+          "w": 95.88,
+          "h": 95.88,
+          "cx": 556.27,
+          "cy": 172.98,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_E",
+              "en": "E",
+              "ru": "У",
+              "secondary": "E",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_TRNS",
+              "en": "",
+              "ru": "",
+              "secondary": "",
+              "kind": "inherited"
+            }
+          }
+        },
+        {
+          "position": 17,
+          "matrix": "1,1",
+          "geometry": {
+            "matrix": [
+              1,
+              1
+            ],
+            "x": 6.0948,
+            "y": 1.3518,
+            "label": "R",
+            "w": 1.0388,
+            "h": 1.0388
+          },
+          "x": 613.48,
+          "y": 139.17999999999998,
+          "w": 95.88,
+          "h": 95.88,
+          "cx": 661.4200000000001,
+          "cy": 187.11999999999998,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_R",
+              "en": "R",
+              "ru": "К",
+              "secondary": "R",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_TRNS",
+              "en": "",
+              "ru": "",
+              "secondary": "",
+              "kind": "inherited"
+            }
+          }
+        },
+        {
+          "position": 18,
+          "matrix": "1,0",
+          "geometry": {
+            "matrix": [
+              1,
+              0
+            ],
+            "x": 7.1462,
+            "y": 1.3518,
+            "label": "T",
+            "w": 1.0388,
+            "h": 1.0388
+          },
+          "x": 718.62,
+          "y": 139.17999999999998,
+          "w": 95.88,
+          "h": 95.88,
+          "cx": 766.56,
+          "cy": 187.11999999999998,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_T",
+              "en": "T",
+              "ru": "Е",
+              "secondary": "T",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_BSPC",
+              "en": "⌫",
+              "ru": "⌫",
+              "secondary": "",
+              "kind": "normal"
+            }
+          }
+        },
+        {
+          "position": 26,
+          "matrix": "1,6",
+          "geometry": {
+            "matrix": [
+              1,
+              6
+            ],
+            "x": 0.3151,
+            "y": 2.4708,
+            "label": "Caps",
+            "w": 1.0388,
+            "h": 1.0388,
+            "r": -15.0,
+            "rx": 0.3351,
+            "ry": 2.4908
+          },
+          "x": 35.51,
+          "y": 251.08,
+          "w": 95.88,
+          "h": 95.88,
+          "cx": 83.44999999999999,
+          "cy": 299.02,
+          "r": -15.0,
+          "rx": 33.51,
+          "ry": 249.08,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_CAPS",
+              "en": "Caps",
+              "ru": "Caps",
+              "secondary": "",
+              "kind": "modifier"
+            },
+            "NAV": {
+              "keycode": "KC_VOLD",
+              "en": "Vol −",
+              "ru": "Vol −",
+              "secondary": "",
+              "kind": "modifier"
+            }
+          }
+        },
+        {
+          "position": 27,
+          "matrix": "2,5",
+          "geometry": {
+            "matrix": [
+              2,
+              5
+            ],
+            "x": 1.594,
+            "y": 2.5539,
+            "label": "Tab",
+            "w": 1.0388,
+            "h": 1.0388,
+            "r": -9.0,
+            "rx": 1.614,
+            "ry": 2.5739
+          },
+          "x": 163.4,
+          "y": 259.39,
+          "w": 95.88,
+          "h": 95.88,
+          "cx": 211.34,
+          "cy": 307.33000000000004,
+          "r": -9.0,
+          "rx": 161.4,
+          "ry": 257.39,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_TAB",
+              "en": "⇥",
+              "ru": "⇥",
+              "secondary": "",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_MNXT",
+              "en": "⏭",
+              "ru": "⏭",
+              "secondary": "",
+              "kind": "normal"
+            }
+          }
+        },
+        {
+          "position": 28,
+          "matrix": "2,4",
+          "geometry": {
+            "matrix": [
+              2,
+              4
+            ],
+            "x": 2.9405,
+            "y": 2.2618,
+            "label": "A",
+            "w": 1.0388,
+            "h": 1.0388
+          },
+          "x": 298.05,
+          "y": 230.18,
+          "w": 95.88,
+          "h": 95.88,
+          "cx": 345.99,
+          "cy": 278.12,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_A",
+              "en": "A",
+              "ru": "Ф",
+              "secondary": "A",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_LEFT",
+              "en": "←",
+              "ru": "←",
+              "secondary": "",
+              "kind": "normal"
+            }
+          }
+        },
+        {
+          "position": 29,
+          "matrix": "2,3",
+          "geometry": {
+            "matrix": [
+              2,
+              3
+            ],
+            "x": 3.9919,
+            "y": 2.1173,
+            "label": "S",
+            "w": 1.0388,
+            "h": 1.0388
+          },
+          "x": 403.19,
+          "y": 215.73000000000002,
+          "w": 95.88,
+          "h": 95.88,
+          "cx": 451.13,
+          "cy": 263.67,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_S",
+              "en": "S",
+              "ru": "Ы",
+              "secondary": "S",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_DOWN",
+              "en": "↓",
+              "ru": "↓",
+              "secondary": "",
+              "kind": "normal"
+            }
+          }
+        },
+        {
+          "position": 30,
+          "matrix": "2,2",
+          "geometry": {
+            "matrix": [
+              2,
+              2
+            ],
+            "x": 5.0433,
+            "y": 2.2618,
+            "label": "D",
+            "w": 1.0388,
+            "h": 1.0388
+          },
+          "x": 508.33000000000004,
+          "y": 230.18,
+          "w": 95.88,
+          "h": 95.88,
+          "cx": 556.27,
+          "cy": 278.12,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_D",
+              "en": "D",
+              "ru": "В",
+              "secondary": "D",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_RGHT",
+              "en": "→",
+              "ru": "→",
+              "secondary": "",
+              "kind": "normal"
+            }
+          }
+        },
+        {
+          "position": 31,
+          "matrix": "2,1",
+          "geometry": {
+            "matrix": [
+              2,
+              1
+            ],
+            "x": 6.0948,
+            "y": 2.4032,
+            "label": "F",
+            "w": 1.0388,
+            "h": 1.0388
+          },
+          "x": 613.48,
+          "y": 244.32,
+          "w": 95.88,
+          "h": 95.88,
+          "cx": 661.4200000000001,
+          "cy": 292.26,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_F",
+              "en": "F",
+              "ru": "А",
+              "secondary": "F",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_TRNS",
+              "en": "",
+              "ru": "",
+              "secondary": "",
+              "kind": "inherited"
+            }
+          }
+        },
+        {
+          "position": 32,
+          "matrix": "2,0",
+          "geometry": {
+            "matrix": [
+              2,
+              0
+            ],
+            "x": 7.1462,
+            "y": 2.4032,
+            "label": "G",
+            "w": 1.0388,
+            "h": 1.0388
+          },
+          "x": 718.62,
+          "y": 244.32,
+          "w": 95.88,
+          "h": 95.88,
+          "cx": 766.56,
+          "cy": 292.26,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_G",
+              "en": "G",
+              "ru": "П",
+              "secondary": "G",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_ENT",
+              "en": "↵",
+              "ru": "↵",
+              "secondary": "",
+              "kind": "normal"
+            }
+          }
+        },
+        {
+          "position": 40,
+          "matrix": "2,6",
+          "geometry": {
+            "matrix": [
+              2,
+              6
+            ],
+            "x": 0.5856,
+            "y": 3.4884,
+            "label": "Delete",
+            "w": 1.0388,
+            "h": 1.0388,
+            "r": -15.0,
+            "rx": 0.6056,
+            "ry": 3.5084
+          },
+          "x": 62.56,
+          "y": 352.84,
+          "w": 95.88,
+          "h": 95.88,
+          "cx": 110.5,
+          "cy": 400.78,
+          "r": -15.0,
+          "rx": 60.56,
+          "ry": 350.84,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_DEL",
+              "en": "Del",
+              "ru": "Del",
+              "secondary": "",
+              "kind": "modifier"
+            },
+            "NAV": {
+              "keycode": "KC_MUTE",
+              "en": "Mute",
+              "ru": "Mute",
+              "secondary": "",
+              "kind": "modifier"
+            }
+          }
+        },
+        {
+          "position": 41,
+          "matrix": "3,5",
+          "geometry": {
+            "matrix": [
+              3,
+              5
+            ],
+            "x": 1.7631,
+            "y": 3.596,
+            "label": "Shift",
+            "w": 1.0388,
+            "h": 1.0388,
+            "r": -9.0,
+            "rx": 1.7831,
+            "ry": 3.616
+          },
+          "x": 180.31,
+          "y": 363.6,
+          "w": 95.88,
+          "h": 95.88,
+          "cx": 228.25,
+          "cy": 411.54,
+          "r": -9.0,
+          "rx": 178.31,
+          "ry": 361.6,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_LSFT",
+              "en": "⇧",
+              "ru": "⇧",
+              "secondary": "",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_MPLY",
+              "en": "⏯",
+              "ru": "⏯",
+              "secondary": "",
+              "kind": "normal"
+            }
+          }
+        },
+        {
+          "position": 42,
+          "matrix": "3,4",
+          "geometry": {
+            "matrix": [
+              3,
+              4
+            ],
+            "x": 2.9405,
+            "y": 3.3132,
+            "label": "Z",
+            "w": 1.0388,
+            "h": 1.0388
+          },
+          "x": 298.05,
+          "y": 335.32,
+          "w": 95.88,
+          "h": 95.88,
+          "cx": 345.99,
+          "cy": 383.26,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_Z",
+              "en": "Z",
+              "ru": "Я",
+              "secondary": "Z",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_TRNS",
+              "en": "",
+              "ru": "",
+              "secondary": "",
+              "kind": "inherited"
+            }
+          }
+        },
+        {
+          "position": 43,
+          "matrix": "3,3",
+          "geometry": {
+            "matrix": [
+              3,
+              3
+            ],
+            "x": 3.9919,
+            "y": 3.1687,
+            "label": "X",
+            "w": 1.0388,
+            "h": 1.0388
+          },
+          "x": 403.19,
+          "y": 320.87,
+          "w": 95.88,
+          "h": 95.88,
+          "cx": 451.13,
+          "cy": 368.81,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_X",
+              "en": "X",
+              "ru": "Ч",
+              "secondary": "X",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_TRNS",
+              "en": "",
+              "ru": "",
+              "secondary": "",
+              "kind": "inherited"
+            }
+          }
+        },
+        {
+          "position": 44,
+          "matrix": "3,2",
+          "geometry": {
+            "matrix": [
+              3,
+              2
+            ],
+            "x": 5.0433,
+            "y": 3.3132,
+            "label": "C",
+            "w": 1.0388,
+            "h": 1.0388
+          },
+          "x": 508.33000000000004,
+          "y": 335.32,
+          "w": 95.88,
+          "h": 95.88,
+          "cx": 556.27,
+          "cy": 383.26,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_C",
+              "en": "C",
+              "ru": "С",
+              "secondary": "C",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_TRNS",
+              "en": "",
+              "ru": "",
+              "secondary": "",
+              "kind": "inherited"
+            }
+          }
+        },
+        {
+          "position": 45,
+          "matrix": "3,1",
+          "geometry": {
+            "matrix": [
+              3,
+              1
+            ],
+            "x": 6.0948,
+            "y": 3.4546,
+            "label": "V",
+            "w": 1.0388,
+            "h": 1.0388
+          },
+          "x": 613.48,
+          "y": 349.46000000000004,
+          "w": 95.88,
+          "h": 95.88,
+          "cx": 661.4200000000001,
+          "cy": 397.40000000000003,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_V",
+              "en": "V",
+              "ru": "М",
+              "secondary": "V",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_TRNS",
+              "en": "",
+              "ru": "",
+              "secondary": "",
+              "kind": "inherited"
+            }
+          }
+        },
+        {
+          "position": 46,
+          "matrix": "3,0",
+          "geometry": {
+            "matrix": [
+              3,
+              0
+            ],
+            "x": 7.1462,
+            "y": 3.4546,
+            "label": "B",
+            "w": 1.0388,
+            "h": 1.0388
+          },
+          "x": 718.62,
+          "y": 349.46000000000004,
+          "w": 95.88,
+          "h": 95.88,
+          "cx": 766.56,
+          "cy": 397.40000000000003,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_B",
+              "en": "B",
+              "ru": "И",
+              "secondary": "B",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_TRNS",
+              "en": "",
+              "ru": "",
+              "secondary": "",
+              "kind": "inherited"
+            }
+          }
+        },
+        {
+          "position": 54,
+          "matrix": "4,3",
+          "geometry": {
+            "matrix": [
+              4,
+              3
+            ],
+            "x": 4.4777,
+            "y": 4.7915,
+            "label": "Alt",
+            "w": 1.0388,
+            "h": 1.0388,
+            "r": -10.0,
+            "rx": 4.4977,
+            "ry": 4.8115
+          },
+          "x": 451.77,
+          "y": 483.15000000000003,
+          "w": 95.88,
+          "h": 95.88,
+          "cx": 499.71,
+          "cy": 531.09,
+          "r": -10.0,
+          "rx": 449.77,
+          "ry": 481.15,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_LALT",
+              "en": "Alt",
+              "ru": "Alt",
+              "secondary": "",
+              "kind": "modifier"
+            },
+            "NAV": {
+              "keycode": "KC_TRNS",
+              "en": "",
+              "ru": "",
+              "secondary": "",
+              "kind": "inherited"
+            }
+          }
+        },
+        {
+          "position": 55,
+          "matrix": "4,2",
+          "geometry": {
+            "matrix": [
+              4,
+              2
+            ],
+            "x": 5.6551,
+            "y": 4.6286,
+            "label": "Ctrl",
+            "w": 1.0388,
+            "h": 1.0388
+          },
+          "x": 569.51,
+          "y": 466.85999999999996,
+          "w": 95.88,
+          "h": 95.88,
+          "cx": 617.45,
+          "cy": 514.8,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_LCTL",
+              "en": "Ctrl",
+              "ru": "Ctrl",
+              "secondary": "",
+              "kind": "modifier"
+            },
+            "NAV": {
+              "keycode": "KC_TRNS",
+              "en": "",
+              "ru": "",
+              "secondary": "",
+              "kind": "inherited"
+            }
+          }
+        },
+        {
+          "position": 56,
+          "matrix": "4,1",
+          "geometry": {
+            "matrix": [
+              4,
+              1
+            ],
+            "x": 6.8468,
+            "y": 4.6612,
+            "label": "Space",
+            "w": 1.0388,
+            "h": 1.0388,
+            "r": 10.0,
+            "rx": 6.8668,
+            "ry": 4.6812
+          },
+          "x": 688.68,
+          "y": 470.12,
+          "w": 95.88,
+          "h": 95.88,
+          "cx": 736.6199999999999,
+          "cy": 518.06,
+          "r": 10.0,
+          "rx": 686.68,
+          "ry": 468.11999999999995,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_SPC",
+              "en": "␣",
+              "ru": "␣",
+              "secondary": "",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_TRNS",
+              "en": "",
+              "ru": "",
+              "secondary": "",
+              "kind": "inherited"
+            }
+          }
+        },
+        {
+          "position": 57,
+          "matrix": "4,0",
+          "geometry": {
+            "matrix": [
+              4,
+              0
+            ],
+            "x": 8.0026,
+            "y": 4.9062,
+            "label": "NAV",
+            "w": 1.0388,
+            "h": 1.0388,
+            "r": 20.0,
+            "rx": 8.0226,
+            "ry": 4.9262
+          },
+          "x": 804.2599999999999,
+          "y": 494.62,
+          "w": 95.88,
+          "h": 95.88,
+          "cx": 852.1999999999998,
+          "cy": 542.56,
+          "r": 20.0,
+          "rx": 802.2600000000001,
+          "ry": 492.61999999999995,
+          "layers": {
+            "MAIN": {
+              "keycode": "MO(NAV)",
+              "en": "Nav",
+              "ru": "Nav",
+              "secondary": "hold",
+              "kind": "layer"
+            },
+            "NAV": {
+              "keycode": "TG(NAV)",
+              "en": "Nav",
+              "ru": "Nav",
+              "secondary": "toggle",
+              "kind": "layer"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "side": "right",
+      "viewbox": "1292.4366 -6.3100 913.3107 636.4442",
+      "keys": [
+        {
+          "position": 6,
+          "matrix": "5,0",
+          "geometry": {
+            "matrix": [
+              5,
+              0
+            ],
+            "x": 14.188,
+            "y": 0.1353,
+            "label": "6",
+            "w": 1.0414,
+            "h": 1.0414
+          },
+          "x": 1422.8,
+          "y": 17.53,
+          "w": 96.14000000000001,
+          "h": 96.14000000000001,
+          "cx": 1470.87,
+          "cy": 65.60000000000001,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_6",
+              "en": "6",
+              "ru": "6",
+              "secondary": "",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_F7",
+              "en": "F7",
+              "ru": "F7",
+              "secondary": "",
+              "kind": "modifier"
+            }
+          }
+        },
+        {
+          "position": 7,
+          "matrix": "5,1",
+          "geometry": {
+            "matrix": [
+              5,
+              1
+            ],
+            "x": 15.2336,
+            "y": 0.0169,
+            "label": "7",
+            "w": 1.0414,
+            "h": 1.0414
+          },
+          "x": 1527.36,
+          "y": 5.6899999999999995,
+          "w": 96.14000000000001,
+          "h": 96.14000000000001,
+          "cx": 1575.4299999999998,
+          "cy": 53.760000000000005,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_7",
+              "en": "7",
+              "ru": "7",
+              "secondary": "",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_F8",
+              "en": "F8",
+              "ru": "F8",
+              "secondary": "",
+              "kind": "modifier"
+            }
+          }
+        },
+        {
+          "position": 8,
+          "matrix": "5,2",
+          "geometry": {
+            "matrix": [
+              5,
+              2
+            ],
+            "x": 16.2791,
+            "y": 0.0169,
+            "label": "8",
+            "w": 1.0414,
+            "h": 1.0414
+          },
+          "x": 1631.9099999999999,
+          "y": 5.6899999999999995,
+          "w": 96.14000000000001,
+          "h": 96.14000000000001,
+          "cx": 1679.9799999999998,
+          "cy": 53.760000000000005,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_8",
+              "en": "8",
+              "ru": "8",
+              "secondary": "",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_F9",
+              "en": "F9",
+              "ru": "F9",
+              "secondary": "",
+              "kind": "modifier"
+            }
+          }
+        },
+        {
+          "position": 9,
+          "matrix": "5,3",
+          "geometry": {
+            "matrix": [
+              5,
+              3
+            ],
+            "x": 17.4676,
+            "y": 0.1353,
+            "label": "9",
+            "w": 1.0414,
+            "h": 1.0414
+          },
+          "x": 1750.76,
+          "y": 17.53,
+          "w": 96.14000000000001,
+          "h": 96.14000000000001,
+          "cx": 1798.83,
+          "cy": 65.60000000000001,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_9",
+              "en": "9",
+              "ru": "9",
+              "secondary": "",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_F10",
+              "en": "F10",
+              "ru": "F10",
+              "secondary": "",
+              "kind": "modifier"
+            }
+          }
+        },
+        {
+          "position": 10,
+          "matrix": "5,4",
+          "geometry": {
+            "matrix": [
+              5,
+              4
+            ],
+            "x": 18.5212,
+            "y": 0.2823,
+            "label": "0",
+            "w": 1.0414,
+            "h": 1.0414
+          },
+          "x": 1856.1200000000001,
+          "y": 32.230000000000004,
+          "w": 96.14000000000001,
+          "h": 96.14000000000001,
+          "cx": 1904.19,
+          "cy": 80.30000000000001,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_0",
+              "en": "0",
+              "ru": "0",
+              "secondary": "",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_F11",
+              "en": "F11",
+              "ru": "F11",
+              "secondary": "",
+              "kind": "modifier"
+            }
+          }
+        },
+        {
+          "position": 11,
+          "matrix": "5,5",
+          "geometry": {
+            "matrix": [
+              5,
+              5
+            ],
+            "x": 19.7267,
+            "y": 0.3061,
+            "label": "-",
+            "w": 1.0414,
+            "h": 1.0414,
+            "r": 9.0,
+            "rx": 19.7467,
+            "ry": 0.3261
+          },
+          "x": 1976.67,
+          "y": 34.61,
+          "w": 96.14000000000001,
+          "h": 96.14000000000001,
+          "cx": 2024.74,
+          "cy": 82.68,
+          "r": 9.0,
+          "rx": 1974.67,
+          "ry": 32.61,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_MINS",
+              "en": "−",
+              "ru": "−",
+              "secondary": "",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_F12",
+              "en": "F12",
+              "ru": "F12",
+              "secondary": "",
+              "kind": "modifier"
+            }
+          }
+        },
+        {
+          "position": 19,
+          "matrix": "6,0",
+          "geometry": {
+            "matrix": [
+              6,
+              0
+            ],
+            "x": 13.8118,
+            "y": 1.3358,
+            "label": "Y",
+            "w": 1.0414,
+            "h": 1.0414
+          },
+          "x": 1385.18,
+          "y": 137.58,
+          "w": 96.14000000000001,
+          "h": 96.14000000000001,
+          "cx": 1433.25,
+          "cy": 185.65000000000003,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_Y",
+              "en": "Y",
+              "ru": "Н",
+              "secondary": "Y",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_CAPS",
+              "en": "Caps",
+              "ru": "Caps",
+              "secondary": "",
+              "kind": "modifier"
+            }
+          }
+        },
+        {
+          "position": 20,
+          "matrix": "6,1",
+          "geometry": {
+            "matrix": [
+              6,
+              1
+            ],
+            "x": 14.866,
+            "y": 1.1869,
+            "label": "U",
+            "w": 1.0414,
+            "h": 1.0414
+          },
+          "x": 1490.6,
+          "y": 122.69000000000001,
+          "w": 96.14000000000001,
+          "h": 96.14000000000001,
+          "cx": 1538.6699999999998,
+          "cy": 170.76000000000002,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_U",
+              "en": "U",
+              "ru": "Г",
+              "secondary": "U",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_INS",
+              "en": "Ins",
+              "ru": "Ins",
+              "secondary": "",
+              "kind": "modifier"
+            }
+          }
+        },
+        {
+          "position": 21,
+          "matrix": "6,2",
+          "geometry": {
+            "matrix": [
+              6,
+              2
+            ],
+            "x": 15.9201,
+            "y": 1.0751,
+            "label": "I",
+            "w": 1.0414,
+            "h": 1.0414
+          },
+          "x": 1596.01,
+          "y": 111.50999999999999,
+          "w": 96.14000000000001,
+          "h": 96.14000000000001,
+          "cx": 1644.08,
+          "cy": 159.57999999999998,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_I",
+              "en": "I",
+              "ru": "Ш",
+              "secondary": "I",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_HOME",
+              "en": "Home",
+              "ru": "Home",
+              "secondary": "",
+              "kind": "modifier"
+            }
+          }
+        },
+        {
+          "position": 22,
+          "matrix": "6,3",
+          "geometry": {
+            "matrix": [
+              6,
+              3
+            ],
+            "x": 16.9715,
+            "y": 1.1686,
+            "label": "O",
+            "w": 1.0414,
+            "h": 1.0414
+          },
+          "x": 1701.1499999999999,
+          "y": 120.86000000000001,
+          "w": 96.14000000000001,
+          "h": 96.14000000000001,
+          "cx": 1749.2199999999998,
+          "cy": 168.93,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_O",
+              "en": "O",
+              "ru": "Щ",
+              "secondary": "O",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_PGUP",
+              "en": "PgUp",
+              "ru": "PgUp",
+              "secondary": "",
+              "kind": "modifier"
+            }
+          }
+        },
+        {
+          "position": 23,
+          "matrix": "6,4",
+          "geometry": {
+            "matrix": [
+              6,
+              4
+            ],
+            "x": 18.0285,
+            "y": 1.336,
+            "label": "P",
+            "w": 1.0414,
+            "h": 1.0414
+          },
+          "x": 1806.8500000000001,
+          "y": 137.6,
+          "w": 96.14000000000001,
+          "h": 96.14000000000001,
+          "cx": 1854.92,
+          "cy": 185.67000000000002,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_P",
+              "en": "P",
+              "ru": "З",
+              "secondary": "P",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_TRNS",
+              "en": "",
+              "ru": "",
+              "secondary": "",
+              "kind": "inherited"
+            }
+          }
+        },
+        {
+          "position": 24,
+          "matrix": "6,5",
+          "geometry": {
+            "matrix": [
+              6,
+              5
+            ],
+            "x": 19.5603,
+            "y": 1.3417,
+            "label": "[",
+            "w": 1.0414,
+            "h": 1.0414,
+            "r": 9.0,
+            "rx": 19.5803,
+            "ry": 1.3617
+          },
+          "x": 1960.0300000000002,
+          "y": 138.17,
+          "w": 96.14000000000001,
+          "h": 96.14000000000001,
+          "cx": 2008.1000000000001,
+          "cy": 186.24,
+          "r": 9.0,
+          "rx": 1958.0300000000002,
+          "ry": 136.17,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_LBRC",
+              "en": "[",
+              "ru": "Х",
+              "secondary": "[",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_TRNS",
+              "en": "",
+              "ru": "",
+              "secondary": "",
+              "kind": "inherited"
+            }
+          }
+        },
+        {
+          "position": 25,
+          "matrix": "5,6",
+          "geometry": {
+            "matrix": [
+              5,
+              6
+            ],
+            "x": 20.9657,
+            "y": 1.1946,
+            "label": "=",
+            "w": 1.0414,
+            "h": 1.0414,
+            "r": 15.0,
+            "rx": 20.9857,
+            "ry": 1.2146
+          },
+          "x": 2100.5699999999997,
+          "y": 123.46000000000001,
+          "w": 96.14000000000001,
+          "h": 96.14000000000001,
+          "cx": 2148.64,
+          "cy": 171.53000000000003,
+          "r": 15.0,
+          "rx": 2098.57,
+          "ry": 121.46,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_EQL",
+              "en": "=",
+              "ru": "=",
+              "secondary": "",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_TRNS",
+              "en": "",
+              "ru": "",
+              "secondary": "",
+              "kind": "inherited"
+            }
+          }
+        },
+        {
+          "position": 33,
+          "matrix": "7,0",
+          "geometry": {
+            "matrix": [
+              7,
+              0
+            ],
+            "x": 13.8118,
+            "y": 2.39,
+            "label": "H",
+            "w": 1.0414,
+            "h": 1.0414
+          },
+          "x": 1385.18,
+          "y": 243.0,
+          "w": 96.14000000000001,
+          "h": 96.14000000000001,
+          "cx": 1433.25,
+          "cy": 291.07,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_H",
+              "en": "H",
+              "ru": "Р",
+              "secondary": "H",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "CW_TOGG",
+              "en": "Caps",
+              "ru": "Caps",
+              "secondary": "word",
+              "kind": "modifier"
+            }
+          }
+        },
+        {
+          "position": 34,
+          "matrix": "7,1",
+          "geometry": {
+            "matrix": [
+              7,
+              1
+            ],
+            "x": 14.866,
+            "y": 2.2411,
+            "label": "J",
+            "w": 1.0414,
+            "h": 1.0414
+          },
+          "x": 1490.6,
+          "y": 228.10999999999999,
+          "w": 96.14000000000001,
+          "h": 96.14000000000001,
+          "cx": 1538.6699999999998,
+          "cy": 276.18,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_J",
+              "en": "J",
+              "ru": "О",
+              "secondary": "J",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_DEL",
+              "en": "Del",
+              "ru": "Del",
+              "secondary": "",
+              "kind": "modifier"
+            }
+          }
+        },
+        {
+          "position": 35,
+          "matrix": "7,2",
+          "geometry": {
+            "matrix": [
+              7,
+              2
+            ],
+            "x": 15.9201,
+            "y": 2.1292,
+            "label": "K",
+            "w": 1.0414,
+            "h": 1.0414
+          },
+          "x": 1596.01,
+          "y": 216.92,
+          "w": 96.14000000000001,
+          "h": 96.14000000000001,
+          "cx": 1644.08,
+          "cy": 264.99,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_K",
+              "en": "K",
+              "ru": "Л",
+              "secondary": "K",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_END",
+              "en": "End",
+              "ru": "End",
+              "secondary": "",
+              "kind": "modifier"
+            }
+          }
+        },
+        {
+          "position": 36,
+          "matrix": "7,3",
+          "geometry": {
+            "matrix": [
+              7,
+              3
+            ],
+            "x": 16.9715,
+            "y": 2.2229,
+            "label": "L",
+            "w": 1.0414,
+            "h": 1.0414
+          },
+          "x": 1701.1499999999999,
+          "y": 226.29000000000002,
+          "w": 96.14000000000001,
+          "h": 96.14000000000001,
+          "cx": 1749.2199999999998,
+          "cy": 274.36,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_L",
+              "en": "L",
+              "ru": "Д",
+              "secondary": "L",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_PGDN",
+              "en": "PgDn",
+              "ru": "PgDn",
+              "secondary": "",
+              "kind": "modifier"
+            }
+          }
+        },
+        {
+          "position": 37,
+          "matrix": "7,4",
+          "geometry": {
+            "matrix": [
+              7,
+              4
+            ],
+            "x": 18.0285,
+            "y": 2.3902,
+            "label": ";",
+            "w": 1.0414,
+            "h": 1.0414
+          },
+          "x": 1806.8500000000001,
+          "y": 243.02,
+          "w": 96.14000000000001,
+          "h": 96.14000000000001,
+          "cx": 1854.92,
+          "cy": 291.09000000000003,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_SCLN",
+              "en": ";",
+              "ru": "Ж",
+              "secondary": ";",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_TRNS",
+              "en": "",
+              "ru": "",
+              "secondary": "",
+              "kind": "inherited"
+            }
+          }
+        },
+        {
+          "position": 38,
+          "matrix": "7,5",
+          "geometry": {
+            "matrix": [
+              7,
+              5
+            ],
+            "x": 19.3915,
+            "y": 2.387,
+            "label": "'",
+            "w": 1.0414,
+            "h": 1.0414,
+            "r": 9.0,
+            "rx": 19.4115,
+            "ry": 2.407
+          },
+          "x": 1943.15,
+          "y": 242.7,
+          "w": 96.14000000000001,
+          "h": 96.14000000000001,
+          "cx": 1991.22,
+          "cy": 290.77,
+          "r": 9.0,
+          "rx": 1941.15,
+          "ry": 240.7,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_QUOT",
+              "en": "'",
+              "ru": "Э",
+              "secondary": "'",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_TRNS",
+              "en": "",
+              "ru": "",
+              "secondary": "",
+              "kind": "inherited"
+            }
+          }
+        },
+        {
+          "position": 39,
+          "matrix": "6,6",
+          "geometry": {
+            "matrix": [
+              6,
+              6
+            ],
+            "x": 20.6945,
+            "y": 2.2025,
+            "label": "]",
+            "w": 1.0414,
+            "h": 1.0414,
+            "r": 15.0,
+            "rx": 20.7145,
+            "ry": 2.2225
+          },
+          "x": 2073.4500000000003,
+          "y": 224.25,
+          "w": 96.14000000000001,
+          "h": 96.14000000000001,
+          "cx": 2121.5200000000004,
+          "cy": 272.32,
+          "r": 15.0,
+          "rx": 2071.4500000000003,
+          "ry": 222.25,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_RBRC",
+              "en": "]",
+              "ru": "Ъ",
+              "secondary": "]",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_TRNS",
+              "en": "",
+              "ru": "",
+              "secondary": "",
+              "kind": "inherited"
+            }
+          }
+        },
+        {
+          "position": 47,
+          "matrix": "8,0",
+          "geometry": {
+            "matrix": [
+              8,
+              0
+            ],
+            "x": 13.8118,
+            "y": 3.4441,
+            "label": "N",
+            "w": 1.0414,
+            "h": 1.0414
+          },
+          "x": 1385.18,
+          "y": 348.41,
+          "w": 96.14000000000001,
+          "h": 96.14000000000001,
+          "cx": 1433.25,
+          "cy": 396.48,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_N",
+              "en": "N",
+              "ru": "Т",
+              "secondary": "N",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_TRNS",
+              "en": "",
+              "ru": "",
+              "secondary": "",
+              "kind": "inherited"
+            }
+          }
+        },
+        {
+          "position": 48,
+          "matrix": "8,1",
+          "geometry": {
+            "matrix": [
+              8,
+              1
+            ],
+            "x": 14.866,
+            "y": 3.2953,
+            "label": "M",
+            "w": 1.0414,
+            "h": 1.0414
+          },
+          "x": 1490.6,
+          "y": 333.53000000000003,
+          "w": 96.14000000000001,
+          "h": 96.14000000000001,
+          "cx": 1538.6699999999998,
+          "cy": 381.6,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_M",
+              "en": "M",
+              "ru": "Ь",
+              "secondary": "M",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_TRNS",
+              "en": "",
+              "ru": "",
+              "secondary": "",
+              "kind": "inherited"
+            }
+          }
+        },
+        {
+          "position": 49,
+          "matrix": "8,2",
+          "geometry": {
+            "matrix": [
+              8,
+              2
+            ],
+            "x": 15.9201,
+            "y": 3.1834,
+            "label": ",",
+            "w": 1.0414,
+            "h": 1.0414
+          },
+          "x": 1596.01,
+          "y": 322.34,
+          "w": 96.14000000000001,
+          "h": 96.14000000000001,
+          "cx": 1644.08,
+          "cy": 370.40999999999997,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_COMM",
+              "en": ",",
+              "ru": "Б",
+              "secondary": ",",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_TRNS",
+              "en": "",
+              "ru": "",
+              "secondary": "",
+              "kind": "inherited"
+            }
+          }
+        },
+        {
+          "position": 50,
+          "matrix": "8,3",
+          "geometry": {
+            "matrix": [
+              8,
+              3
+            ],
+            "x": 16.9715,
+            "y": 3.277,
+            "label": ".",
+            "w": 1.0414,
+            "h": 1.0414
+          },
+          "x": 1701.1499999999999,
+          "y": 331.7,
+          "w": 96.14000000000001,
+          "h": 96.14000000000001,
+          "cx": 1749.2199999999998,
+          "cy": 379.77,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_DOT",
+              "en": ".",
+              "ru": "Ю",
+              "secondary": ".",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_TRNS",
+              "en": "",
+              "ru": "",
+              "secondary": "",
+              "kind": "inherited"
+            }
+          }
+        },
+        {
+          "position": 51,
+          "matrix": "8,4",
+          "geometry": {
+            "matrix": [
+              8,
+              4
+            ],
+            "x": 18.0285,
+            "y": 3.4444,
+            "label": "/",
+            "w": 1.0414,
+            "h": 1.0414
+          },
+          "x": 1806.8500000000001,
+          "y": 348.44,
+          "w": 96.14000000000001,
+          "h": 96.14000000000001,
+          "cx": 1854.92,
+          "cy": 396.51,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_SLSH",
+              "en": "/",
+              "ru": "/",
+              "secondary": "",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_TRNS",
+              "en": "",
+              "ru": "",
+              "secondary": "",
+              "kind": "inherited"
+            }
+          }
+        },
+        {
+          "position": 52,
+          "matrix": "8,5",
+          "geometry": {
+            "matrix": [
+              8,
+              5
+            ],
+            "x": 19.2212,
+            "y": 3.4316,
+            "label": "Shift",
+            "w": 1.0414,
+            "h": 1.0414,
+            "r": 9.0,
+            "rx": 19.2412,
+            "ry": 3.4516
+          },
+          "x": 1926.12,
+          "y": 347.16,
+          "w": 96.14000000000001,
+          "h": 96.14000000000001,
+          "cx": 1974.1899999999998,
+          "cy": 395.23,
+          "r": 9.0,
+          "rx": 1924.12,
+          "ry": 345.16,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_RSFT",
+              "en": "⇧",
+              "ru": "⇧",
+              "secondary": "",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_TRNS",
+              "en": "",
+              "ru": "",
+              "secondary": "",
+              "kind": "inherited"
+            }
+          }
+        },
+        {
+          "position": 53,
+          "matrix": "7,6",
+          "geometry": {
+            "matrix": [
+              7,
+              6
+            ],
+            "x": 20.4232,
+            "y": 3.2227,
+            "label": "\\",
+            "w": 1.0414,
+            "h": 1.0414,
+            "r": 15.0,
+            "rx": 20.4432,
+            "ry": 3.2427
+          },
+          "x": 2046.3200000000002,
+          "y": 326.27000000000004,
+          "w": 96.14000000000001,
+          "h": 96.14000000000001,
+          "cx": 2094.3900000000003,
+          "cy": 374.34000000000003,
+          "r": 15.0,
+          "rx": 2044.3200000000002,
+          "ry": 324.27000000000004,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_BSLS",
+              "en": "\\",
+              "ru": "\\",
+              "secondary": "",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_TRNS",
+              "en": "",
+              "ru": "",
+              "secondary": "",
+              "kind": "inherited"
+            }
+          }
+        },
+        {
+          "position": 58,
+          "matrix": "9,0",
+          "geometry": {
+            "matrix": [
+              9,
+              0
+            ],
+            "x": 13.01,
+            "y": 5.2347,
+            "label": "Backspace",
+            "w": 1.0414,
+            "h": 1.0414,
+            "r": -20.0,
+            "rx": 13.03,
+            "ry": 5.2547
+          },
+          "x": 1305.0,
+          "y": 527.47,
+          "w": 96.14000000000001,
+          "h": 96.14000000000001,
+          "cx": 1353.07,
+          "cy": 575.5400000000001,
+          "r": -20.0,
+          "rx": 1303.0,
+          "ry": 525.47,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_BSPC",
+              "en": "⌫",
+              "ru": "⌫",
+              "secondary": "",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "TG(NAV)",
+              "en": "Nav",
+              "ru": "Nav",
+              "secondary": "toggle",
+              "kind": "layer"
+            }
+          }
+        },
+        {
+          "position": 59,
+          "matrix": "9,1",
+          "geometry": {
+            "matrix": [
+              9,
+              1
+            ],
+            "x": 14.1289,
+            "y": 4.8229,
+            "label": "Enter",
+            "w": 1.0414,
+            "h": 1.0414,
+            "r": -10.0,
+            "rx": 14.1489,
+            "ry": 4.8429
+          },
+          "x": 1416.8899999999999,
+          "y": 486.28999999999996,
+          "w": 96.14000000000001,
+          "h": 96.14000000000001,
+          "cx": 1464.9599999999998,
+          "cy": 534.36,
+          "r": -10.0,
+          "rx": 1414.8899999999999,
+          "ry": 484.29,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_ENT",
+              "en": "↵",
+              "ru": "↵",
+              "secondary": "",
+              "kind": "normal"
+            },
+            "NAV": {
+              "keycode": "KC_TRNS",
+              "en": "",
+              "ru": "",
+              "secondary": "",
+              "kind": "inherited"
+            }
+          }
+        },
+        {
+          "position": 60,
+          "matrix": "9,2",
+          "geometry": {
+            "matrix": [
+              9,
+              2
+            ],
+            "x": 15.3069,
+            "y": 4.6208,
+            "label": "Win",
+            "w": 1.0414,
+            "h": 1.0414
+          },
+          "x": 1534.69,
+          "y": 466.08,
+          "w": 96.14000000000001,
+          "h": 96.14000000000001,
+          "cx": 1582.76,
+          "cy": 514.15,
+          "r": 0,
+          "rx": 0,
+          "ry": 0,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_LGUI",
+              "en": "Super",
+              "ru": "Super",
+              "secondary": "",
+              "kind": "modifier"
+            },
+            "NAV": {
+              "keycode": "KC_TRNS",
+              "en": "",
+              "ru": "",
+              "secondary": "",
+              "kind": "inherited"
+            }
+          }
+        },
+        {
+          "position": 61,
+          "matrix": "9,3",
+          "geometry": {
+            "matrix": [
+              9,
+              3
+            ],
+            "x": 16.5054,
+            "y": 4.6128,
+            "label": "Alt",
+            "w": 1.0414,
+            "h": 1.0414,
+            "r": 10.0,
+            "rx": 16.5254,
+            "ry": 4.6328
+          },
+          "x": 1654.5400000000002,
+          "y": 465.28,
+          "w": 96.14000000000001,
+          "h": 96.14000000000001,
+          "cx": 1702.6100000000001,
+          "cy": 513.35,
+          "r": 10.0,
+          "rx": 1652.5400000000002,
+          "ry": 463.28,
+          "layers": {
+            "MAIN": {
+              "keycode": "KC_RALT",
+              "en": "Alt",
+              "ru": "Alt",
+              "secondary": "",
+              "kind": "modifier"
+            },
+            "NAV": {
+              "keycode": "KC_TRNS",
+              "en": "",
+              "ru": "",
+              "secondary": "",
+              "kind": "inherited"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

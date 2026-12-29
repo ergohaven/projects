@@ -1,0 +1,39 @@
+{{ $ru := eq .Lang "ru" }}
+{{ $c := .Params.connection }}
+<section id="connection" class="sm62-editorial sm62-editorial--connection" aria-labelledby="connection-title">
+  <div class="sm62-editorial__inner">
+    <header class="sm62-connection__header">
+      <h2 id="connection-title">{{ range $c.title_lines }}<span>{{ . }}</span>{{ end }}</h2>
+      <p class="sm62-lead{{ if $c.text_lines }} sm62-connection__lead--authored{{ end }}">{{ with $c.text_lines }}{{ range $i, $line := . }}{{ if $i }} {{ end }}<span class="sm62-connection__line">{{ $line }}</span>{{ end }}{{ else }}{{ $c.text }}{{ end }}</p>
+    </header>
+    <div class="sm62-connection__bento">
+      {{ range $i, $item := $c.items }}
+      <article class="sm62-connection__pair sm62-connection__pair--{{ $i }}" aria-labelledby="connection-step-{{ $i }}">
+        <div class="sm62-connection__card"><span class="sm62-connection__number" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span><div class="sm62-connection__copy">
+          <h3 id="connection-step-{{ $i }}">{{ $item.title }}</h3>
+          {{ range $item.paragraphs }}<p>{{ range split . "\n" }}<span class="sm62-connection__point">{{ . }}</span>{{ end }}</p>{{ end }}
+        </div></div>
+        {{ if lt $i 2 }}
+        {{ $source := index (slice "images/products/sm62/connection/usb-c-braided-detail-user.jpg" "images/products/sm62/connection/dual-half-cables-dark-user.jpg") $i }}
+        {{ $image := resources.Get $source }}
+        {{ $mobile := resources.Get (printf "images/products/sm62/mobile-v01/connection-%d-960.webp" $i) }}{{ $mobile2 := resources.Get (printf "images/products/sm62/mobile-v01/connection-%d-1600.webp" $i) }}
+        <figure class="sm62-connection__media sm62-connection__media--{{ $i }}">
+          {{ with $image }}<img src="{{ .RelPermalink }}" srcset="{{ $mobile.RelPermalink }} 960w, {{ $mobile2.RelPermalink }} 1600w, {{ .RelPermalink }} {{ .Width }}w" sizes="(max-width:980px) 90vw, 58vw" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $item.image_alt }}" loading="lazy" decoding="async">{{ end }}
+        </figure>
+        {{ else }}
+        {{ $cable := resources.Get "images/products/sm62/connection/usb-a-usb-c-braided-v05.png" }}
+        {{ $mobileCable := resources.Get "images/products/sm62/mobile-v01/connection-cable-640.webp" }}{{ $mobileCable2 := resources.Get "images/products/sm62/mobile-v01/connection-cable-1280.webp" }}
+        {{ $maskC := resources.Get "images/products/sm62/connection/cable-emerge-v05-c-mask.png" }}
+        {{ $maskA := resources.Get "images/products/sm62/connection/cable-emerge-v05-a-mask.png" }}
+        {{ $maskCoil := resources.Get "images/products/sm62/connection/cable-emerge-v05-coil-mask.png" }}
+        <figure class="sm62-connection__kit" data-cable-emergence data-mask-c="{{ $maskC.RelPermalink }}" data-mask-a="{{ $maskA.RelPermalink }}" data-mask-coil="{{ $maskCoil.RelPermalink }}">
+          {{ with $cable }}<img src="{{ .RelPermalink }}" srcset="{{ $mobileCable.RelPermalink }} 640w, {{ $mobileCable2.RelPermalink }} 1280w, {{ .RelPermalink }} {{ .Width }}w" sizes="(max-width:980px) 90vw, 18vw" width="{{ .Width }}" height="{{ .Height }}" alt="{{ if $ru }}Кабель USB-A — USB-C Ergohaven в чёрной оплётке{{ else }}Ergohaven USB-A to USB-C cable with black braided jacket{{ end }}" loading="lazy" decoding="async">{{ end }}
+        </figure>
+        {{ end }}
+      </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ $cableJS := resources.Get "js/sm62-cable-emergence.js" | minify | fingerprint "sha256" }}
+<script src="{{ $cableJS.RelPermalink }}" defer></script>

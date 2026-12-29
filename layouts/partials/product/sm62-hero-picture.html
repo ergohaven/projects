@@ -1,0 +1,5 @@
+{{/* Keep the approved framing and mobile source. The original JPEG remains the fallback. */}}
+{{ $image := resources.Get "images/products/sm62/hero-top-view-user-updated.jpg" }}
+{{ $desktop := resources.Get "images/products/sm62/hero-top-view-user-desktop-v01.webp" }}
+{{ if not (and $image $desktop) }}{{ errorf "SM62 supplied hero image missing" }}{{ end }}
+<picture data-sm62-hero-version="user-dark-keyboards-original">{{ with resources.Get "images/products/sm62/hero-top-view-user-mobile-1920-lossless.webp" }}<source media="(max-width:600px)" type="image/webp" srcset="{{ .RelPermalink }}">{{ end }}<source type="image/webp" srcset="{{ $desktop.RelPermalink }}"><img src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="{{ .Params.hero_alt }}" loading="eager" fetchpriority="high" decoding="async"></picture>

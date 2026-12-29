@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage one approved landing and shared assets, leaving draft pages unpublished."""
+"""Stage explicitly approved landings and shared assets, leaving drafts unpublished."""
 import argparse
 import html
 import re
@@ -12,34 +12,39 @@ SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 
 
 def stage(source: Path, destination: Path, page: str, language: str, *,
-          prefix: str = "/", sitemap_file: Path | None = None, excluded_dirs=()) -> None:
+          prefix: str = "/", sitemap_file: Path | None = None, excluded_dirs=(), additional_pages=()) -> None:
     if not re.fullmatch(r"/(?:[a-z0-9]+(?:-[a-z0-9]+)*/)*", prefix):
         raise ValueError("prefix must be an absolute safe URL directory")
     source = source.resolve()
     destination = destination.resolve()
-    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", page):
-        raise ValueError("page must be a single lowercase URL slug")
+    pages = (page, *additional_pages)
+    if any(not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) for slug in pages):
+        raise ValueError("each page must be a single lowercase URL slug")
+    if len(set(pages)) != len(pages):
+        raise ValueError("approved pages must be distinct")
     if source == destination or source in destination.parents or destination in source.parents:
         raise ValueError("source and destination must not overlap")
     if destination.exists():
         raise ValueError("destination must not already exist")
-    if not (source / page / "index.html").is_file():
+    if any(not (source / slug / "index.html").is_file() for slug in pages):
         raise ValueError("landing is missing from the Hugo output")
     if any(path.is_symlink() for path in source.rglob("*")):
         raise ValueError("Hugo output must not contain symbolic links")
 
     sitemap = ET.parse(sitemap_file or source / "sitemap.xml")
     root = sitemap.getroot()
-    canonical = None
+    canonicals = {}
+    expected_paths = {f"{prefix}{slug}/" for slug in pages}
     for entry in list(root):
         location = entry.find(f"{{{SITEMAP_NS}}}loc")
         url = urlsplit(location.text or "") if location is not None else None
-        if location is not None and url and url.scheme == "https" and url.hostname and url.path == f"{prefix}{page}/":
-            canonical = location.text
+        if location is not None and url and url.scheme == "https" and url.hostname and url.path in expected_paths:
+            canonicals[url.path] = location.text
         else:
             root.remove(entry)
-    if canonical is None or len(root) != 1:
-        raise ValueError("sitemap must contain exactly one HTTPS URL for the landing")
+    if set(canonicals) != expected_paths or len(root) != len(pages):
+        raise ValueError("sitemap must contain exactly one HTTPS URL per approved landing")
+    canonical = canonicals[f"{prefix}{page}/"]
 
     destination.mkdir(parents=True)
     for path in source.iterdir():
@@ -47,7 +52,7 @@ def stage(source: Path, destination: Path, page: str, language: str, *,
             continue
         if path.is_dir():
             # Hugo page directories have an index.html; all other directories are assets.
-            if path.name == page or not (path / "index.html").is_file():
+            if path.name in pages or not (path / "index.html").is_file():
                 shutil.copytree(path, destination / path.name)
         elif path.name != "sitemap.xml" and (path.suffix != ".html" or path.name == "404.html"):
             shutil.copy2(path, destination / path.name)
@@ -96,17 +101,20 @@ def main() -> None:
     parser.add_argument("--source", required=True, type=Path)
     parser.add_argument("--destination", required=True, type=Path)
     parser.add_argument("--page", required=True)
+    parser.add_argument("--additional-page", action="append", default=[])
     parser.add_argument("--language", required=True, choices=("en", "ru"))
     parser.add_argument("--github-pages", action="store_true", help="Compose native EN/RU output for Pages")
     parser.add_argument("--pages-base-url", help="Configure Pages base_url output (required with --github-pages)")
     args = parser.parse_args()
     if args.github_pages != bool(args.pages_base_url):
         parser.error("--pages-base-url is required exactly when --github-pages is selected")
+    if args.github_pages and args.additional_page:
+        parser.error("--additional-page is supported only for domain-root staging")
     try:
         if args.github_pages:
             stage_github_pages(args.source, args.destination, args.page, args.language, base_url=args.pages_base_url)
         else:
-            stage(args.source, args.destination, args.page, args.language)
+            stage(args.source, args.destination, args.page, args.language, additional_pages=args.additional_page)
     except (OSError, ValueError, ET.ParseError) as error:
         parser.exit(1, f"Production staging failed: {error}\n")
 

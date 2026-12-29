@@ -1,0 +1,19 @@
+/* Load after SM62's existing mobile styles. Desktop stays unchanged. */
+@media (max-width:980px) {
+  .product-page--sm62 #software > #software-title {
+    grid-row:1;
+    margin:0;
+  }
+  .product-page--sm62 #software > .sm62-entropy__media {
+    grid-row:2;
+  }
+  .product-page--sm62 #software > .sm62-entropy__copy {
+    grid-row:3;width:100%;max-width:none;
+  }
+  .product-page--sm62 #software .sm62-entropy__copy .sm62-lead { width:100%;max-width:none; }
+  .product-page--sm62 #software .sm62-entropy__action { font-size:14px;line-height:1.4;padding:14px 18px;min-height:48px;
+    box-sizing:border-box;
+    width:100%;
+    max-width:none;
+  }
+}

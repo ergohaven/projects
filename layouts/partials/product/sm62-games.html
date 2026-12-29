@@ -1,0 +1,129 @@
+{{ $ru := eq .Language.Lang "ru" }}
+{{ $wideModel := .Params.genres.foreground_model_wide | default false }}
+{{ $autolayer := .Params.genres.autolayer_native_v04 | default false }}
+{{ $scenes := slice "fps" "moba" "rpg" "rts" "mmorpg" }}
+{{ $alts := slice "Illustrative first-person scene in an industrial cargo yard" "Illustrative arena scene with opposing teams on a forest lane" "Illustrative role-playing scene in a riverside village" "Illustrative strategy scene with a lunar base and units" "Illustrative multiplayer role-playing scene in a colorful market town" }}
+{{ if $ru }}{{ $alts = slice "Иллюстративная сцена от первого лица на промышленном грузовом дворе" "Иллюстративная сцена арены с противоборствующими командами на лесной линии" "Иллюстративная ролевая сцена в деревне у реки" "Иллюстративная стратегическая сцена с лунной базой и отрядами" "Иллюстративная многопользовательская ролевая сцена в красочном торговом городе" }}{{ end }}
+<section id="games" class="sm62-editorial sm62-genres" aria-labelledby="sm62-games-title" data-sm62-scenarios>
+  <div class="sm62-editorial__inner">
+    <header class="sm62-scenarios__intro">
+      <h2 id="sm62-games-title">{{ range $i, $line := .Params.genres.title_lines }}{{ if $i }} {{ end }}{{ $line }}{{ end }}</h2>
+      {{ with .Params.genres.paragraph_lines }}<p class="sm62-lead sm62-scenarios__mobile-copy">{{ range $i, $line := . }}{{ if $i }} {{ end }}<span class="sm62-scenarios__copy-line">{{ $line }}</span>{{ end }}</p>{{ else }}{{ range .Params.genres.paragraphs }}<p class="sm62-lead sm62-scenarios__mobile-copy">{{ . }}</p>{{ end }}{{ end }}
+    </header>
+    <div class="sm62-scenarios__scene-slot">
+    <div class="sm62-scenarios__stage{{ if .Params.genres.surface_shadow_native }} sm62-scenarios__stage--native-surface{{ end }}{{ if .Params.genres.authored_product_shadows }} sm62-scenarios__stage--authored-shadows{{ end }}{{ if $autolayer }} sm62-scenarios__stage--autolayer-v04{{ end }}" data-scene-pending="true">
+      <div class="sm62-scenarios__hints">
+      {{ range $i, $hint := .Params.genres.hints }}
+      <article class="sm62-scenarios__side-copy sm62-scenarios__side-copy--{{ if $i }}right{{ else }}left{{ end }}" aria-labelledby="sm62-scenario-hint-{{ $i }}">
+        <span class="sm62-connection__number sm62-scenarios__number" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+        <div class="sm62-scenarios__hint-copy">
+          <h3 id="sm62-scenario-hint-{{ $i }}">{{ $hint.title }}</h3>
+          <p class="sm62-lead">{{ $hint.text }}</p>
+        </div>
+      </article>
+      {{ end }}
+      </div>
+      {{/* v11 is the user-edited v10 crop, not a new pose. Retain its authentic
+           registered catcher separately; the supplied PNG has no surface shadow. */}}
+      {{ if and .Params.genres.surface_shadow_native (not $autolayer) }}
+      {{ with resources.Get "images/products/sm62/scenarios/sm62-scenarios-v10-shadow-alpha.png" }}
+      <img class="sm62-scenarios__surface-shadow" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      {{ end }}{{ end }}
+      {{ partial "product/sm62-scenario-layout.html" . }}
+      <div class="sm62-scenarios__monitor">
+        <svg class="sm62-scenarios__chrome" aria-hidden="true" focusable="false" viewBox="0 0 1000 620" preserveAspectRatio="none"><path d="M.5 30 V8 Q.5 .5 8 .5 H193 Q200 .5 200 8 V23 Q200 30 207 30 H992 Q999.5 30 999.5 37 V612 Q999.5 619.5 992 619.5 H8 Q.5 619.5 .5 612 Z"/></svg>
+        <div class="sm62-scenarios__tabs" role="tablist" aria-label="{{ if $ru }}Жанры игр{{ else }}Game genres{{ end }}">
+          {{ range $i, $item := .Params.genres.items }}
+          <button type="button" class="sm62-scenarios__tab" id="sm62-scenario-tab-{{ $i }}" role="tab" aria-label="{{ $item.title }}" aria-controls="sm62-scenario-panel-{{ $i }}" aria-selected="{{ if $i }}false{{ else }}true{{ end }}" tabindex="{{ if $i }}-1{{ else }}0{{ end }}" data-scenario-tab="{{ $i }}">{{ upper (index $scenes $i) }}</button>
+          {{ end }}
+        </div>
+        {{ range $direction := slice "previous" "next" }}
+        <button type="button" class="sm62-scenarios__arrow sm62-scenarios__arrow--{{ $direction }}" data-scenario-step="{{ if eq $direction "previous" }}-1{{ else }}1{{ end }}" aria-label="{{ if $ru }}{{ if eq $direction "previous" }}Предыдущий игровой пример{{ else }}Следующий игровой пример{{ end }}{{ else }}{{ if eq $direction "previous" }}Previous game example{{ else }}Next game example{{ end }}{{ end }}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6.5 9 5.5 5.5L17.5 9"/></svg></button>
+        {{ end }}
+        <div class="sm62-scenarios__viewport">
+          {{ range $i, $item := .Params.genres.items }}
+          <div class="sm62-scenarios__screen" id="sm62-scenario-panel-{{ $i }}" data-scenario-panel data-scenario-label="{{ $item.title }}" role="tabpanel" aria-labelledby="sm62-scenario-tab-{{ $i }}" data-scenario-screen="{{ $i }}" {{ if $i }}hidden{{ end }}>
+            {{ $source := printf "images/products/sm62/scenarios/games/%s.png" (index $scenes $i) }}
+            {{ with $item.screen_image }}{{ $source = . }}{{ end }}
+            {{ $mobileGame := resources.Get (printf "images/products/sm62/mobile-v01/game-%s-640.webp" (index $scenes $i)) }}{{ $mobileGame2 := resources.Get (printf "images/products/sm62/mobile-v01/game-%s-1280.webp" (index $scenes $i)) }}
+            {{ with resources.Get $source }}
+            {{ $desktopGame := . }}
+            {{ if eq $source (printf "images/products/sm62/scenarios/games/%s.png" (index $scenes $i)) }}{{ $desktopGame = resources.Get (printf "images/products/sm62/scenarios/games/%s-desktop-v01.webp" (index $scenes $i)) }}{{ end }}
+            <img class="sm62-game-art" data-scenario-image data-src="{{ .RelPermalink }}" data-srcset="{{ $mobileGame.RelPermalink }} 640w, {{ $mobileGame2.RelPermalink }} 1280w, {{ $desktopGame.RelPermalink }} {{ .Width }}w" data-sizes="(max-width:980px) 67vw, {{ .Width }}px" width="{{ .Width }}" height="{{ .Height }}" alt="{{ index $alts $i }}" decoding="async">
+            {{ else }}{{ errorf "Missing SM62 scenario image: %s" $source }}{{ end }}
+          </div>
+          {{ end }}
+        </div>
+        <div class="sm62-scenarios__chin" aria-hidden="true"></div>
+      </div>
+      {{ if .Params.genres.foreground_model_compact }}
+      {{ $pcCable := "images/products/sm62/scenarios/sm62-scenarios-v09-pc-cable.png" }}
+      {{ if .Params.genres.surface_shadow_native }}{{ $pcCable = "images/products/sm62/scenarios/sm62-scenarios-v10-pc.png" }}{{ end }}
+      {{ if $autolayer }}{{ $pcCable = "images/products/sm62/scenarios/autolayer-v04/pc-cable-alpha.webp" }}{{ end }}
+      {{ with resources.Get $pcCable }}
+      <img class="sm62-scenarios__pc-cable" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      {{ end }}
+      {{ end }}
+      {{ $localizedModel := printf "images/products/sm62/scenarios/keyboard-ips-%s.png" .Language.Lang }}
+      {{ $angleControl := .Params.genres.foreground_model_preview | default "" }}
+      {{ with $angleControl }}{{ $localizedModel = . }}{{ end }}
+      {{ if and $autolayer (in (slice "images/products/sm62/scenarios/sm62-scenarios-v11-product-ru.png" "images/products/sm62/scenarios/sm62-scenarios-v11-product-en.png") $localizedModel) }}{{ $localizedModel = replace $localizedModel ".png" ".webp" }}{{ end }}
+      {{ with .Params.genres.foreground_model }}
+      {{ with resources.Get $localizedModel }}
+      {{ if $.Params.genres.foreground_model_compact }}
+      <div class="sm62-scenarios__model sm62-scenarios__model--compact-frame">
+        {{ if $autolayer }}
+        {{/* Preserve the original flow budget; all v04 plates share native2000x720 registration.
+             The keyboard itself is the user's unchanged3105x688 locale PNG. */}}
+        <div class="sm62-scenarios__physical-group">
+          {{ with resources.Get "images/products/sm62/scenarios/autolayer-v04/keyboard-shadow-alpha.png" }}
+          <img class="sm62-scenarios__registered-shadow" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          {{ end }}
+          <img class="sm62-scenarios__compact-art sm62-scenarios__edited-keyboard" data-foreground-src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Space Mission 62" decoding="async">
+          <noscript><img class="sm62-scenarios__compact-art sm62-scenarios__edited-keyboard" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Space Mission 62" loading="lazy" decoding="async"></noscript>
+          {{ with resources.Get "images/products/sm62/scenarios/autolayer-v05/mouse-registered.png" }}
+          <img class="sm62-scenarios__mouse" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          {{ end }}
+        </div>
+        {{ else }}
+        <img class="sm62-scenarios__compact-art" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Space Mission 62" loading="lazy" decoding="async">
+        {{ end }}
+      </div>
+      {{ else }}
+      <img class="sm62-scenarios__model{{ if $wideModel }} sm62-scenarios__model--wide{{ end }}{{ if $angleControl }} sm62-scenarios__model--angle-control{{ end }}" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Space Mission 62" loading="lazy" decoding="async">
+      {{ end }}
+      {{ else }}
+      <img class="sm62-scenarios__model{{ if $wideModel }} sm62-scenarios__model--wide{{ end }}" src="{{ . | relURL }}" alt="Space Mission 62" loading="lazy" decoding="async">
+      {{ end }}
+      {{ end }}
+    </div>
+    </div>
+  </div>
+</section>
+<script>
+// Reserve the semantic reading destination while deferred players and images
+// initialize. Native smooth fragment traversal must not paint intervening chapters.
+(() => {
+  const games = document.getElementById('games');
+  const chapters = [...games.closest('.sm62-story').children].filter(n => n.matches('section,[data-sm62-exploded],[data-sm62-screens],[data-sm62-folding]'));
+  const saved = history.state?.sm62Reading;
+  const restore = ['reload','back_forward'].includes(performance.getEntriesByType('navigation')[0]?.type);
+  if (location.hash !== '#games' && !(restore && !location.hash && chapters[saved?.index] === games)) return;
+  const html = document.documentElement, previous = html.style.scrollBehavior;
+  html.style.scrollBehavior = 'auto';
+  const reserve = () => {
+    const delta = games.getBoundingClientRect().top + (location.hash ? 0 : saved.offset);
+    if (Math.abs(delta) > 1) scrollTo({top:scrollY + delta,behavior:'instant'});
+  };
+  reserve();
+  // Upstream runway collapse changes the native restoration geometry before
+  // pageshow. ResizeObserver corrects that transaction before the next paint.
+  const geometry = new ResizeObserver(reserve);
+  geometry.observe(games.closest('.sm62-story'));
+  const deadline = setTimeout(() => release(), 3000);
+  addEventListener('scroll',reserve,{passive:true});
+  const release = () => { clearTimeout(deadline); geometry.disconnect(); removeEventListener('scroll',reserve); html.style.scrollBehavior = previous; };
+  for (const type of ['wheel','touchstart','pointerdown','keydown','pagehide']) addEventListener(type,release,{once:true,passive:true});
+  addEventListener('pageshow', () => requestAnimationFrame(release), {once:true});
+})();
+</script>

@@ -1,0 +1,3140 @@
+{
+  "native_pixels": [
+    240,
+    280
+  ],
+  "fps": 20,
+  "stock_yellow": "#E0B85A",
+  "release_frame_delays_ms": [
+    0,
+    50,
+    100
+  ],
+  "release_end_ms": 150,
+  "locales": {
+    "ru": {
+      "left": {
+        "keys": {
+          "left-KC_3": {
+            "id": "left-KC_3",
+            "label": "3",
+            "side": "left",
+            "phase_index": 0,
+            "grid_position": [
+              0,
+              1
+            ],
+            "viewport_start": [
+              0,
+              0
+            ],
+            "original_active_bbox": [
+              85,
+              30,
+              154,
+              99
+            ],
+            "base": "layout-assets/ru-left-KC_3-base.png",
+            "down": "layout-assets/ru-left-KC_3-down.png",
+            "release": [
+              "layout-assets/ru-left-KC_3-release-0.png",
+              "layout-assets/ru-left-KC_3-release-1.png",
+              "layout-assets/ru-left-KC_3-release-2.png"
+            ],
+            "source_frame_indices": [
+              16,
+              19,
+              20,
+              21,
+              31
+            ],
+            "ink": "layout-ink/ru-left-KC_3.png",
+            "clean_cell_rect": [
+              85,
+              30,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "left-KC_4": {
+            "id": "left-KC_4",
+            "label": "4",
+            "side": "left",
+            "phase_index": 1,
+            "grid_position": [
+              0,
+              2
+            ],
+            "viewport_start": [
+              0,
+              1
+            ],
+            "original_active_bbox": [
+              85,
+              30,
+              154,
+              99
+            ],
+            "base": "layout-assets/ru-left-KC_4-base.png",
+            "down": "layout-assets/ru-left-KC_4-down.png",
+            "release": [
+              "layout-assets/ru-left-KC_4-release-0.png",
+              "layout-assets/ru-left-KC_4-release-1.png",
+              "layout-assets/ru-left-KC_4-release-2.png"
+            ],
+            "source_frame_indices": [
+              48,
+              51,
+              52,
+              53,
+              63
+            ],
+            "ink": "layout-ink/ru-left-KC_4.png",
+            "clean_cell_rect": [
+              85,
+              30,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "left-KC_5": {
+            "id": "left-KC_5",
+            "label": "5",
+            "side": "left",
+            "phase_index": 2,
+            "grid_position": [
+              0,
+              3
+            ],
+            "viewport_start": [
+              0,
+              1
+            ],
+            "original_active_bbox": [
+              160,
+              30,
+              229,
+              99
+            ],
+            "base": "layout-assets/ru-left-KC_5-base.png",
+            "down": "layout-assets/ru-left-KC_5-down.png",
+            "release": [
+              "layout-assets/ru-left-KC_5-release-0.png",
+              "layout-assets/ru-left-KC_5-release-1.png",
+              "layout-assets/ru-left-KC_5-release-2.png"
+            ],
+            "source_frame_indices": [
+              80,
+              83,
+              84,
+              85,
+              95
+            ],
+            "ink": "layout-ink/ru-left-KC_5.png",
+            "clean_cell_rect": [
+              160,
+              30,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "left-KC_E": {
+            "id": "left-KC_E",
+            "label": "E",
+            "side": "left",
+            "phase_index": 3,
+            "grid_position": [
+              1,
+              1
+            ],
+            "viewport_start": [
+              0,
+              0
+            ],
+            "original_active_bbox": [
+              86,
+              105,
+              154,
+              174
+            ],
+            "base": "layout-assets/ru-left-KC_E-base.png",
+            "down": "layout-assets/ru-left-KC_E-down.png",
+            "release": [
+              "layout-assets/ru-left-KC_E-release-0.png",
+              "layout-assets/ru-left-KC_E-release-1.png",
+              "layout-assets/ru-left-KC_E-release-2.png"
+            ],
+            "source_frame_indices": [
+              112,
+              115,
+              116,
+              117,
+              127
+            ],
+            "ink": "layout-ink/ru-left-KC_E.png",
+            "clean_cell_rect": [
+              85,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "left-KC_R": {
+            "id": "left-KC_R",
+            "label": "R",
+            "side": "left",
+            "phase_index": 4,
+            "grid_position": [
+              1,
+              2
+            ],
+            "viewport_start": [
+              0,
+              1
+            ],
+            "original_active_bbox": [
+              86,
+              105,
+              154,
+              174
+            ],
+            "base": "layout-assets/ru-left-KC_R-base.png",
+            "down": "layout-assets/ru-left-KC_R-down.png",
+            "release": [
+              "layout-assets/ru-left-KC_R-release-0.png",
+              "layout-assets/ru-left-KC_R-release-1.png",
+              "layout-assets/ru-left-KC_R-release-2.png"
+            ],
+            "source_frame_indices": [
+              144,
+              147,
+              148,
+              149,
+              159
+            ],
+            "ink": "layout-ink/ru-left-KC_R.png",
+            "clean_cell_rect": [
+              85,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "left-KC_T": {
+            "id": "left-KC_T",
+            "label": "T",
+            "side": "left",
+            "phase_index": 5,
+            "grid_position": [
+              1,
+              3
+            ],
+            "viewport_start": [
+              0,
+              1
+            ],
+            "original_active_bbox": [
+              160,
+              105,
+              229,
+              174
+            ],
+            "base": "layout-assets/ru-left-KC_T-base.png",
+            "down": "layout-assets/ru-left-KC_T-down.png",
+            "release": [
+              "layout-assets/ru-left-KC_T-release-0.png",
+              "layout-assets/ru-left-KC_T-release-1.png",
+              "layout-assets/ru-left-KC_T-release-2.png"
+            ],
+            "source_frame_indices": [
+              176,
+              179,
+              180,
+              181,
+              191
+            ],
+            "ink": "layout-ink/ru-left-KC_T.png",
+            "clean_cell_rect": [
+              160,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "left-KC_D": {
+            "id": "left-KC_D",
+            "label": "D",
+            "side": "left",
+            "phase_index": 6,
+            "grid_position": [
+              2,
+              1
+            ],
+            "viewport_start": [
+              1,
+              0
+            ],
+            "original_active_bbox": [
+              86,
+              105,
+              154,
+              174
+            ],
+            "base": "layout-assets/ru-left-KC_D-base.png",
+            "down": "layout-assets/ru-left-KC_D-down.png",
+            "release": [
+              "layout-assets/ru-left-KC_D-release-0.png",
+              "layout-assets/ru-left-KC_D-release-1.png",
+              "layout-assets/ru-left-KC_D-release-2.png"
+            ],
+            "source_frame_indices": [
+              208,
+              211,
+              212,
+              213,
+              223
+            ],
+            "ink": "layout-ink/ru-left-KC_D.png",
+            "clean_cell_rect": [
+              85,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "left-KC_F": {
+            "id": "left-KC_F",
+            "label": "F",
+            "side": "left",
+            "phase_index": 7,
+            "grid_position": [
+              2,
+              2
+            ],
+            "viewport_start": [
+              1,
+              1
+            ],
+            "original_active_bbox": [
+              86,
+              105,
+              154,
+              174
+            ],
+            "base": "layout-assets/ru-left-KC_F-base.png",
+            "down": "layout-assets/ru-left-KC_F-down.png",
+            "release": [
+              "layout-assets/ru-left-KC_F-release-0.png",
+              "layout-assets/ru-left-KC_F-release-1.png",
+              "layout-assets/ru-left-KC_F-release-2.png"
+            ],
+            "source_frame_indices": [
+              240,
+              243,
+              244,
+              245,
+              255
+            ],
+            "ink": "layout-ink/ru-left-KC_F.png",
+            "clean_cell_rect": [
+              85,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "left-KC_G": {
+            "id": "left-KC_G",
+            "label": "G",
+            "side": "left",
+            "phase_index": 8,
+            "grid_position": [
+              2,
+              3
+            ],
+            "viewport_start": [
+              1,
+              1
+            ],
+            "original_active_bbox": [
+              160,
+              106,
+              229,
+              174
+            ],
+            "base": "layout-assets/ru-left-KC_G-base.png",
+            "down": "layout-assets/ru-left-KC_G-down.png",
+            "release": [
+              "layout-assets/ru-left-KC_G-release-0.png",
+              "layout-assets/ru-left-KC_G-release-1.png",
+              "layout-assets/ru-left-KC_G-release-2.png"
+            ],
+            "source_frame_indices": [
+              272,
+              275,
+              276,
+              277,
+              287
+            ],
+            "ink": "layout-ink/ru-left-KC_G.png",
+            "clean_cell_rect": [
+              160,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "left-KC_C": {
+            "id": "left-KC_C",
+            "label": "C",
+            "side": "left",
+            "phase_index": 9,
+            "grid_position": [
+              3,
+              1
+            ],
+            "viewport_start": [
+              2,
+              0
+            ],
+            "original_active_bbox": [
+              85,
+              105,
+              154,
+              174
+            ],
+            "base": "layout-assets/ru-left-KC_C-base.png",
+            "down": "layout-assets/ru-left-KC_C-down.png",
+            "release": [
+              "layout-assets/ru-left-KC_C-release-0.png",
+              "layout-assets/ru-left-KC_C-release-1.png",
+              "layout-assets/ru-left-KC_C-release-2.png"
+            ],
+            "source_frame_indices": [
+              304,
+              307,
+              308,
+              309,
+              319
+            ],
+            "ink": "layout-ink/ru-left-KC_C.png",
+            "clean_cell_rect": [
+              85,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "left-KC_V": {
+            "id": "left-KC_V",
+            "label": "V",
+            "side": "left",
+            "phase_index": 10,
+            "grid_position": [
+              3,
+              2
+            ],
+            "viewport_start": [
+              2,
+              1
+            ],
+            "original_active_bbox": [
+              86,
+              105,
+              154,
+              174
+            ],
+            "base": "layout-assets/ru-left-KC_V-base.png",
+            "down": "layout-assets/ru-left-KC_V-down.png",
+            "release": [
+              "layout-assets/ru-left-KC_V-release-0.png",
+              "layout-assets/ru-left-KC_V-release-1.png",
+              "layout-assets/ru-left-KC_V-release-2.png"
+            ],
+            "source_frame_indices": [
+              336,
+              339,
+              340,
+              341,
+              351
+            ],
+            "ink": "layout-ink/ru-left-KC_V.png",
+            "clean_cell_rect": [
+              85,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "left-KC_B": {
+            "id": "left-KC_B",
+            "label": "B",
+            "side": "left",
+            "phase_index": 11,
+            "grid_position": [
+              3,
+              3
+            ],
+            "viewport_start": [
+              2,
+              1
+            ],
+            "original_active_bbox": [
+              160,
+              105,
+              229,
+              174
+            ],
+            "base": "layout-assets/ru-left-KC_B-base.png",
+            "down": "layout-assets/ru-left-KC_B-down.png",
+            "release": [
+              "layout-assets/ru-left-KC_B-release-0.png",
+              "layout-assets/ru-left-KC_B-release-1.png",
+              "layout-assets/ru-left-KC_B-release-2.png"
+            ],
+            "source_frame_indices": [
+              368,
+              371,
+              372,
+              373,
+              383
+            ],
+            "ink": "layout-ink/ru-left-KC_B.png",
+            "clean_cell_rect": [
+              160,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "left-KC_LALT": {
+            "id": "left-KC_LALT",
+            "label": "Alt",
+            "side": "left",
+            "phase_index": 12,
+            "grid_position": [
+              4,
+              0
+            ],
+            "viewport_start": [
+              2,
+              0
+            ],
+            "original_active_bbox": [
+              10,
+              180,
+              79,
+              249
+            ],
+            "base": "layout-assets/ru-left-KC_LALT-base.png",
+            "down": "layout-assets/ru-left-KC_LALT-down.png",
+            "release": [
+              "layout-assets/ru-left-KC_LALT-release-0.png",
+              "layout-assets/ru-left-KC_LALT-release-1.png",
+              "layout-assets/ru-left-KC_LALT-release-2.png"
+            ],
+            "source_frame_indices": [
+              400,
+              403,
+              404,
+              405,
+              415
+            ],
+            "ink": "layout-ink/ru-left-KC_LALT.png",
+            "clean_cell_rect": [
+              10,
+              180,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "left-KC_LCTL": {
+            "id": "left-KC_LCTL",
+            "label": "Ctrl",
+            "side": "left",
+            "phase_index": 13,
+            "grid_position": [
+              4,
+              1
+            ],
+            "viewport_start": [
+              2,
+              0
+            ],
+            "original_active_bbox": [
+              86,
+              180,
+              154,
+              249
+            ],
+            "base": "layout-assets/ru-left-KC_LCTL-base.png",
+            "down": "layout-assets/ru-left-KC_LCTL-down.png",
+            "release": [
+              "layout-assets/ru-left-KC_LCTL-release-0.png",
+              "layout-assets/ru-left-KC_LCTL-release-1.png",
+              "layout-assets/ru-left-KC_LCTL-release-2.png"
+            ],
+            "source_frame_indices": [
+              432,
+              435,
+              436,
+              437,
+              447
+            ],
+            "ink": "layout-ink/ru-left-KC_LCTL.png",
+            "clean_cell_rect": [
+              85,
+              180,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "left-KC_SPC": {
+            "id": "left-KC_SPC",
+            "label": "\u2423",
+            "side": "left",
+            "phase_index": 14,
+            "grid_position": [
+              4,
+              2
+            ],
+            "viewport_start": [
+              2,
+              1
+            ],
+            "original_active_bbox": [
+              85,
+              180,
+              154,
+              249
+            ],
+            "base": "layout-assets/ru-left-KC_SPC-base.png",
+            "down": "layout-assets/ru-left-KC_SPC-down.png",
+            "release": [
+              "layout-assets/ru-left-KC_SPC-release-0.png",
+              "layout-assets/ru-left-KC_SPC-release-1.png",
+              "layout-assets/ru-left-KC_SPC-release-2.png"
+            ],
+            "source_frame_indices": [
+              464,
+              467,
+              468,
+              469,
+              479
+            ],
+            "ink": "layout-ink/ru-left-KC_SPC.png",
+            "clean_cell_rect": [
+              85,
+              180,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "left-MO_NAV_": {
+            "id": "left-MO_NAV_",
+            "label": "Nav",
+            "side": "left",
+            "phase_index": 15,
+            "grid_position": [
+              4,
+              3
+            ],
+            "viewport_start": [
+              2,
+              1
+            ],
+            "original_active_bbox": [
+              160,
+              180,
+              228,
+              249
+            ],
+            "base": "layout-assets/ru-left-MO_NAV_-base.png",
+            "down": "layout-assets/ru-left-MO_NAV_-down.png",
+            "release": [
+              "layout-assets/ru-left-MO_NAV_-release-0.png",
+              "layout-assets/ru-left-MO_NAV_-release-1.png",
+              "layout-assets/ru-left-MO_NAV_-release-2.png"
+            ],
+            "source_frame_indices": [
+              496,
+              499,
+              500,
+              501,
+              511
+            ],
+            "ink": "layout-ink/ru-left-MO_NAV_.png",
+            "clean_cell_rect": [
+              160,
+              180,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          }
+        },
+        "cell_x": {
+          "0": 10,
+          "1": 86.0,
+          "2": 160
+        },
+        "cell_y": {
+          "0": 30,
+          "1": 105,
+          "2": 180.0
+        }
+      },
+      "right": {
+        "keys": {
+          "right-KC_6": {
+            "id": "right-KC_6",
+            "label": "6",
+            "side": "right",
+            "phase_index": 0,
+            "grid_position": [
+              0,
+              0
+            ],
+            "viewport_start": [
+              0,
+              0
+            ],
+            "original_active_bbox": [
+              10,
+              30,
+              79,
+              98
+            ],
+            "base": "layout-assets/ru-right-KC_6-base.png",
+            "down": "layout-assets/ru-right-KC_6-down.png",
+            "release": [
+              "layout-assets/ru-right-KC_6-release-0.png",
+              "layout-assets/ru-right-KC_6-release-1.png",
+              "layout-assets/ru-right-KC_6-release-2.png"
+            ],
+            "source_frame_indices": [
+              16,
+              19,
+              20,
+              21,
+              31
+            ],
+            "ink": "layout-ink/ru-right-KC_6.png",
+            "clean_cell_rect": [
+              10,
+              30,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "right-KC_7": {
+            "id": "right-KC_7",
+            "label": "7",
+            "side": "right",
+            "phase_index": 1,
+            "grid_position": [
+              0,
+              1
+            ],
+            "viewport_start": [
+              0,
+              0
+            ],
+            "original_active_bbox": [
+              85,
+              30,
+              154,
+              99
+            ],
+            "base": "layout-assets/ru-right-KC_7-base.png",
+            "down": "layout-assets/ru-right-KC_7-down.png",
+            "release": [
+              "layout-assets/ru-right-KC_7-release-0.png",
+              "layout-assets/ru-right-KC_7-release-1.png",
+              "layout-assets/ru-right-KC_7-release-2.png"
+            ],
+            "source_frame_indices": [
+              48,
+              51,
+              52,
+              53,
+              63
+            ],
+            "ink": "layout-ink/ru-right-KC_7.png",
+            "clean_cell_rect": [
+              85,
+              30,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "right-KC_8": {
+            "id": "right-KC_8",
+            "label": "8",
+            "side": "right",
+            "phase_index": 2,
+            "grid_position": [
+              0,
+              2
+            ],
+            "viewport_start": [
+              0,
+              1
+            ],
+            "original_active_bbox": [
+              85,
+              30,
+              154,
+              99
+            ],
+            "base": "layout-assets/ru-right-KC_8-base.png",
+            "down": "layout-assets/ru-right-KC_8-down.png",
+            "release": [
+              "layout-assets/ru-right-KC_8-release-0.png",
+              "layout-assets/ru-right-KC_8-release-1.png",
+              "layout-assets/ru-right-KC_8-release-2.png"
+            ],
+            "source_frame_indices": [
+              80,
+              83,
+              84,
+              85,
+              95
+            ],
+            "ink": "layout-ink/ru-right-KC_8.png",
+            "clean_cell_rect": [
+              85,
+              30,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "right-KC_Y": {
+            "id": "right-KC_Y",
+            "label": "Y",
+            "side": "right",
+            "phase_index": 3,
+            "grid_position": [
+              1,
+              0
+            ],
+            "viewport_start": [
+              0,
+              0
+            ],
+            "original_active_bbox": [
+              10,
+              106,
+              79,
+              174
+            ],
+            "base": "layout-assets/ru-right-KC_Y-base.png",
+            "down": "layout-assets/ru-right-KC_Y-down.png",
+            "release": [
+              "layout-assets/ru-right-KC_Y-release-0.png",
+              "layout-assets/ru-right-KC_Y-release-1.png",
+              "layout-assets/ru-right-KC_Y-release-2.png"
+            ],
+            "source_frame_indices": [
+              112,
+              115,
+              116,
+              117,
+              127
+            ],
+            "ink": "layout-ink/ru-right-KC_Y.png",
+            "clean_cell_rect": [
+              10,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "right-KC_U": {
+            "id": "right-KC_U",
+            "label": "U",
+            "side": "right",
+            "phase_index": 4,
+            "grid_position": [
+              1,
+              1
+            ],
+            "viewport_start": [
+              0,
+              0
+            ],
+            "original_active_bbox": [
+              85,
+              105,
+              154,
+              174
+            ],
+            "base": "layout-assets/ru-right-KC_U-base.png",
+            "down": "layout-assets/ru-right-KC_U-down.png",
+            "release": [
+              "layout-assets/ru-right-KC_U-release-0.png",
+              "layout-assets/ru-right-KC_U-release-1.png",
+              "layout-assets/ru-right-KC_U-release-2.png"
+            ],
+            "source_frame_indices": [
+              144,
+              147,
+              148,
+              149,
+              159
+            ],
+            "ink": "layout-ink/ru-right-KC_U.png",
+            "clean_cell_rect": [
+              85,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "right-KC_I": {
+            "id": "right-KC_I",
+            "label": "I",
+            "side": "right",
+            "phase_index": 5,
+            "grid_position": [
+              1,
+              2
+            ],
+            "viewport_start": [
+              0,
+              1
+            ],
+            "original_active_bbox": [
+              86,
+              105,
+              154,
+              174
+            ],
+            "base": "layout-assets/ru-right-KC_I-base.png",
+            "down": "layout-assets/ru-right-KC_I-down.png",
+            "release": [
+              "layout-assets/ru-right-KC_I-release-0.png",
+              "layout-assets/ru-right-KC_I-release-1.png",
+              "layout-assets/ru-right-KC_I-release-2.png"
+            ],
+            "source_frame_indices": [
+              176,
+              179,
+              180,
+              181,
+              191
+            ],
+            "ink": "layout-ink/ru-right-KC_I.png",
+            "clean_cell_rect": [
+              85,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "right-KC_H": {
+            "id": "right-KC_H",
+            "label": "H",
+            "side": "right",
+            "phase_index": 6,
+            "grid_position": [
+              2,
+              0
+            ],
+            "viewport_start": [
+              1,
+              0
+            ],
+            "original_active_bbox": [
+              10,
+              105,
+              79,
+              174
+            ],
+            "base": "layout-assets/ru-right-KC_H-base.png",
+            "down": "layout-assets/ru-right-KC_H-down.png",
+            "release": [
+              "layout-assets/ru-right-KC_H-release-0.png",
+              "layout-assets/ru-right-KC_H-release-1.png",
+              "layout-assets/ru-right-KC_H-release-2.png"
+            ],
+            "source_frame_indices": [
+              208,
+              211,
+              212,
+              213,
+              223
+            ],
+            "ink": "layout-ink/ru-right-KC_H.png",
+            "clean_cell_rect": [
+              10,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "right-KC_J": {
+            "id": "right-KC_J",
+            "label": "J",
+            "side": "right",
+            "phase_index": 7,
+            "grid_position": [
+              2,
+              1
+            ],
+            "viewport_start": [
+              1,
+              0
+            ],
+            "original_active_bbox": [
+              85,
+              105,
+              154,
+              174
+            ],
+            "base": "layout-assets/ru-right-KC_J-base.png",
+            "down": "layout-assets/ru-right-KC_J-down.png",
+            "release": [
+              "layout-assets/ru-right-KC_J-release-0.png",
+              "layout-assets/ru-right-KC_J-release-1.png",
+              "layout-assets/ru-right-KC_J-release-2.png"
+            ],
+            "source_frame_indices": [
+              240,
+              243,
+              244,
+              245,
+              255
+            ],
+            "ink": "layout-ink/ru-right-KC_J.png",
+            "clean_cell_rect": [
+              85,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "right-KC_K": {
+            "id": "right-KC_K",
+            "label": "K",
+            "side": "right",
+            "phase_index": 8,
+            "grid_position": [
+              2,
+              2
+            ],
+            "viewport_start": [
+              1,
+              1
+            ],
+            "original_active_bbox": [
+              86,
+              105,
+              154,
+              174
+            ],
+            "base": "layout-assets/ru-right-KC_K-base.png",
+            "down": "layout-assets/ru-right-KC_K-down.png",
+            "release": [
+              "layout-assets/ru-right-KC_K-release-0.png",
+              "layout-assets/ru-right-KC_K-release-1.png",
+              "layout-assets/ru-right-KC_K-release-2.png"
+            ],
+            "source_frame_indices": [
+              272,
+              275,
+              276,
+              277,
+              287
+            ],
+            "ink": "layout-ink/ru-right-KC_K.png",
+            "clean_cell_rect": [
+              85,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "right-KC_N": {
+            "id": "right-KC_N",
+            "label": "N",
+            "side": "right",
+            "phase_index": 9,
+            "grid_position": [
+              3,
+              0
+            ],
+            "viewport_start": [
+              2,
+              0
+            ],
+            "original_active_bbox": [
+              10,
+              106,
+              79,
+              174
+            ],
+            "base": "layout-assets/ru-right-KC_N-base.png",
+            "down": "layout-assets/ru-right-KC_N-down.png",
+            "release": [
+              "layout-assets/ru-right-KC_N-release-0.png",
+              "layout-assets/ru-right-KC_N-release-1.png",
+              "layout-assets/ru-right-KC_N-release-2.png"
+            ],
+            "source_frame_indices": [
+              304,
+              307,
+              308,
+              309,
+              319
+            ],
+            "ink": "layout-ink/ru-right-KC_N.png",
+            "clean_cell_rect": [
+              10,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "right-KC_M": {
+            "id": "right-KC_M",
+            "label": "M",
+            "side": "right",
+            "phase_index": 10,
+            "grid_position": [
+              3,
+              1
+            ],
+            "viewport_start": [
+              2,
+              0
+            ],
+            "original_active_bbox": [
+              86,
+              105,
+              154,
+              174
+            ],
+            "base": "layout-assets/ru-right-KC_M-base.png",
+            "down": "layout-assets/ru-right-KC_M-down.png",
+            "release": [
+              "layout-assets/ru-right-KC_M-release-0.png",
+              "layout-assets/ru-right-KC_M-release-1.png",
+              "layout-assets/ru-right-KC_M-release-2.png"
+            ],
+            "source_frame_indices": [
+              336,
+              339,
+              340,
+              341,
+              351
+            ],
+            "ink": "layout-ink/ru-right-KC_M.png",
+            "clean_cell_rect": [
+              85,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "right-KC_COMM": {
+            "id": "right-KC_COMM",
+            "label": ",",
+            "side": "right",
+            "phase_index": 11,
+            "grid_position": [
+              3,
+              2
+            ],
+            "viewport_start": [
+              2,
+              1
+            ],
+            "original_active_bbox": [
+              86,
+              105,
+              154,
+              174
+            ],
+            "base": "layout-assets/ru-right-KC_COMM-base.png",
+            "down": "layout-assets/ru-right-KC_COMM-down.png",
+            "release": [
+              "layout-assets/ru-right-KC_COMM-release-0.png",
+              "layout-assets/ru-right-KC_COMM-release-1.png",
+              "layout-assets/ru-right-KC_COMM-release-2.png"
+            ],
+            "source_frame_indices": [
+              368,
+              371,
+              372,
+              373,
+              383
+            ],
+            "ink": "layout-ink/ru-right-KC_COMM.png",
+            "clean_cell_rect": [
+              85,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "right-KC_BSPC": {
+            "id": "right-KC_BSPC",
+            "label": "\u232b",
+            "side": "right",
+            "phase_index": 12,
+            "grid_position": [
+              4,
+              0
+            ],
+            "viewport_start": [
+              2,
+              0
+            ],
+            "original_active_bbox": [
+              10,
+              180,
+              79,
+              248
+            ],
+            "base": "layout-assets/ru-right-KC_BSPC-base.png",
+            "down": "layout-assets/ru-right-KC_BSPC-down.png",
+            "release": [
+              "layout-assets/ru-right-KC_BSPC-release-0.png",
+              "layout-assets/ru-right-KC_BSPC-release-1.png",
+              "layout-assets/ru-right-KC_BSPC-release-2.png"
+            ],
+            "source_frame_indices": [
+              400,
+              403,
+              404,
+              405,
+              415
+            ],
+            "ink": "layout-ink/ru-right-KC_BSPC.png",
+            "clean_cell_rect": [
+              10,
+              180,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "right-KC_ENT": {
+            "id": "right-KC_ENT",
+            "label": "\u21b5",
+            "side": "right",
+            "phase_index": 13,
+            "grid_position": [
+              4,
+              1
+            ],
+            "viewport_start": [
+              2,
+              0
+            ],
+            "original_active_bbox": [
+              86,
+              180,
+              154,
+              249
+            ],
+            "base": "layout-assets/ru-right-KC_ENT-base.png",
+            "down": "layout-assets/ru-right-KC_ENT-down.png",
+            "release": [
+              "layout-assets/ru-right-KC_ENT-release-0.png",
+              "layout-assets/ru-right-KC_ENT-release-1.png",
+              "layout-assets/ru-right-KC_ENT-release-2.png"
+            ],
+            "source_frame_indices": [
+              432,
+              435,
+              436,
+              437,
+              447
+            ],
+            "ink": "layout-ink/ru-right-KC_ENT.png",
+            "clean_cell_rect": [
+              85,
+              180,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "right-KC_LGUI": {
+            "id": "right-KC_LGUI",
+            "label": "Super",
+            "side": "right",
+            "phase_index": 14,
+            "grid_position": [
+              4,
+              2
+            ],
+            "viewport_start": [
+              2,
+              1
+            ],
+            "original_active_bbox": [
+              86,
+              180,
+              154,
+              249
+            ],
+            "base": "layout-assets/ru-right-KC_LGUI-base.png",
+            "down": "layout-assets/ru-right-KC_LGUI-down.png",
+            "release": [
+              "layout-assets/ru-right-KC_LGUI-release-0.png",
+              "layout-assets/ru-right-KC_LGUI-release-1.png",
+              "layout-assets/ru-right-KC_LGUI-release-2.png"
+            ],
+            "source_frame_indices": [
+              464,
+              467,
+              468,
+              469,
+              479
+            ],
+            "ink": "layout-ink/ru-right-KC_LGUI.png",
+            "clean_cell_rect": [
+              85,
+              180,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "right-KC_RALT": {
+            "id": "right-KC_RALT",
+            "label": "Alt",
+            "side": "right",
+            "phase_index": 15,
+            "grid_position": [
+              4,
+              3
+            ],
+            "viewport_start": [
+              2,
+              1
+            ],
+            "original_active_bbox": [
+              160,
+              180,
+              229,
+              249
+            ],
+            "base": "layout-assets/ru-right-KC_RALT-base.png",
+            "down": "layout-assets/ru-right-KC_RALT-down.png",
+            "release": [
+              "layout-assets/ru-right-KC_RALT-release-0.png",
+              "layout-assets/ru-right-KC_RALT-release-1.png",
+              "layout-assets/ru-right-KC_RALT-release-2.png"
+            ],
+            "source_frame_indices": [
+              496,
+              499,
+              500,
+              501,
+              511
+            ],
+            "ink": "layout-ink/ru-right-KC_RALT.png",
+            "clean_cell_rect": [
+              160,
+              180,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          }
+        },
+        "cell_x": {
+          "0": 10,
+          "1": 86.0,
+          "2": 160
+        },
+        "cell_y": {
+          "0": 30,
+          "1": 105,
+          "2": 180.0
+        }
+      }
+    },
+    "en": {
+      "left": {
+        "keys": {
+          "left-KC_3": {
+            "id": "left-KC_3",
+            "label": "3",
+            "side": "left",
+            "phase_index": 0,
+            "grid_position": [
+              0,
+              1
+            ],
+            "viewport_start": [
+              0,
+              0
+            ],
+            "original_active_bbox": [
+              85,
+              30,
+              154,
+              99
+            ],
+            "base": "layout-assets/en-left-KC_3-base.png",
+            "down": "layout-assets/en-left-KC_3-down.png",
+            "release": [
+              "layout-assets/en-left-KC_3-release-0.png",
+              "layout-assets/en-left-KC_3-release-1.png",
+              "layout-assets/en-left-KC_3-release-2.png"
+            ],
+            "source_frame_indices": [
+              16,
+              19,
+              20,
+              21,
+              31
+            ],
+            "ink": "layout-ink/en-left-KC_3.png",
+            "clean_cell_rect": [
+              85,
+              30,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "left-KC_4": {
+            "id": "left-KC_4",
+            "label": "4",
+            "side": "left",
+            "phase_index": 1,
+            "grid_position": [
+              0,
+              2
+            ],
+            "viewport_start": [
+              0,
+              1
+            ],
+            "original_active_bbox": [
+              85,
+              30,
+              154,
+              99
+            ],
+            "base": "layout-assets/en-left-KC_4-base.png",
+            "down": "layout-assets/en-left-KC_4-down.png",
+            "release": [
+              "layout-assets/en-left-KC_4-release-0.png",
+              "layout-assets/en-left-KC_4-release-1.png",
+              "layout-assets/en-left-KC_4-release-2.png"
+            ],
+            "source_frame_indices": [
+              48,
+              51,
+              52,
+              53,
+              63
+            ],
+            "ink": "layout-ink/en-left-KC_4.png",
+            "clean_cell_rect": [
+              85,
+              30,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "left-KC_5": {
+            "id": "left-KC_5",
+            "label": "5",
+            "side": "left",
+            "phase_index": 2,
+            "grid_position": [
+              0,
+              3
+            ],
+            "viewport_start": [
+              0,
+              1
+            ],
+            "original_active_bbox": [
+              160,
+              30,
+              229,
+              98
+            ],
+            "base": "layout-assets/en-left-KC_5-base.png",
+            "down": "layout-assets/en-left-KC_5-down.png",
+            "release": [
+              "layout-assets/en-left-KC_5-release-0.png",
+              "layout-assets/en-left-KC_5-release-1.png",
+              "layout-assets/en-left-KC_5-release-2.png"
+            ],
+            "source_frame_indices": [
+              80,
+              83,
+              84,
+              85,
+              95
+            ],
+            "ink": "layout-ink/en-left-KC_5.png",
+            "clean_cell_rect": [
+              160,
+              30,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "left-KC_E": {
+            "id": "left-KC_E",
+            "label": "E",
+            "side": "left",
+            "phase_index": 3,
+            "grid_position": [
+              1,
+              1
+            ],
+            "viewport_start": [
+              0,
+              0
+            ],
+            "original_active_bbox": [
+              86,
+              105,
+              154,
+              174
+            ],
+            "base": "layout-assets/en-left-KC_E-base.png",
+            "down": "layout-assets/en-left-KC_E-down.png",
+            "release": [
+              "layout-assets/en-left-KC_E-release-0.png",
+              "layout-assets/en-left-KC_E-release-1.png",
+              "layout-assets/en-left-KC_E-release-2.png"
+            ],
+            "source_frame_indices": [
+              112,
+              115,
+              116,
+              117,
+              127
+            ],
+            "ink": "layout-ink/en-left-KC_E.png",
+            "clean_cell_rect": [
+              85,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "left-KC_R": {
+            "id": "left-KC_R",
+            "label": "R",
+            "side": "left",
+            "phase_index": 4,
+            "grid_position": [
+              1,
+              2
+            ],
+            "viewport_start": [
+              0,
+              1
+            ],
+            "original_active_bbox": [
+              86,
+              105,
+              154,
+              174
+            ],
+            "base": "layout-assets/en-left-KC_R-base.png",
+            "down": "layout-assets/en-left-KC_R-down.png",
+            "release": [
+              "layout-assets/en-left-KC_R-release-0.png",
+              "layout-assets/en-left-KC_R-release-1.png",
+              "layout-assets/en-left-KC_R-release-2.png"
+            ],
+            "source_frame_indices": [
+              144,
+              147,
+              148,
+              149,
+              159
+            ],
+            "ink": "layout-ink/en-left-KC_R.png",
+            "clean_cell_rect": [
+              85,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "left-KC_T": {
+            "id": "left-KC_T",
+            "label": "T",
+            "side": "left",
+            "phase_index": 5,
+            "grid_position": [
+              1,
+              3
+            ],
+            "viewport_start": [
+              0,
+              1
+            ],
+            "original_active_bbox": [
+              160,
+              105,
+              229,
+              174
+            ],
+            "base": "layout-assets/en-left-KC_T-base.png",
+            "down": "layout-assets/en-left-KC_T-down.png",
+            "release": [
+              "layout-assets/en-left-KC_T-release-0.png",
+              "layout-assets/en-left-KC_T-release-1.png",
+              "layout-assets/en-left-KC_T-release-2.png"
+            ],
+            "source_frame_indices": [
+              176,
+              179,
+              180,
+              181,
+              191
+            ],
+            "ink": "layout-ink/en-left-KC_T.png",
+            "clean_cell_rect": [
+              160,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "left-KC_D": {
+            "id": "left-KC_D",
+            "label": "D",
+            "side": "left",
+            "phase_index": 6,
+            "grid_position": [
+              2,
+              1
+            ],
+            "viewport_start": [
+              1,
+              0
+            ],
+            "original_active_bbox": [
+              86,
+              105,
+              154,
+              174
+            ],
+            "base": "layout-assets/en-left-KC_D-base.png",
+            "down": "layout-assets/en-left-KC_D-down.png",
+            "release": [
+              "layout-assets/en-left-KC_D-release-0.png",
+              "layout-assets/en-left-KC_D-release-1.png",
+              "layout-assets/en-left-KC_D-release-2.png"
+            ],
+            "source_frame_indices": [
+              208,
+              211,
+              212,
+              213,
+              223
+            ],
+            "ink": "layout-ink/en-left-KC_D.png",
+            "clean_cell_rect": [
+              85,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "left-KC_F": {
+            "id": "left-KC_F",
+            "label": "F",
+            "side": "left",
+            "phase_index": 7,
+            "grid_position": [
+              2,
+              2
+            ],
+            "viewport_start": [
+              1,
+              1
+            ],
+            "original_active_bbox": [
+              86,
+              105,
+              154,
+              174
+            ],
+            "base": "layout-assets/en-left-KC_F-base.png",
+            "down": "layout-assets/en-left-KC_F-down.png",
+            "release": [
+              "layout-assets/en-left-KC_F-release-0.png",
+              "layout-assets/en-left-KC_F-release-1.png",
+              "layout-assets/en-left-KC_F-release-2.png"
+            ],
+            "source_frame_indices": [
+              240,
+              243,
+              244,
+              245,
+              255
+            ],
+            "ink": "layout-ink/en-left-KC_F.png",
+            "clean_cell_rect": [
+              85,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "left-KC_G": {
+            "id": "left-KC_G",
+            "label": "G",
+            "side": "left",
+            "phase_index": 8,
+            "grid_position": [
+              2,
+              3
+            ],
+            "viewport_start": [
+              1,
+              1
+            ],
+            "original_active_bbox": [
+              160,
+              106,
+              229,
+              174
+            ],
+            "base": "layout-assets/en-left-KC_G-base.png",
+            "down": "layout-assets/en-left-KC_G-down.png",
+            "release": [
+              "layout-assets/en-left-KC_G-release-0.png",
+              "layout-assets/en-left-KC_G-release-1.png",
+              "layout-assets/en-left-KC_G-release-2.png"
+            ],
+            "source_frame_indices": [
+              272,
+              275,
+              276,
+              277,
+              287
+            ],
+            "ink": "layout-ink/en-left-KC_G.png",
+            "clean_cell_rect": [
+              160,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "left-KC_C": {
+            "id": "left-KC_C",
+            "label": "C",
+            "side": "left",
+            "phase_index": 9,
+            "grid_position": [
+              3,
+              1
+            ],
+            "viewport_start": [
+              2,
+              0
+            ],
+            "original_active_bbox": [
+              86,
+              105,
+              154,
+              174
+            ],
+            "base": "layout-assets/en-left-KC_C-base.png",
+            "down": "layout-assets/en-left-KC_C-down.png",
+            "release": [
+              "layout-assets/en-left-KC_C-release-0.png",
+              "layout-assets/en-left-KC_C-release-1.png",
+              "layout-assets/en-left-KC_C-release-2.png"
+            ],
+            "source_frame_indices": [
+              304,
+              307,
+              308,
+              309,
+              319
+            ],
+            "ink": "layout-ink/en-left-KC_C.png",
+            "clean_cell_rect": [
+              85,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "left-KC_V": {
+            "id": "left-KC_V",
+            "label": "V",
+            "side": "left",
+            "phase_index": 10,
+            "grid_position": [
+              3,
+              2
+            ],
+            "viewport_start": [
+              2,
+              1
+            ],
+            "original_active_bbox": [
+              86,
+              105,
+              154,
+              174
+            ],
+            "base": "layout-assets/en-left-KC_V-base.png",
+            "down": "layout-assets/en-left-KC_V-down.png",
+            "release": [
+              "layout-assets/en-left-KC_V-release-0.png",
+              "layout-assets/en-left-KC_V-release-1.png",
+              "layout-assets/en-left-KC_V-release-2.png"
+            ],
+            "source_frame_indices": [
+              336,
+              339,
+              340,
+              341,
+              351
+            ],
+            "ink": "layout-ink/en-left-KC_V.png",
+            "clean_cell_rect": [
+              85,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "left-KC_B": {
+            "id": "left-KC_B",
+            "label": "B",
+            "side": "left",
+            "phase_index": 11,
+            "grid_position": [
+              3,
+              3
+            ],
+            "viewport_start": [
+              2,
+              1
+            ],
+            "original_active_bbox": [
+              160,
+              105,
+              229,
+              174
+            ],
+            "base": "layout-assets/en-left-KC_B-base.png",
+            "down": "layout-assets/en-left-KC_B-down.png",
+            "release": [
+              "layout-assets/en-left-KC_B-release-0.png",
+              "layout-assets/en-left-KC_B-release-1.png",
+              "layout-assets/en-left-KC_B-release-2.png"
+            ],
+            "source_frame_indices": [
+              368,
+              371,
+              372,
+              373,
+              383
+            ],
+            "ink": "layout-ink/en-left-KC_B.png",
+            "clean_cell_rect": [
+              160,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "left-KC_LALT": {
+            "id": "left-KC_LALT",
+            "label": "Alt",
+            "side": "left",
+            "phase_index": 12,
+            "grid_position": [
+              4,
+              0
+            ],
+            "viewport_start": [
+              2,
+              0
+            ],
+            "original_active_bbox": [
+              10,
+              180,
+              79,
+              249
+            ],
+            "base": "layout-assets/en-left-KC_LALT-base.png",
+            "down": "layout-assets/en-left-KC_LALT-down.png",
+            "release": [
+              "layout-assets/en-left-KC_LALT-release-0.png",
+              "layout-assets/en-left-KC_LALT-release-1.png",
+              "layout-assets/en-left-KC_LALT-release-2.png"
+            ],
+            "source_frame_indices": [
+              400,
+              403,
+              404,
+              405,
+              415
+            ],
+            "ink": "layout-ink/en-left-KC_LALT.png",
+            "clean_cell_rect": [
+              10,
+              180,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "left-KC_LCTL": {
+            "id": "left-KC_LCTL",
+            "label": "Ctrl",
+            "side": "left",
+            "phase_index": 13,
+            "grid_position": [
+              4,
+              1
+            ],
+            "viewport_start": [
+              2,
+              0
+            ],
+            "original_active_bbox": [
+              86,
+              180,
+              154,
+              249
+            ],
+            "base": "layout-assets/en-left-KC_LCTL-base.png",
+            "down": "layout-assets/en-left-KC_LCTL-down.png",
+            "release": [
+              "layout-assets/en-left-KC_LCTL-release-0.png",
+              "layout-assets/en-left-KC_LCTL-release-1.png",
+              "layout-assets/en-left-KC_LCTL-release-2.png"
+            ],
+            "source_frame_indices": [
+              432,
+              435,
+              436,
+              437,
+              447
+            ],
+            "ink": "layout-ink/en-left-KC_LCTL.png",
+            "clean_cell_rect": [
+              85,
+              180,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "left-KC_SPC": {
+            "id": "left-KC_SPC",
+            "label": "\u2423",
+            "side": "left",
+            "phase_index": 14,
+            "grid_position": [
+              4,
+              2
+            ],
+            "viewport_start": [
+              2,
+              1
+            ],
+            "original_active_bbox": [
+              85,
+              180,
+              154,
+              249
+            ],
+            "base": "layout-assets/en-left-KC_SPC-base.png",
+            "down": "layout-assets/en-left-KC_SPC-down.png",
+            "release": [
+              "layout-assets/en-left-KC_SPC-release-0.png",
+              "layout-assets/en-left-KC_SPC-release-1.png",
+              "layout-assets/en-left-KC_SPC-release-2.png"
+            ],
+            "source_frame_indices": [
+              464,
+              467,
+              468,
+              469,
+              479
+            ],
+            "ink": "layout-ink/en-left-KC_SPC.png",
+            "clean_cell_rect": [
+              85,
+              180,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "left-MO_NAV_": {
+            "id": "left-MO_NAV_",
+            "label": "Nav",
+            "side": "left",
+            "phase_index": 15,
+            "grid_position": [
+              4,
+              3
+            ],
+            "viewport_start": [
+              2,
+              1
+            ],
+            "original_active_bbox": [
+              160,
+              180,
+              228,
+              249
+            ],
+            "base": "layout-assets/en-left-MO_NAV_-base.png",
+            "down": "layout-assets/en-left-MO_NAV_-down.png",
+            "release": [
+              "layout-assets/en-left-MO_NAV_-release-0.png",
+              "layout-assets/en-left-MO_NAV_-release-1.png",
+              "layout-assets/en-left-MO_NAV_-release-2.png"
+            ],
+            "source_frame_indices": [
+              496,
+              499,
+              500,
+              501,
+              511
+            ],
+            "ink": "layout-ink/en-left-MO_NAV_.png",
+            "clean_cell_rect": [
+              160,
+              180,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          }
+        },
+        "cell_x": {
+          "0": 10,
+          "1": 86.0,
+          "2": 160
+        },
+        "cell_y": {
+          "0": 30,
+          "1": 105,
+          "2": 180.0
+        }
+      },
+      "right": {
+        "keys": {
+          "right-KC_6": {
+            "id": "right-KC_6",
+            "label": "6",
+            "side": "right",
+            "phase_index": 0,
+            "grid_position": [
+              0,
+              0
+            ],
+            "viewport_start": [
+              0,
+              0
+            ],
+            "original_active_bbox": [
+              10,
+              30,
+              79,
+              99
+            ],
+            "base": "layout-assets/en-right-KC_6-base.png",
+            "down": "layout-assets/en-right-KC_6-down.png",
+            "release": [
+              "layout-assets/en-right-KC_6-release-0.png",
+              "layout-assets/en-right-KC_6-release-1.png",
+              "layout-assets/en-right-KC_6-release-2.png"
+            ],
+            "source_frame_indices": [
+              16,
+              19,
+              20,
+              21,
+              31
+            ],
+            "ink": "layout-ink/en-right-KC_6.png",
+            "clean_cell_rect": [
+              10,
+              30,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "right-KC_7": {
+            "id": "right-KC_7",
+            "label": "7",
+            "side": "right",
+            "phase_index": 1,
+            "grid_position": [
+              0,
+              1
+            ],
+            "viewport_start": [
+              0,
+              0
+            ],
+            "original_active_bbox": [
+              85,
+              30,
+              154,
+              99
+            ],
+            "base": "layout-assets/en-right-KC_7-base.png",
+            "down": "layout-assets/en-right-KC_7-down.png",
+            "release": [
+              "layout-assets/en-right-KC_7-release-0.png",
+              "layout-assets/en-right-KC_7-release-1.png",
+              "layout-assets/en-right-KC_7-release-2.png"
+            ],
+            "source_frame_indices": [
+              48,
+              51,
+              52,
+              53,
+              63
+            ],
+            "ink": "layout-ink/en-right-KC_7.png",
+            "clean_cell_rect": [
+              85,
+              30,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "right-KC_8": {
+            "id": "right-KC_8",
+            "label": "8",
+            "side": "right",
+            "phase_index": 2,
+            "grid_position": [
+              0,
+              2
+            ],
+            "viewport_start": [
+              0,
+              1
+            ],
+            "original_active_bbox": [
+              85,
+              30,
+              154,
+              99
+            ],
+            "base": "layout-assets/en-right-KC_8-base.png",
+            "down": "layout-assets/en-right-KC_8-down.png",
+            "release": [
+              "layout-assets/en-right-KC_8-release-0.png",
+              "layout-assets/en-right-KC_8-release-1.png",
+              "layout-assets/en-right-KC_8-release-2.png"
+            ],
+            "source_frame_indices": [
+              80,
+              83,
+              84,
+              85,
+              95
+            ],
+            "ink": "layout-ink/en-right-KC_8.png",
+            "clean_cell_rect": [
+              85,
+              30,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "right-KC_Y": {
+            "id": "right-KC_Y",
+            "label": "Y",
+            "side": "right",
+            "phase_index": 3,
+            "grid_position": [
+              1,
+              0
+            ],
+            "viewport_start": [
+              0,
+              0
+            ],
+            "original_active_bbox": [
+              10,
+              106,
+              79,
+              174
+            ],
+            "base": "layout-assets/en-right-KC_Y-base.png",
+            "down": "layout-assets/en-right-KC_Y-down.png",
+            "release": [
+              "layout-assets/en-right-KC_Y-release-0.png",
+              "layout-assets/en-right-KC_Y-release-1.png",
+              "layout-assets/en-right-KC_Y-release-2.png"
+            ],
+            "source_frame_indices": [
+              112,
+              115,
+              116,
+              117,
+              127
+            ],
+            "ink": "layout-ink/en-right-KC_Y.png",
+            "clean_cell_rect": [
+              10,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "right-KC_U": {
+            "id": "right-KC_U",
+            "label": "U",
+            "side": "right",
+            "phase_index": 4,
+            "grid_position": [
+              1,
+              1
+            ],
+            "viewport_start": [
+              0,
+              0
+            ],
+            "original_active_bbox": [
+              85,
+              105,
+              154,
+              174
+            ],
+            "base": "layout-assets/en-right-KC_U-base.png",
+            "down": "layout-assets/en-right-KC_U-down.png",
+            "release": [
+              "layout-assets/en-right-KC_U-release-0.png",
+              "layout-assets/en-right-KC_U-release-1.png",
+              "layout-assets/en-right-KC_U-release-2.png"
+            ],
+            "source_frame_indices": [
+              144,
+              147,
+              148,
+              149,
+              159
+            ],
+            "ink": "layout-ink/en-right-KC_U.png",
+            "clean_cell_rect": [
+              85,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "right-KC_I": {
+            "id": "right-KC_I",
+            "label": "I",
+            "side": "right",
+            "phase_index": 5,
+            "grid_position": [
+              1,
+              2
+            ],
+            "viewport_start": [
+              0,
+              1
+            ],
+            "original_active_bbox": [
+              85,
+              105,
+              154,
+              174
+            ],
+            "base": "layout-assets/en-right-KC_I-base.png",
+            "down": "layout-assets/en-right-KC_I-down.png",
+            "release": [
+              "layout-assets/en-right-KC_I-release-0.png",
+              "layout-assets/en-right-KC_I-release-1.png",
+              "layout-assets/en-right-KC_I-release-2.png"
+            ],
+            "source_frame_indices": [
+              176,
+              179,
+              180,
+              181,
+              191
+            ],
+            "ink": "layout-ink/en-right-KC_I.png",
+            "clean_cell_rect": [
+              85,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "right-KC_H": {
+            "id": "right-KC_H",
+            "label": "H",
+            "side": "right",
+            "phase_index": 6,
+            "grid_position": [
+              2,
+              0
+            ],
+            "viewport_start": [
+              1,
+              0
+            ],
+            "original_active_bbox": [
+              10,
+              105,
+              79,
+              174
+            ],
+            "base": "layout-assets/en-right-KC_H-base.png",
+            "down": "layout-assets/en-right-KC_H-down.png",
+            "release": [
+              "layout-assets/en-right-KC_H-release-0.png",
+              "layout-assets/en-right-KC_H-release-1.png",
+              "layout-assets/en-right-KC_H-release-2.png"
+            ],
+            "source_frame_indices": [
+              208,
+              211,
+              212,
+              213,
+              223
+            ],
+            "ink": "layout-ink/en-right-KC_H.png",
+            "clean_cell_rect": [
+              10,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "right-KC_J": {
+            "id": "right-KC_J",
+            "label": "J",
+            "side": "right",
+            "phase_index": 7,
+            "grid_position": [
+              2,
+              1
+            ],
+            "viewport_start": [
+              1,
+              0
+            ],
+            "original_active_bbox": [
+              85,
+              105,
+              154,
+              174
+            ],
+            "base": "layout-assets/en-right-KC_J-base.png",
+            "down": "layout-assets/en-right-KC_J-down.png",
+            "release": [
+              "layout-assets/en-right-KC_J-release-0.png",
+              "layout-assets/en-right-KC_J-release-1.png",
+              "layout-assets/en-right-KC_J-release-2.png"
+            ],
+            "source_frame_indices": [
+              240,
+              243,
+              244,
+              245,
+              255
+            ],
+            "ink": "layout-ink/en-right-KC_J.png",
+            "clean_cell_rect": [
+              85,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "right-KC_K": {
+            "id": "right-KC_K",
+            "label": "K",
+            "side": "right",
+            "phase_index": 8,
+            "grid_position": [
+              2,
+              2
+            ],
+            "viewport_start": [
+              1,
+              1
+            ],
+            "original_active_bbox": [
+              86,
+              105,
+              154,
+              174
+            ],
+            "base": "layout-assets/en-right-KC_K-base.png",
+            "down": "layout-assets/en-right-KC_K-down.png",
+            "release": [
+              "layout-assets/en-right-KC_K-release-0.png",
+              "layout-assets/en-right-KC_K-release-1.png",
+              "layout-assets/en-right-KC_K-release-2.png"
+            ],
+            "source_frame_indices": [
+              272,
+              275,
+              276,
+              277,
+              287
+            ],
+            "ink": "layout-ink/en-right-KC_K.png",
+            "clean_cell_rect": [
+              85,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "right-KC_N": {
+            "id": "right-KC_N",
+            "label": "N",
+            "side": "right",
+            "phase_index": 9,
+            "grid_position": [
+              3,
+              0
+            ],
+            "viewport_start": [
+              2,
+              0
+            ],
+            "original_active_bbox": [
+              10,
+              106,
+              79,
+              174
+            ],
+            "base": "layout-assets/en-right-KC_N-base.png",
+            "down": "layout-assets/en-right-KC_N-down.png",
+            "release": [
+              "layout-assets/en-right-KC_N-release-0.png",
+              "layout-assets/en-right-KC_N-release-1.png",
+              "layout-assets/en-right-KC_N-release-2.png"
+            ],
+            "source_frame_indices": [
+              304,
+              307,
+              308,
+              309,
+              319
+            ],
+            "ink": "layout-ink/en-right-KC_N.png",
+            "clean_cell_rect": [
+              10,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "right-KC_M": {
+            "id": "right-KC_M",
+            "label": "M",
+            "side": "right",
+            "phase_index": 10,
+            "grid_position": [
+              3,
+              1
+            ],
+            "viewport_start": [
+              2,
+              0
+            ],
+            "original_active_bbox": [
+              86,
+              105,
+              154,
+              174
+            ],
+            "base": "layout-assets/en-right-KC_M-base.png",
+            "down": "layout-assets/en-right-KC_M-down.png",
+            "release": [
+              "layout-assets/en-right-KC_M-release-0.png",
+              "layout-assets/en-right-KC_M-release-1.png",
+              "layout-assets/en-right-KC_M-release-2.png"
+            ],
+            "source_frame_indices": [
+              336,
+              339,
+              340,
+              341,
+              351
+            ],
+            "ink": "layout-ink/en-right-KC_M.png",
+            "clean_cell_rect": [
+              85,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "right-KC_COMM": {
+            "id": "right-KC_COMM",
+            "label": ",",
+            "side": "right",
+            "phase_index": 11,
+            "grid_position": [
+              3,
+              2
+            ],
+            "viewport_start": [
+              2,
+              1
+            ],
+            "original_active_bbox": [
+              86,
+              105,
+              154,
+              174
+            ],
+            "base": "layout-assets/en-right-KC_COMM-base.png",
+            "down": "layout-assets/en-right-KC_COMM-down.png",
+            "release": [
+              "layout-assets/en-right-KC_COMM-release-0.png",
+              "layout-assets/en-right-KC_COMM-release-1.png",
+              "layout-assets/en-right-KC_COMM-release-2.png"
+            ],
+            "source_frame_indices": [
+              368,
+              371,
+              372,
+              373,
+              383
+            ],
+            "ink": "layout-ink/en-right-KC_COMM.png",
+            "clean_cell_rect": [
+              85,
+              105,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "right-KC_BSPC": {
+            "id": "right-KC_BSPC",
+            "label": "\u232b",
+            "side": "right",
+            "phase_index": 12,
+            "grid_position": [
+              4,
+              0
+            ],
+            "viewport_start": [
+              2,
+              0
+            ],
+            "original_active_bbox": [
+              10,
+              180,
+              79,
+              249
+            ],
+            "base": "layout-assets/en-right-KC_BSPC-base.png",
+            "down": "layout-assets/en-right-KC_BSPC-down.png",
+            "release": [
+              "layout-assets/en-right-KC_BSPC-release-0.png",
+              "layout-assets/en-right-KC_BSPC-release-1.png",
+              "layout-assets/en-right-KC_BSPC-release-2.png"
+            ],
+            "source_frame_indices": [
+              400,
+              403,
+              404,
+              405,
+              415
+            ],
+            "ink": "layout-ink/en-right-KC_BSPC.png",
+            "clean_cell_rect": [
+              10,
+              180,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "right-KC_ENT": {
+            "id": "right-KC_ENT",
+            "label": "\u21b5",
+            "side": "right",
+            "phase_index": 13,
+            "grid_position": [
+              4,
+              1
+            ],
+            "viewport_start": [
+              2,
+              0
+            ],
+            "original_active_bbox": [
+              85,
+              180,
+              154,
+              249
+            ],
+            "base": "layout-assets/en-right-KC_ENT-base.png",
+            "down": "layout-assets/en-right-KC_ENT-down.png",
+            "release": [
+              "layout-assets/en-right-KC_ENT-release-0.png",
+              "layout-assets/en-right-KC_ENT-release-1.png",
+              "layout-assets/en-right-KC_ENT-release-2.png"
+            ],
+            "source_frame_indices": [
+              432,
+              435,
+              436,
+              437,
+              447
+            ],
+            "ink": "layout-ink/en-right-KC_ENT.png",
+            "clean_cell_rect": [
+              85,
+              180,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "right-KC_LGUI": {
+            "id": "right-KC_LGUI",
+            "label": "Super",
+            "side": "right",
+            "phase_index": 14,
+            "grid_position": [
+              4,
+              2
+            ],
+            "viewport_start": [
+              2,
+              1
+            ],
+            "original_active_bbox": [
+              85,
+              180,
+              154,
+              249
+            ],
+            "base": "layout-assets/en-right-KC_LGUI-base.png",
+            "down": "layout-assets/en-right-KC_LGUI-down.png",
+            "release": [
+              "layout-assets/en-right-KC_LGUI-release-0.png",
+              "layout-assets/en-right-KC_LGUI-release-1.png",
+              "layout-assets/en-right-KC_LGUI-release-2.png"
+            ],
+            "source_frame_indices": [
+              464,
+              467,
+              468,
+              469,
+              479
+            ],
+            "ink": "layout-ink/en-right-KC_LGUI.png",
+            "clean_cell_rect": [
+              85,
+              180,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          },
+          "right-KC_RALT": {
+            "id": "right-KC_RALT",
+            "label": "Alt",
+            "side": "right",
+            "phase_index": 15,
+            "grid_position": [
+              4,
+              3
+            ],
+            "viewport_start": [
+              2,
+              1
+            ],
+            "original_active_bbox": [
+              160,
+              180,
+              229,
+              249
+            ],
+            "base": "layout-assets/en-right-KC_RALT-base.png",
+            "down": "layout-assets/en-right-KC_RALT-down.png",
+            "release": [
+              "layout-assets/en-right-KC_RALT-release-0.png",
+              "layout-assets/en-right-KC_RALT-release-1.png",
+              "layout-assets/en-right-KC_RALT-release-2.png"
+            ],
+            "source_frame_indices": [
+              496,
+              499,
+              500,
+              501,
+              511
+            ],
+            "ink": "layout-ink/en-right-KC_RALT.png",
+            "clean_cell_rect": [
+              160,
+              180,
+              70,
+              70
+            ],
+            "release_alpha": [
+              0.730612,
+              0.093878,
+              0
+            ]
+          }
+        },
+        "cell_x": {
+          "0": 10,
+          "1": 85.0,
+          "2": 160
+        },
+        "cell_y": {
+          "0": 30,
+          "1": 105,
+          "2": 180.0
+        }
+      }
+    }
+  },
+  "sources": [
+    {
+      "locale": "ru",
+      "side": "left",
+      "clip": "assets/3d/sm62/references/display-layout-upload-v02/video_aaa2e5319103.mp4",
+      "sha256": "2f184d9aa3a2fc67fdb884862e78c40c34320af21c00edd1a244d1e50a310459",
+      "semantic_sequence": [
+        "3",
+        "4",
+        "5",
+        "E",
+        "R",
+        "T",
+        "D",
+        "F",
+        "G",
+        "C",
+        "V",
+        "B",
+        "Alt",
+        "Ctrl",
+        "\u2423",
+        "Nav"
+      ]
+    },
+    {
+      "locale": "ru",
+      "side": "right",
+      "clip": "assets/3d/sm62/references/display-layout-upload-v02/video_a33a9a2af2f7.mp4",
+      "sha256": "6b7fd54c79ddf4300e55a6fbf88d22dbd0c41aaed1e7e07debec178bc8a1cef0",
+      "semantic_sequence": [
+        "6",
+        "7",
+        "8",
+        "Y",
+        "U",
+        "I",
+        "H",
+        "J",
+        "K",
+        "N",
+        "M",
+        ",",
+        "\u232b",
+        "\u21b5",
+        "Super",
+        "Alt"
+      ]
+    },
+    {
+      "locale": "en",
+      "side": "left",
+      "clip": "assets/3d/sm62/references/display-layout-upload-v02/video_e74fb4d5e9f5.mp4",
+      "sha256": "74de7285f1b2fb2a852053c017138824294aaa5e91ea19bb7579e4ec2f2200ec",
+      "semantic_sequence": [
+        "3",
+        "4",
+        "5",
+        "E",
+        "R",
+        "T",
+        "D",
+        "F",
+        "G",
+        "C",
+        "V",
+        "B",
+        "Alt",
+        "Ctrl",
+        "\u2423",
+        "Nav"
+      ]
+    },
+    {
+      "locale": "en",
+      "side": "right",
+      "clip": "assets/3d/sm62/references/display-layout-upload-v02/video_9f0a90dc27f5.mp4",
+      "sha256": "c7fb4fd132860dc076acff060255d850e6315352a326763928efed6b357d8c48",
+      "semantic_sequence": [
+        "6",
+        "7",
+        "8",
+        "Y",
+        "U",
+        "I",
+        "H",
+        "J",
+        "K",
+        "N",
+        "M",
+        ",",
+        "\u232b",
+        "\u21b5",
+        "Super",
+        "Alt"
+      ]
+    }
+  ],
+  "highlight_renderer": {
+    "version": 3,
+    "fill": "#E0B85A",
+    "cell_rect": [
+      70,
+      70
+    ],
+    "corner_radius": 6,
+    "grid_x": [
+      10,
+      85,
+      160
+    ],
+    "grid_y": [
+      30,
+      105,
+      180
+    ],
+    "supersampling": 3,
+    "glyphs": "original source peak-frame character coverage",
+    "release": "source-frame median gold opacity; original 20fps timing"
+  }
+}

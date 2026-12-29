@@ -1,0 +1,65 @@
+/* Reference canvas 2541×1268. Four unequal tracks reproduce both staggered rows.
+   The cable cutout uses the supplied original RGBA image without cropping. */
+.product-page--sm62 #connection{--cn: min(calc(100vw / 2541),calc(100svh / 1268));--connection-card:#e3e1de;--connection-surface:#f1efec;--connection-ink:#242225;--connection-muted:#66625f;--connection-frame:#929292;box-sizing:border-box;min-height:100svh;height:auto;max-height:none;padding:calc(86 * var(--cn)) calc(100vw * 100 / 2541 - (100vw - 100%)) calc(86 * var(--cn)) calc(100vw * 99 / 2541);background:var(--connection-surface);color:var(--connection-ink);border:0;align-items:center}
+:root[data-theme=dark] .product-page--sm62 #connection{--connection-card:#363636;--connection-surface:#1e1e1e;--connection-ink:#f0eeeb;--connection-muted:#b7b4b1;--connection-frame:#5b5b5b}
+#connection>.sm62-editorial__inner{width:100%;height:auto;display:block;min-height:0}
+#connection .sm62-connection__header{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;min-height:calc(151 * var(--cn));margin-bottom:0}
+.product-page--sm62 #connection h2{margin:0;max-width:none;font-size:max(38px,calc(64 * var(--cn)));font-weight:650;line-height:.98;letter-spacing:normal;text-wrap:initial}
+#connection h2 span{display:block}
+#connection .sm62-lead{width:calc(352 * var(--cn));max-width:none;flex:none;margin:calc(28 * var(--cn)) 0 0;font-size:max(16px,calc(19 * var(--cn)));line-height:1.18;text-align:left;color:var(--connection-muted);text-wrap:pretty}
+#connection .sm62-lead.sm62-connection__lead--authored{width:max-content;max-width:100%;text-wrap:initial}
+#connection .sm62-connection__line{display:block}
+@media(max-width:1100px){#connection .sm62-lead.sm62-connection__lead--authored{width:auto}#connection .sm62-connection__line{display:inline}}
+#connection .sm62-connection__bento{display:grid;grid-template-columns:calc(400 * 100% / 2342) calc(400 * 100% / 2342) minmax(0,1fr) calc(400 * 100% / 2342);grid-template-rows:max(230px,calc(374 * var(--cn))) max(240px,calc(398 * var(--cn)));gap:calc(50 * var(--cn));margin:0}
+#connection .sm62-connection__pair{display:contents}
+#connection .sm62-connection__card{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:20px;min-width:0;min-height:0;padding:clamp(18px,calc(32 * var(--cn)),40px);border-radius:8px;background:var(--connection-card);text-align:left;cursor:default}
+#connection .sm62-connection__number{--number-u:clamp(10px,min(.625vw,1.111111vh),24px);display:block;flex:none;font-size:clamp(calc(1.2075 * var(--number-u)),1.4375vw,calc(1.495 * var(--number-u)));font-weight:500;line-height:1.35;letter-spacing:.08em;color:var(--sm-muted);text-box-trim:trim-both;text-box-edge:cap alphabetic}
+@supports not (text-box-trim:trim-both){#connection .sm62-connection__number{transform:translateY(-.28em)}}
+@media(max-width:980px){#connection .sm62-connection__number{font-size:16px}}
+#connection .sm62-connection__copy{width:100%;margin:auto 0 0}
+#connection .sm62-connection__copy h3{margin:0 0 clamp(12px,calc(16 * var(--cn)),20px);font-family:inherit;font-weight:650;font-size:max(20px,calc(30 * var(--cn)));line-height:1.13;text-wrap:balance}
+#connection .sm62-connection__copy h3::after{content:"";display:block;width:36%;height:1px;margin-top:clamp(12px,calc(16 * var(--cn)),20px);background:var(--connection-frame)}
+#connection .sm62-connection__copy p{margin:0;max-width:none;font-size:max(16px,calc(19 * var(--cn)));line-height:1.45;color:var(--connection-muted);text-wrap:pretty;white-space:pre-line}
+#connection .sm62-connection__point{display:block;position:relative;padding-left:14px;white-space:normal}
+#connection .sm62-connection__point::before{content:"·";position:absolute;left:0;top:0;color:var(--connection-muted);font-weight:400}
+#connection .sm62-connection__copy p+p{margin-top:max(18px,calc(34 * var(--cn)))}
+#connection .sm62-connection__media{position:relative;min-width:0;min-height:0;width:100%;height:100%;margin:0;border-radius:8px;overflow:hidden;background:#111214}
+#connection .sm62-connection__media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;aspect-ratio:auto}
+#connection .sm62-connection__pair--0 .sm62-connection__card{grid-column:1;grid-row:1}
+#connection .sm62-connection__media--0{grid-column:2/4;grid-row:1}
+#connection .sm62-connection__pair--1 .sm62-connection__card{grid-column:4;grid-row:1}
+#connection .sm62-connection__media--1{grid-column:3/5;grid-row:2}
+#connection .sm62-connection__pair--2 .sm62-connection__card{grid-column:2;grid-row:2}
+#connection .sm62-connection__kit{grid-column:1;grid-row:2;position:relative;isolation:isolate;display:grid;place-items:center;min-width:0;min-height:0;width:100%;height:100%;margin:0;padding:0;overflow:hidden}
+#connection .sm62-connection__kit img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;object-position:center bottom;filter:drop-shadow(2px 3px 2px rgb(0 0 0 / .35)) drop-shadow(5px 8px 7px rgb(0 0 0 / .22))}
+#connection .sm62-connection__card::after,#connection .sm62-connection__media::after{content:"";position:absolute;z-index:1;inset:0;box-sizing:border-box;border:1px solid var(--connection-frame);border-radius:inherit;pointer-events:none}
+#connection .sm62-connection__kit.cable-emergence-active>img{visibility:hidden}
+#connection .sm62-cable-piece{position:absolute;inset:0;pointer-events:none;z-index:0;transform:translateY(calc(100% + 32px));filter:drop-shadow(2px 3px 2px rgb(0 0 0 / .35)) drop-shadow(5px 8px 7px rgb(0 0 0 / .22))}
+#connection .sm62-cable-piece[data-cable-piece=c],#connection .sm62-cable-piece[data-cable-piece=a]{z-index:1}
+#connection .sm62-cable-piece img{filter:none;mask-size:contain;mask-position:center bottom;mask-repeat:no-repeat}
+#connection .sm62-connection__kit::after{content:"";position:absolute;z-index:2;left:0;right:0;bottom:0;height:1px;background:var(--connection-frame);pointer-events:none}
+@media(min-width:1101px) and (max-width:1700px){
+ .product-page--sm62 #connection{padding-block:40px}
+ #connection .sm62-connection__bento{grid-template-rows:270px 270px}
+ #connection .sm62-connection__header{margin-bottom:28px}
+ #connection .sm62-lead{width:260px}
+ #connection .sm62-connection__card{padding:18px}
+ #connection .sm62-connection__copy h3{margin-bottom:18px}
+ #connection .sm62-connection__copy p{line-height:1.3}
+ #connection .sm62-connection__copy p+p{margin-top:18px}
+}
+@media(max-width:1100px){
+ .product-page--sm62 #connection{padding:64px 5vw;min-height:0}
+ #connection .sm62-connection__header{display:block;margin-bottom:32px}
+ .product-page--sm62 #connection h2{font-size:clamp(38px,6vw,60px)}
+ #connection .sm62-lead{width:auto;max-width:48ch;margin-top:24px;font-size:17px;line-height:1.5}
+ #connection .sm62-connection__bento{display:flex;flex-direction:column;gap:28px}
+ #connection .sm62-connection__pair{display:flex;flex-direction:column;gap:20px}
+ #connection .sm62-connection__card{padding:24px;border-radius:8px}
+ #connection .sm62-connection__copy h3{font-size:26px;margin-bottom:22px}
+ #connection .sm62-connection__copy p{font-size:17px;line-height:1.45;max-width:38ch}
+ #connection .sm62-connection__copy p+p{margin-top:22px}
+ #connection .sm62-connection__media{height:auto;aspect-ratio:2.4;border-radius:8px}
+ #connection .sm62-connection__kit{height:auto;min-height:180px;aspect-ratio:2274/2250;max-height:440px}
+}
+@media(max-width:600px){#connection .sm62-connection__media{aspect-ratio:1.55}#connection .sm62-connection__copy h3{font-size:24px}}

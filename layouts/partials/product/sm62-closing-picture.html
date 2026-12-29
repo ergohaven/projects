@@ -1,0 +1,7 @@
+{{ $source := resources.Get "images/products/sm62/closing/desk-game-photo-v04.jpg" }}
+{{ if not $source }}{{ errorf "SM62 CTA desk photograph missing" }}{{ end }}
+{{ $small := $source.Resize "960x webp q90" }}
+{{ $medium := $source.Resize "1600x webp q90" }}
+{{ $large := $source.Resize "2560x webp q92" }}
+{{ $native := $source.Resize "3840x webp q92" }}
+<picture><source type="image/webp" srcset="{{ $small.RelPermalink }} 960w, {{ $medium.RelPermalink }} 1600w, {{ $large.RelPermalink }} 2560w, {{ $native.RelPermalink }} 3840w" sizes="100vw"><img src="{{ $source.RelPermalink }}" width="{{ $source.Width }}" height="{{ $source.Height }}" alt="{{ if eq .Language.Lang "ru" }}Клавиатура SM62 с двумя дисплеями на рабочем столе перед монитором{{ else }}SM62 keyboard with two displays on a desk in front of a monitor{{ end }}" loading="lazy" decoding="async"></picture>

@@ -1,0 +1,112 @@
+{{ if ne .TranslationKey "sm62" }}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{ end }}
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f4f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1e1e1e" media="(prefers-color-scheme: dark)">
+{{ if eq .TranslationKey "phenom" }}
+{{ $layoutMode := resources.Get "js/phenom-layout-mode.js" | minify | fingerprint "sha256" }}
+<script src="{{ $layoutMode.RelPermalink }}" integrity="{{ $layoutMode.Data.Integrity }}"></script>
+{{ end }}
+
+<script>
+  (function () {
+    var preference = window.matchMedia('(prefers-color-scheme: dark)');
+    var theme = preference.matches ? 'dark' : 'light';
+    {{ if ne .TranslationKey "sm62" }}
+    try {
+      var saved = localStorage.getItem('ergohaven-projects-theme');
+      if (saved === 'light' || saved === 'dark') theme = saved;
+    } catch (_) {
+      // The system preference remains authoritative when storage is unavailable.
+    }
+    {{ end }}
+    document.documentElement.dataset.theme = theme;
+  }());
+</script>
+
+{{ $pageTitle := .Params.meta_title | default .Title }}
+{{ $description := .Params.description | default site.Home.Params.description }}
+{{ $alternatePath := strings.TrimPrefix "/" (.Params.alternate_path | default "") }}
+{{ $alternateURL := printf "%s%s" site.Params.alternateBaseURL $alternatePath }}
+
+<title>{{ $pageTitle }}</title>
+<meta name="description" content="{{ $description }}">
+<meta name="author" content="Ergohaven">
+<link rel="canonical" href="{{ printf "%s%s" site.Params.localeDomain $alternatePath }}">
+<link rel="alternate" hreflang="{{ site.Params.alternateLanguage }}" href="{{ $alternateURL }}">
+<link rel="alternate" hreflang="{{ site.Language.Lang }}" href="{{ printf "%s%s" site.Params.localeDomain $alternatePath }}">
+<link rel="alternate" hreflang="x-default" href="{{ printf "https://projects.eh.industries/%s" $alternatePath }}">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ergohaven Projects">
+<meta property="og:title" content="{{ $pageTitle }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{ printf "%s%s" site.Params.localeDomain $alternatePath }}">
+<meta property="og:locale" content="{{ replace site.Language.Locale "-" "_" }}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ $pageTitle }}">
+<meta name="twitter:description" content="{{ $description }}">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500;700;900&display=swap">
+{{ $styles := resources.Get "css/sm62-site-base.css" }}
+{{ if eq .TranslationKey "sm62" }}{{ $styles = resources.FromString "css/sm62-motion-base.css" (replaceRE `\(prefers-reduced-motion:\s*reduce\)` `(max-width:980px) and (prefers-reduced-motion:reduce)` $styles.Content) }}{{ end }}
+{{ if eq .TranslationKey "phenom" }}{{ $styles = partial "phenom/viewport-styles.html" $styles }}{{ end }}
+{{ $styles = $styles | minify | fingerprint "sha256" }}
+<link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}">
+{{ if .Params.editorial_layout }}
+  {{ $editorialStyles := resources.Get "css/sm62-editorial-base.css" }}
+  {{ if eq .TranslationKey "phenom" }}{{ $editorialStyles = partial "phenom/viewport-styles.html" $editorialStyles }}{{ end }}
+  {{ $editorialStyles = $editorialStyles | minify | fingerprint "sha256" }}
+  <link rel="stylesheet" href="{{ $editorialStyles.RelPermalink }}" integrity="{{ $editorialStyles.Data.Integrity }}">
+{{ end }}
+{{ if eq .TranslationKey "phenom" }}
+  {{ $mobileStyles := partial "phenom/viewport-styles.html" (resources.Get "css/phenom-mobile.css") | minify | fingerprint "sha256" }}
+  <link rel="stylesheet" href="{{ $mobileStyles.RelPermalink }}" integrity="{{ $mobileStyles.Data.Integrity }}">
+  {{ $artDirectionStyles := partial "phenom/viewport-styles.html" (resources.Get "css/phenom-art-direction.css") | minify | fingerprint "sha256" }}
+  <link rel="stylesheet" href="{{ $artDirectionStyles.RelPermalink }}" integrity="{{ $artDirectionStyles.Data.Integrity }}">
+  {{ $desktopSiteStyles := resources.Get "css/phenom-desktop-site.css" | minify | fingerprint "sha256" }}
+  <link rel="stylesheet" href="{{ $desktopSiteStyles.RelPermalink }}" integrity="{{ $desktopSiteStyles.Data.Integrity }}">
+  {{ $mobileScript := resources.Get "js/phenom-mobile.js" | minify | fingerprint "sha256" }}
+  <script src="{{ $mobileScript.RelPermalink }}" integrity="{{ $mobileScript.Data.Integrity }}" defer></script>
+  {{ $diagnostics := resources.Get "js/phenom-preview-diagnostics.js" | minify | fingerprint "sha256" }}
+  <script src="{{ $diagnostics.RelPermalink }}" integrity="{{ $diagnostics.Data.Integrity }}" defer></script>
+{{ end }}
+{{ if eq .TranslationKey "k04" }}
+  {{ $k04Styles := resources.Get "css/k04-phenom-format.css" | minify | fingerprint "sha256" }}
+  <link rel="stylesheet" href="{{ $k04Styles.RelPermalink }}" integrity="{{ $k04Styles.Data.Integrity }}">
+  {{ $k04Specs := resources.Get "css/k04-specs-reference.css" | minify | fingerprint "sha256" }}
+  <link rel="stylesheet" href="{{ $k04Specs.RelPermalink }}" integrity="{{ $k04Specs.Data.Integrity }}">
+  {{ $k04Script := resources.Get "js/k04-layout.js" | minify | fingerprint "sha256" }}
+  <script src="{{ $k04Script.RelPermalink }}" integrity="{{ $k04Script.Data.Integrity }}" defer></script>
+  {{ $k04ExplodedCSS := resources.Get "css/k04-exploded.css" | minify | fingerprint "sha256" }}
+  <link rel="stylesheet" href="{{ $k04ExplodedCSS.RelPermalink }}" integrity="{{ $k04ExplodedCSS.Data.Integrity }}">
+  {{ $k04ExplodedJS := resources.Get "js/k04-exploded.js" | minify | fingerprint "sha256" }}
+  <script src="{{ $k04ExplodedJS.RelPermalink }}" integrity="{{ $k04ExplodedJS.Data.Integrity }}" defer></script>
+{{ end }}
+{{ if eq .TranslationKey "macropad" }}
+  {{ $macropadStyles := resources.Get "css/macropad-phenom-format.css" | minify | fingerprint "sha256" }}
+  <link rel="stylesheet" href="{{ $macropadStyles.RelPermalink }}" integrity="{{ $macropadStyles.Data.Integrity }}">
+  {{ $switchStyles := resources.Get "css/macropad-exploded.css" | minify | fingerprint "sha256" }}
+  <link rel="stylesheet" href="{{ $switchStyles.RelPermalink }}" integrity="{{ $switchStyles.Data.Integrity }}">
+  {{ $switchScript := slice (resources.Get "js/macropad-frame-cache.js") (resources.Get "js/macropad-exploded.js") | resources.Concat "js/macropad-switch-sequence.js" | minify | fingerprint "sha256" }}
+  <script src="{{ $switchScript.RelPermalink }}" integrity="{{ $switchScript.Data.Integrity }}" defer></script>
+  {{ $macropadSpecs := resources.Get "css/macropad-specs-reference.css" | minify | fingerprint "sha256" }}
+  <link rel="stylesheet" href="{{ $macropadSpecs.RelPermalink }}" integrity="{{ $macropadSpecs.Data.Integrity }}">
+{{ end }}
+{{ $script := resources.Get "js/sm62-site-base.js" | minify | fingerprint "sha256" }}
+<script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
+
+{{ $schema := dict
+  "@context" "https://schema.org"
+  "@type" (cond .IsHome "CollectionPage" "Product")
+  "name" .Title
+  "description" $description
+  "url" (printf "%s%s" site.Params.localeDomain $alternatePath)
+  "brand" (dict "@type" "Brand" "name" "Ergohaven")
+}}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+
+{{ with resources.Get "images/brand/favicon.svg" }}<link rel="icon" type="image/svg+xml" href="{{ .RelPermalink }}">{{ end }}

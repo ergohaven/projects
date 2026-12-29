@@ -1,0 +1,40 @@
+{{- $ru := eq .Language.Lang "ru" -}}
+<section id="software" class="sm62-entropy" aria-labelledby="software-title">
+  <div class="sm62-entropy__field" aria-hidden="true"><canvas></canvas><canvas></canvas></div>
+  <div class="sm62-entropy__media">
+    <div class="sm62-entropy__screen" data-theme-video-group data-entropy-video>
+      {{- $lang := .Language.Lang -}}
+      {{- range slice "light" "dark" -}}
+      {{- $video := resources.Get (printf "videos/products/sm62/entropy/entropy_sm62_%s_%s.mp4" $lang .) -}}
+      {{- $poster := resources.Get (printf "videos/products/sm62/entropy/entropy_sm62_%s_%s.jpg" $lang .) -}}
+      <video data-theme-video="{{ . }}" muted loop playsinline preload="none" width="2880" height="1658" data-poster="{{ $poster.RelPermalink }}" aria-label="{{ if $ru }}Интерфейс Entropy с раскладкой SM62 и слоями клавиатуры{{ else }}Entropy interface with SM62 keyboard layout and layers{{ end }}"><source data-src="{{ $video.RelPermalink }}" type="video/mp4"></video>
+      {{- end }}
+    </div>
+    <script>(()=>{const group=document.currentScript.previousElementSibling;group.querySelectorAll('video').forEach(video=>{video.addEventListener('play',()=>{video.controls=false;});video.addEventListener('pause',()=>{if(video.readyState>=2 && !(window.sm62ReducedMotion ?? matchMedia('(prefers-reduced-motion: reduce)')).matches && group.hasAttribute('data-video-in-view')&&video.getAttribute('aria-hidden')!=='true')video.controls=true;});video.addEventListener('loadeddata',()=>{setTimeout(()=>{if(video.paused && group.hasAttribute('data-video-in-view')&&video.getAttribute('aria-hidden')!=='true')video.controls=true;},500);});});})();</script>
+  </div>
+  <div class="sm62-entropy__copy">
+    <h2 id="software-title" aria-label="{{ .Params.software.title }}">{{ range .Params.software.title_lines }}<span class="section-title__line" aria-hidden="true">{{ . }}</span>{{ end }}</h2>
+    {{ range .Params.software.paragraphs }}<p class="sm62-lead">{{ range $i, $line := split . "\n" }}{{ if $i }}<br>{{ end }}{{ $line }}{{ end }}</p>{{ end }}
+    <a class="sm62-entropy__action" href="{{ .Params.software.url }}">{{ .Params.software.cta }}</a>
+
+  </div>
+  <script data-sm62-entropy-reading>
+    (() => {
+      const section = document.currentScript.parentElement;
+      const heading = section.querySelector('#software-title');
+      const media = section.querySelector('.sm62-entropy__media');
+      const copy = section.querySelector('.sm62-entropy__copy');
+      const mobile = matchMedia('(max-width:980px) and (pointer:coarse)');
+      // Move the existing heading, keeping visual and reading order together.
+      // Restore its original desktop parent when the viewport grows again.
+      const syncReadingOrder = () => {
+        if (mobile.matches) section.insertBefore(heading, media);
+        else copy.insertBefore(heading, copy.firstChild);
+      };
+      syncReadingOrder();
+      mobile.addEventListener('change', syncReadingOrder);
+    })();
+  </script>
+</section>
+{{ $entropyGrid := resources.Get "js/sm62-entropy-grid.js" | minify | fingerprint "sha256" }}
+<script src="{{ $entropyGrid.RelPermalink }}" integrity="{{ $entropyGrid.Data.Integrity }}" defer></script>

@@ -1,0 +1,23 @@
+/* SM62 settled text roles only. Never use container opacity for hierarchy.
+   Keep native player/reveal visibility, key legends and image treatments intact. */
+.product-page--sm62{--sm-text-heading:#242424;--sm-text-body:#64625f;--sm-text-muted:#64625f;--sm-text-link:#242424}
+:root[data-theme=dark] .product-page--sm62{--sm-text-heading:#e9e7e4;--sm-text-body:#aaa7a3;--sm-text-muted:#aaa7a3;--sm-text-link:#e9e7e4}
+/* These photographic/player canvases stay dark in BOTH themes.
+   Opaque existing palette values avoid alpha × reveal-opacity double dimming. */
+.product-page--sm62 :is(.sm62-hero,.sm62-photo,.sm62-screens-track,.sm62-closing){--sm-text-heading:#e9e7e4;--sm-text-body:#bcb8b4;--sm-text-muted:#aaa7a3;--sm-text-link:#e9e7e4}
+:root[data-theme=dark] .product-page--sm62 :is(.sm62-layout,.sm62-exploded-track){--sm-text-heading:#e9e7e4;--sm-text-body:#bcb8b4;--sm-text-muted:#aaa7a3;--sm-text-link:#e9e7e4}
+/* Connection and Layout inherit the page theme. */
+.product-page--sm62 #main-content :is(h1,h2,h3),
+.product-page--sm62 #main-content .sm62-screen-benefits dt{color:var(--sm-text-heading)}
+/* Exclude the hero motto: it retains Phenom's brighter rgba(247,244,243,.88). */
+.product-page--sm62 #main-content :is(.sm62-series__intro>p,.sm62-lead,.sm62-feature__copy li,.sm62-photo__copy>p,.sm62-exploded__copy>p,.sm62-layout__layer-copy p,.sm62-connection__copy p,.sm62-screen-benefits dd,.sm62-screens .copy>p,.specs-chapter__header>p,.specs-chapter dd,.sm62-closing>p){color:var(--sm-text-body)}
+.product-page--sm62 #main-content .sm62-story :is(.sm62-index,.sm62-feature__index,.sm62-connection__number,.sm62-screen-benefit-number,.specs-chapter dt,.sm62-placeholder__label,.sm62-switch-hint,.sm62-switch-plate p,.sm62-exploded__annotation button,.sm62-exploded__readout,.screen-discovery-hint){color:var(--sm-text-muted)}
+/* Inline links have the same primary role throughout; CTA interaction colors
+   remain owned by their existing yellow hover/focus rules. */
+.product-page--sm62 #main-content a:not(.sm62-store):not(.sm62-entropy__action):not(.sm62-hero__scroll-cue){color:var(--sm-text-link)}
+.product-page--sm62 #main-content :is(.sm62-store,.sm62-entropy__action):not(:hover):not(:focus-visible){color:var(--sm-text-link)}
+.product-page--sm62 #main-content .sm62-layout__tabs button{color:var(--sm-text-muted)}
+.product-page--sm62 #main-content .sm62-layout__tabs button.is-active{color:var(--sm-text-heading)}
+.product-page--sm62 #main-content .sm62-scenarios__active-genre{color:#e9e7e4}
+.product-page--sm62 .site-header{color:#e9e7e4}
+.product-page--sm62 .site-header :is(.brand,.language-link,.theme-toggle){color:inherit}

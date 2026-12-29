@@ -1,0 +1,51 @@
+.sm62-title-comparison{display:contents}
+html:not([data-sm62-title-review]) .sm62-title-final-digits{font-family:"SM62 digits spacegrotesk",sans-serif;font-weight:600}
+.sm62-title-variant[hidden]{display:none}
+.sm62-title-lockup{display:contents}
+/* Phenom's portrait rhythm: centered title, level artwork, centered motto. */
+@media (max-width:980px) and (orientation:portrait){
+  html:not([data-sm62-title-review]) .sm62-hero__identity{
+    grid-template-areas:"title" "media" "intro";
+    grid-template-rows:auto minmax(0,1fr) auto;
+    row-gap:clamp(10px,1.8svh,18px);
+    justify-items:center;
+    padding-block:clamp(82px,13svh,132px) clamp(72px,11.7svh,120px);
+  }
+  html:not([data-sm62-title-review]) .sm62-hero #product-title{
+    container-type:inline-size;display:flex;flex-direction:column;align-items:center;
+    gap:.3rem;margin:0;text-align:center;letter-spacing:-.025em;
+  }
+  html:not([data-sm62-title-review]) .sm62-hero #product-title>span{
+    flex:none;white-space:nowrap;font-size:min(13.5cqi,5.65svh);line-height:.90;
+  }
+  html:not([data-sm62-title-review]) .sm62-title-lockup{
+    display:flex;align-items:baseline;gap:.16em;
+  }
+  html:not([data-sm62-title-review]) .sm62-title-final-digits{font-size:.94em}
+  html[data-sm62-hero-ready="fallback"]:not([data-sm62-title-review]) .sm62-hero #product-title>span{
+    font-size:min(12.6cqi,5.4svh);
+  }
+  html:not([data-sm62-title-review]) .sm62-hero .sm62-hero__intro{
+    justify-self:center;width:auto;max-width:100%;margin:0;text-align:center;
+  }
+  html:not([data-sm62-title-review]) .sm62-hero__intro>span{display:block;white-space:normal}
+  html:not([data-sm62-title-review]) .sm62-hero__media>picture{position:relative;overflow:hidden}
+  html:not([data-sm62-title-review]) .sm62-hero__media>picture>img{
+    position:absolute;left:50%;top:53%;
+    width:min(120%,78svh,900px);height:auto;translate:-50% -50%;
+    object-fit:contain;object-position:center;filter:brightness(1.24);
+    mask-image:linear-gradient(to bottom,transparent,#000 17%,#000 85%,transparent);
+  }
+  html:not([data-sm62-title-review]) .sm62-hero__scroll-cue{bottom:clamp(8px,2.4svh,24px)}
+}
+html[data-sm62-title-review] .sm62-title-comparison{display:grid;grid-area:title;align-self:end;gap:14px;min-width:0;padding-top:18px}
+html[data-sm62-title-review] .sm62-title-comparison #product-title,
+html[data-sm62-title-review] .sm62-title-variant{position:relative;grid-area:auto;margin:0;padding:16px 0 0;font-family:"SM62 Hero Title","Zen Kaku Gothic New",ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:var(--sm62-review-title-size,60px);font-weight:650;line-height:.94;letter-spacing:normal;color:var(--sm62-review-title-color,inherit);white-space:nowrap;text-transform:uppercase}
+html[data-sm62-title-review] .sm62-title-comparison [data-title-label]::before{content:attr(data-title-label);position:absolute;top:0;left:1px;font-family:ui-monospace,monospace;font-size:10px;font-weight:400;line-height:1.2;letter-spacing:.04em;text-transform:none;color:var(--sm-muted,#a6a6a6)}
+html[data-sm62-title-review] .sm62-title-digits{font-size:calc(1em * var(--digit-scale,1));font-weight:600;letter-spacing:normal}
+[data-digit-font="manrope"]{font-family:"SM62 digits manrope",sans-serif}
+[data-digit-font="spacegrotesk"]{font-family:"SM62 digits spacegrotesk",sans-serif}
+[data-digit-font="sora"]{font-family:"SM62 digits sora",sans-serif}
+[data-digit-font="inter"]{font-family:"SM62 digits inter",sans-serif}
+@media(max-width:980px) and (orientation:portrait){html[data-sm62-title-review] .sm62-title-comparison{justify-self:stretch;gap:13px}html[data-sm62-title-review] .sm62-title-comparison [data-title-label]::before{left:50%;transform:translateX(-50%);white-space:nowrap}html[data-sm62-title-review] .sm62-title-variant{text-align:center}}
+@media(max-height:760px){html[data-sm62-title-review] .sm62-title-comparison{gap:7px}html[data-sm62-title-review] .sm62-title-comparison #product-title,html[data-sm62-title-review] .sm62-title-variant{padding-top:14px}html[data-sm62-title-review] .sm62-title-comparison [data-title-label]::before{font-size:9px}}

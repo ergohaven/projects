@@ -4,7 +4,7 @@ set -euo pipefail
 project_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 cd "$project_dir"
 
-expected_pages=$(printf '%s\n' _index.md k04/index.md macropad/index.md phenom/index.md)
+expected_pages=$(printf '%s\n' _index.md k04/index.md macropad/index.md phenom/index.md sm62/index.md)
 for language in en ru; do
   actual_pages=$(find "content/$language" -type f -name '*.md' -printf '%P\n' | LC_ALL=C sort)
   diff -u <(printf '%s\n' "$expected_pages") <(printf '%s\n' "$actual_pages")

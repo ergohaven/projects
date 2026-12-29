@@ -1,0 +1,26 @@
+{{ define "main" }}
+<article class="sm62-story">
+<section class="sm62-hero" aria-labelledby="product-title">
+<div class="sm62-hero__media">{{ partial "product/sm62-hero-picture.html" . }}</div>
+<div class="sm62-hero__identity">{{ partial "product/sm62-hero-title-review.html" . }}<p class="sm62-hero__intro">{{ range $i, $line := .Params.hero_text_lines }}{{ if $i }} {{ end }}<span>{{ $line }}</span>{{ end }}</p></div>
+<a class="sm62-hero__scroll-cue" href="#overview" data-phenom-scroll-cue aria-label="{{ if eq .Language.Lang "ru" }}Перейти к следующему разделу{{ else }}Scroll to the next section{{ end }}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6.5 9 5.5 5.5L17.5 9"/></svg></a>
+</section>
+{{ partial "product/sm62-features.html" . }}
+{{ partial "product/sm62-games.html" . }}
+{{ range .Params.chapters }}
+{{ if eq .id "gaming" }}{{ partial "product/sm62-layout.html" $ }}{{ else if eq .id "transport" }}{{ partial "product/sm62-exploded.html" (dict "page" $ "chapter" .) }}{{ else if eq .id "displays" }}{{ partial "product/sm62-screens.html" (dict "page" $ "chapter" .) }}{{ else }}
+<section id="{{ .id }}" class="sm62-photo sm62-photo--{{ .id }}{{ if .reverse }} sm62-photo--reverse{{ end }}" aria-labelledby="{{ .id }}-title">
+<div class="sm62-photo__media">{{ if eq .id "switches" }}{{ partial "product/sm62-switches-picture.html" (dict "page" $ "chapter" .) }}{{ else }}{{ partial "product/sm62-placeholder.html" (dict "page" $ "label" .label) }}{{ end }}</div>
+<div class="sm62-photo__copy"><p class="sm62-index">{{ .index }} / {{ .label }}</p>{{ if eq .id "switches" }}<p class="sm62-switch-hint"><span class="sm62-switch-hint__hover">{{ if eq $.Language.Lang "ru" }}Наведите на переключатель,<br>чтобы узнать подробнее{{ else }}Hover over a switch<br>to learn more{{ end }}</span><span class="sm62-switch-hint__touch">{{ if eq $.Language.Lang "ru" }}Нажмите на переключатель,<br>чтобы узнать подробнее{{ else }}Tap a switch<br>to learn more{{ end }}</span></p>{{ end }}{{ if and (eq .id "switches") .title_lines }}<h2 id="{{ .id }}-title">{{ range .title_lines }}<span class="sm62-switch-copy-line">{{ . }}</span>{{ end }}</h2>{{ else }}<h2 id="{{ .id }}-title">{{ .title }}</h2>{{ end }}{{ if and (eq .id "switches") .paragraphs }}{{ range .paragraphs }}<p class="sm62-switch-copy-paragraph">{{ range . }}<span class="sm62-switch-copy-line">{{ . | replaceRE `(^|[ ])([авикосу]|от|на|при|для|во|из|со|with|of|a|the|to|in|at|and) ` "$1$2 " }}</span>{{ end }}</p>{{ end }}{{ else }}<p>{{ .text }}</p>{{ end }}{{ with .link }}<a href="{{ .href }}">{{ .label }} <span aria-hidden="true">↗</span></a>{{ end }}</div>
+{{ if eq .id "switches" }}{{ partial "product/sm62-switch-plates.html" $ }}{{ end }}
+</section>
+{{ end }}
+{{ if eq .id "switches" }}{{ partial "product/sm62-connection.html" $ }}{{ end }}
+{{ end }}
+{{ partial "product/sm62-entropy.html" . }}
+{{ partial "product/sm62-portability.html" . }}
+{{ partial "product/sm62-specs.html" (dict "page" . "chapter" .Params.specifications) }}
+<section id="choose" class="sm62-closing" aria-labelledby="choose-title"><div class="sm62-photo__media">{{ partial "product/sm62-closing-picture.html" . }}</div>{{ $closingLines := split .Params.closing.title "\n" }}<h2 id="choose-title"{{ if gt (len $closingLines) 1 }} data-sm62-title-lines{{ end }}>{{ if gt (len $closingLines) 1 }}{{ range $i, $line := $closingLines }}{{ if $i }} {{ end }}<span>{{ $line }}</span>{{ end }}{{ else }}{{ .Params.closing.title }}{{ end }}</h2>{{ $closingCopyLines := split .Params.closing.text "\n" }}<p{{ if gt (len $closingCopyLines) 1 }} class="sm62-closing__authored-copy"{{ end }}>{{ if gt (len $closingCopyLines) 1 }}{{ range $i, $line := $closingCopyLines }}{{ if $i }} {{ end }}<span>{{ $line }}</span>{{ end }}{{ else }}{{ .Params.closing.text }}{{ end }}</p><a class="sm62-store" href="https://eh.works/shop/tproduct/767494027-817205506982-space-mission-62">{{ .Params.closing.cta }} <span aria-hidden="true">↗</span></a></section>
+</article>
+<a class="phenom-back-to-top sm62-back-to-top" href="#top" aria-label="{{ .Params.back_to_top }}" aria-hidden="true" tabindex="-1" data-phenom-back-to-top><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 15 5.5-5.5 5.5 5.5"/></svg></a>
+{{ end }}

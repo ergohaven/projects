@@ -1,0 +1,97 @@
+/* Approved transparent sequence. All layout and motion ownership stays in block 04. */
+.sm62-exploded-track{position:relative;background:#242424;color:#f0eeeb;--sm-muted:#bcb8b4}
+.sm62-exploded{position:relative;isolation:isolate;height:100svh;min-height:100svh;background:radial-gradient(ellipse 34% 85% at 27% 40%,rgba(255,255,255,.12) 0%,rgba(255,255,255,.035) 50%,rgba(255,255,255,0) 100%),#242424}
+.sm62-exploded-track.is-scroll .sm62-exploded{position:sticky;top:0}
+.sm62-exploded__media{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.sm62-exploded__media img,.sm62-exploded__media canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:left top}
+/* Same top-aligned contain + 1/45 media-height lift as both canvas players. */
+.sm62-exploded__media img{transform:translateY(-2.2222222222%)}
+.sm62-exploded__media canvas{opacity:0}.sm62-exploded__media.is-ready canvas{opacity:1}.sm62-exploded__media.is-ready>picture>img{opacity:0}
+/* Match the endpoint canvas, whose desktop design box can exceed 100svh. */
+.sm62-exploded__media:has(>.sm62-exploded__layer-deck){container-type:size}
+.sm62-exploded__layer-deck{display:none;position:absolute;top:-2.2222222222%;left:0;width:min(100%,calc(100cqh * 16 / 9));aspect-ratio:16/9;pointer-events:none}
+.sm62-exploded__layer-deck.is-visible{display:block}
+.sm62-exploded__layer-stack{position:absolute;inset:0}
+.sm62-exploded__media:has(>.sm62-exploded__layer-deck.is-visible)>:is(picture,canvas){visibility:hidden}
+.sm62-exploded__media .sm62-exploded__layer-deck img{position:absolute;display:block;height:auto;max-width:none;transform:none;will-change:transform}
+.sm62-exploded__layer-stack.is-covered{visibility:hidden}
+.sm62-exploded__media .sm62-exploded__layer-deck .sm62-exploded__contact{width:100%;visibility:hidden;will-change:auto}
+.sm62-exploded__media .sm62-exploded__layer-deck .sm62-exploded__contact.is-current{visibility:visible}
+.sm62-exploded__copy{--sm-exploded-layout-u:.625vw;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;width:100%;height:100%;padding:calc(5 * var(--sm-exploded-layout-u)) 5vw calc(6 * var(--sm-exploded-layout-u))}
+.sm62-exploded__copy>*{width:min(100%,max(320px,25vw));max-width:100%}
+.sm62-story .sm62-exploded__copy h2{margin:calc(1.75 * var(--sm-exploded-layout-u)) 0;letter-spacing:-.01em}.sm62-exploded__copy>p:not(.sm62-index){color:#bcb8b4}
+.sm62-exploded__copy a{margin-top:24px}
+.sm62-exploded__paragraph{text-wrap:pretty}
+.sm62-exploded__sentence{display:block;text-wrap:pretty}
+.sm62-exploded__term{white-space:nowrap}
+.sm62-exploded__copy .sm62-exploded__paragraph+.sm62-exploded__paragraph{margin-top:1em}
+
+@media(max-width:760px){
+.sm62-exploded{display:flex;flex-direction:column;background:radial-gradient(ellipse 90% 50% at 27% 25%,rgba(255,255,255,.12) 0%,rgba(255,255,255,.035) 50%,rgba(255,255,255,0) 100%),#242424}
+.sm62-exploded__media{position:relative;inset:auto;width:100%;height:47svh;flex:none;z-index:0}
+.sm62-exploded__media picture{position:absolute;inset:0;overflow:hidden}.sm62-exploded__media img{width:160%;max-width:none;object-fit:contain;object-position:left top}
+.sm62-exploded__copy{flex:1;min-height:0;height:auto;align-items:flex-start;justify-content:center;padding:8px 5vw 22px;font-size:clamp(13px,1.85svh,16px);line-height:1.45}
+.sm62-exploded__copy>*{width:100%;max-width:38ch}.sm62-story .sm62-exploded__copy h2{font-size:clamp(28px,4.5svh,38px);margin:12px 0}.sm62-exploded__copy .sm62-index{font-size:10px}
+}
+@media(max-width:980px) and (max-height:650px){.sm62-exploded{height:auto;min-height:100svh}.sm62-exploded__media{position:relative;inset:auto;height:65svh;z-index:0}.sm62-exploded__copy{height:auto;padding:24px 5vw 40px;align-items:flex-start}.sm62-exploded__copy>*{width:100%;max-width:60ch}.sm62-exploded-track.is-scroll .sm62-exploded{position:relative}}
+
+/* One bottom-right reading column at every desktop width. The 25.3vw column
+   fits the exact authored reference lines; gaps and bottom inset scale from
+   2560. Never detach headings or freeze the column at a fixed pixel width. */
+@media(min-width:981px){
+ .sm62-exploded__copy{--sm-exploded-type-u:min(.625vw,1.111111vh)}
+ .sm62-exploded__copy>*{width:25.3vw}
+ .sm62-story .sm62-exploded__copy h2{font-size:calc(5.125 * var(--sm-exploded-type-u))}
+ .sm62-exploded__copy>.sm62-exploded__paragraph{font-size:calc(1.375 * var(--sm-exploded-type-u))}
+ .sm62-exploded__copy>.sm62-index{font-size:calc(.875 * var(--sm-exploded-type-u))}
+}
+
+/* Completed chapters are ordinary reading flow, without animation runway. */
+.sm62-exploded-track.is-completed{height:auto!important}
+.sm62-exploded-track.is-completed .sm62-exploded{position:relative}
+/* Quiet technical plates sit directly on fixed artwork regions. */
+.sm62-exploded__annotations{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;visibility:hidden}
+.sm62-exploded__annotations.is-visible{opacity:1;visibility:visible}
+.sm62-exploded__annotations ol{list-style:none;margin:0;padding:0}
+.sm62-exploded__annotation{position:absolute;transform:translate(-50%,-50%);margin:0;padding:0;width:calc(var(--plate-width)*var(--plate-scale)*1px);height:calc(45px*var(--plate-scale));font:400 calc(14px*var(--plate-scale))/1.4 ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace;letter-spacing:.08em}
+.sm62-exploded__annotation button{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:0;border:1px solid rgba(225,223,219,.24);border-radius:0;background:rgba(20,20,20,.5);color:#f0eeeb;font:inherit;letter-spacing:inherit;text-align:center;white-space:nowrap;pointer-events:auto;touch-action:manipulation;cursor:pointer}
+@media(min-width:761px){.sm62-exploded__annotation button{pointer-events:none;cursor:default}}
+@media(min-width:981px){
+ .sm62-exploded:not(.is-mobile-poster) .sm62-exploded__annotation{
+  width:max(calc(var(--plate-width)*var(--plate-scale)*1px),calc(var(--plate-width)*.76px));
+  font-size:max(12px,calc(14px*var(--plate-scale)));
+ }
+}
+/* Reference-only short diagonal stems, never a leader ladder or underline. */
+.sm62-exploded__annotation::before{content:"";position:absolute;left:0;bottom:0;width:calc(34px*var(--plate-scale));height:1px;background:rgba(225,223,219,.24);transform:rotate(135deg);transform-origin:left center;pointer-events:none}
+.sm62-exploded__annotation[data-anchor-id="plate"]::before,.sm62-exploded__annotation[data-anchor-id="pcb"]::before,.sm62-exploded__annotation[data-anchor-id="housing"]::before{bottom:auto;top:0;transform:rotate(225deg)}
+.sm62-exploded__annotation[data-anchor-id="foam"]::before{left:auto;right:0;bottom:auto;top:0;transform:rotate(-45deg);transform-origin:left center;translate:100% 0}
+.sm62-exploded__annotation button::before,.sm62-exploded__annotation button::after{content:"";position:absolute;width:4px;height:4px;border-color:rgba(235,233,229,.5);border-style:solid;pointer-events:none}
+.sm62-exploded__annotation button::before{top:-1px;left:-1px;border-width:1px 0 0 1px}
+.sm62-exploded__annotation button::after{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
+.sm62-exploded__annotation button:focus-visible{outline:2px solid #deddd9;outline-offset:3px}
+.sm62-exploded__badge,.sm62-exploded__readout{display:none}
+.sm62-exploded__annotations.is-visible .sm62-exploded__annotation{animation:sm62-plate-in 360ms ease-out var(--callout-delay,0ms) both}
+@keyframes sm62-plate-in{from{opacity:0}to{opacity:1}}
+@media(max-width:760px){
+.sm62-exploded__media{min-height:376px}
+.sm62-exploded__media canvas{height:calc(100% - 56px)}
+.sm62-exploded__media picture{bottom:56px}
+.sm62-exploded__annotation{width:44px;height:44px;font-size:12px}
+.sm62-exploded__annotation::before{display:none}
+.sm62-exploded__annotation button{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;background:transparent}
+.sm62-exploded__annotation button::before,.sm62-exploded__annotation button::after{display:none}
+.sm62-exploded__badge{display:flex;align-items:center;justify-content:center;width:26px;height:23px;border:1px solid rgba(225,223,219,.3);background:rgba(67,69,70,.78)}
+.sm62-exploded__annotation.is-active .sm62-exploded__badge{border-color:#deddd9}
+.sm62-exploded__part-name{display:none}
+.sm62-exploded__annotations .sm62-exploded__readout{display:block;position:absolute;left:16px;right:16px;width:auto;max-width:none;margin:0;padding:5px 10px;border:1px solid rgba(225,223,219,.2);background:rgba(67,69,70,.67);color:#deddd9;font:12px/1.4 ui-monospace,monospace;pointer-events:none}
+}
+@media(max-width:980px) and (prefers-reduced-motion:reduce){.sm62-exploded__annotations.is-visible .sm62-exploded__annotation{animation:none}}
+
+/* The sequence is genuine RGBA: change the stage, never the product pixels. */
+[data-theme=light] .product-page--sm62 .sm62-exploded-track{background:#e9e5df;color:#242424;--sm-muted:#64625f}
+[data-theme=light] .product-page--sm62 .sm62-exploded{background:radial-gradient(ellipse 42% 88% at 27% 38%,rgba(255,255,255,.62) 0%,rgba(255,255,255,.23) 50%,rgba(255,255,255,0) 100%),linear-gradient(115deg,#ded8cf 0%,#ede9e2 65%,#e6e1d9 100%),#e9e5df}
+[data-theme=light] .sm62-exploded__annotation button{background:rgba(255,255,255,.82);border-color:rgba(60,58,56,.28)}
+[data-theme=light] .sm62-exploded__annotation::before{background:rgba(60,58,56,.32)}
+[data-theme=light] .sm62-exploded__annotation button::before,[data-theme=light] .sm62-exploded__annotation button::after{border-color:rgba(60,58,56,.48)}
+@media(max-width:760px){[data-theme=light] .sm62-exploded__badge,[data-theme=light] .sm62-exploded__annotations .sm62-exploded__readout{background:rgba(255,255,255,.82);border-color:rgba(60,58,56,.28);color:#64625f}}

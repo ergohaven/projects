@@ -1,0 +1,32 @@
+{{ $page := .page }}{{ $c := .chapter }}
+{{ $desktop := slice }}{{ $mobile := slice }}{{ $medium := slice }}
+{{ range seq 0 96 }}
+{{ $desktop = $desktop | append ((resources.Get (printf "images/products/sm62/exploded-linear97-v01/desktop/%03d.webp" .)).RelPermalink) }}
+{{ $mobile = $mobile | append ((resources.Get (printf "images/products/sm62/exploded-linear97-v01/mobile/%03d.webp" .)).RelPermalink) }}
+{{ $medium = $medium | append ((resources.Get (printf "images/products/sm62/exploded-linear97-v01/medium/%03d.webp" .)).RelPermalink) }}
+{{ end }}
+<div id="transport-track" class="sm62-exploded-track" data-sm62-exploded data-startup-atlas="{{ (resources.Get "images/products/sm62/exploded-linear97-v01/startup-atlas.webp" | fingerprint).RelPermalink }}">
+<section id="{{ $c.id }}" class="sm62-exploded" aria-labelledby="{{ $c.id }}-title">
+<div class="sm62-exploded__media"><picture><source media="(max-width:760px), (max-width:980px) and (orientation:portrait)" srcset="{{ index $mobile 96 }}"><img src="{{ index $desktop 96 }}" width="2560" height="1440" loading="lazy" alt="{{ if eq $page.Language.Lang "ru" }}Послойная конструкция SM62: LP кейкапы, переключатели Gateron KS-33 LP 3.0, плейт, печатная плата, IPS-дисплей, шумоизоляция и корпус с силиконовыми ножками{{ else }}Exploded SM62: LP keycaps, Gateron KS-33 LP 3.0 switches, switch plate, PCB, IPS display, sound insulation and PLA housing with silicone feet{{ end }}"></picture><canvas aria-hidden="true"></canvas></div>
+<div class="sm62-exploded__copy"><h2 id="{{ $c.id }}-title" aria-label="{{ $c.title }}">{{ range $c.title_lines }}<span style="display:block">{{ . }}</span>{{ end }}</h2>{{ range $i, $paragraph := $c.paragraphs }}{{ $sentences := slice $paragraph }}{{ with $c.paragraph_sentences }}{{ if lt $i (len .) }}{{ $sentences = index . $i }}{{ end }}{{ end }}<p class="sm62-exploded__paragraph">{{ range $j, $sentence := $sentences }}{{ if $j }} {{ end }}<span class="sm62-exploded__sentence">{{ partial "product/sm62-construction-text.html" $sentence }}</span>{{ end }}</p>{{ end }}{{ with $c.link }}<a href="{{ .href }}">{{ .label }} <span aria-hidden="true">↗</span></a>{{ end }}</div>
+{{ $ru := eq $page.Language.Lang "ru" }}
+{{ $parts := slice
+  (dict "id" "keycaps" "x" 0.4498225552 "y" 0.1756133894 "mx" 0.23 "my" 0.27 "w" 290 "ru" "НИЗКОПРОФИЛЬНЫЕ КЕЙКАПЫ" "en" "LOW-PROFILE KEYCAPS")
+  (dict "id" "switches" "x" 0.5356614748 "y" 0.2946985629 "mx" 0.19 "my" 0.54 "w" 407 "ru" "ПЕРЕКЛЮЧАТЕЛИ GATERON KS-33 LP 3.0" "en" "GATERON KS-33 LP 3.0 SWITCHES")
+  (dict "id" "ips" "x" 0.5600601341 "y" 0.3932790046 "mx" 0.48 "my" 0.54 "w" 173 "ru" "IPS-ДИСПЛЕЙ" "en" "IPS DISPLAY")
+  (dict "id" "plate" "x" 0.6824970426 "y" 0.4973799509 "mx" 0.38 "my" 0.66 "w" 323 "ru" "ПЛЕЙТ ДЛЯ ПЕРЕКЛЮЧАТЕЛЕЙ" "en" "SWITCH PLATE")
+  (dict "id" "pcb" "x" 0.6086356467 "y" 0.6346039257 "mx" 0.27 "my" 0.73 "w" 228 "ru" "PCB ПЕЧАТНАЯ ПЛАТА" "en" "PCB CIRCUIT BOARD")
+  (dict "id" "foam" "x" 0.1477227918 "y" 0.7694619699 "mx" 0.48 "my" 0.78 "w" 318 "ru" "ПОЛИУРЕТАНОВАЯ ШУМОИЗОЛЯЦИЯ" "en" "POLYURETHANE SOUND INSULATION")
+  (dict "id" "housing" "x" 0.5693759858 "y" 0.8183578689 "mx" 0.35 "my" 0.87 "w" 267 "ru" "КОРПУС ИЗ PLA-ПЛАСТИКА" "en" "PLA PLASTIC HOUSING")
+}}
+<div class="sm62-exploded__annotations" data-sm62-callouts aria-hidden="true" inert>
+<ol>{{ range $i, $part := $parts }}{{ $label := cond $ru $part.ru $part.en }}
+<li class="sm62-exploded__annotation" data-layer-callout data-anchor-id="{{ $part.id }}" data-x="{{ $part.x }}" data-y="{{ $part.y }}" data-mobile-x="{{ $part.mx }}" data-mobile-y="{{ $part.my }}" style="--plate-width:{{ $part.w }}" data-label="{{ $label }}"><button type="button" aria-label="{{ $label }}" aria-pressed="false"><span class="sm62-exploded__badge" aria-hidden="true">{{ add $i 1 }}</span><span class="sm62-exploded__part-name">{{ $label }}</span></button></li>
+{{ end }}</ol>
+<svg class="sm62-exploded__mobile-line" aria-hidden="true" hidden><path data-mobile-part-line=""></path></svg>
+<p class="sm62-exploded__mobile-tip" data-mobile-part-tip aria-live="polite" hidden></p>
+<p class="sm62-exploded__readout" data-layer-readout aria-live="polite"></p>
+</div>
+</section>
+<script type="application/json" data-sm62-frames>{{ dict "desktop" $desktop "mobile" $mobile "medium" $medium "video" ((resources.Get "videos/products/sm62/exploded-linear97-v01-alpha.webm").RelPermalink) | jsonify | safeJS }}</script>
+</div>

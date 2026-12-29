@@ -1,0 +1,37 @@
+/* Mobile v03: user-directed alignment, type and content-led flow. */
+@media (max-width:980px) {
+  :root .product-page--sm62 #overview .sm62-series__intro>p { text-align:center; }
+  :root .product-page--sm62 #overview .sm62-features { height:auto;max-height:none;grid-auto-rows:auto;align-items:start;overflow-y:hidden; }
+  :root .product-page--sm62 #overview .sm62-feature { display:flex;flex-direction:column;height:auto;min-height:0;align-self:start; }
+  :root .product-page--sm62 #overview .sm62-feature__visual { flex:none;width:100%;height:auto; }
+  :root .product-page--sm62 #overview :is(.sm62-feature__caption,.sm62-feature__copy) { display:block;height:auto;min-height:0;max-height:none;overflow:visible;text-align:center; }
+  :root .product-page--sm62 #overview .sm62-feature__caption,:root .product-page--sm62 #overview .sm62-feature__caption * { transform:none!important; }
+  :root .product-page--sm62 #overview .sm62-feature__copy h3 { display:block;min-height:0;margin:0;padding:20px 0;font:600 18px/1.4 'Zen Kaku Gothic New',sans-serif;letter-spacing:normal;text-transform:none;text-align:center; }
+  :root .product-page--sm62 #overview .sm62-feature__copy li { display:block;min-height:0;padding:16px 0;font:400 16px/1.6 'Zen Kaku Gothic New',sans-serif;letter-spacing:normal;text-align:center; }
+  /* The contour itself is now drawn by the responsive owner, not clipped. */
+  :root .product-page--sm62 #games .sm62-scenarios__chrome { top:-1px;height:calc(100% + 2px - .789cqw);overflow:visible; }
+  :root .product-page--sm62 .sm62-exploded { height:auto;min-height:100svh;gap:24px;padding-bottom:40px; }
+  :root .product-page--sm62 .sm62-exploded__media canvas { height:100%; }
+  :root .product-page--sm62 .sm62-exploded__media picture { bottom:0; }
+  :root .product-page--sm62 .sm62-exploded>.sm62-exploded__readout { position:static!important;display:block;width:calc(100% - 2 * var(--sm-mobile-gutter))!important;max-width:none;box-sizing:border-box;margin:0 var(--sm-mobile-gutter);padding:10px 12px;border:1px solid var(--sm-mobile-rule);background:transparent;color:inherit;font:400 14px/1.5 'Zen Kaku Gothic New',sans-serif;text-align:center;visibility:hidden; }
+  :root .product-page--sm62 .sm62-exploded:has(.sm62-exploded__annotations.is-visible)>.sm62-exploded__readout { visibility:visible; }
+  :root .product-page--sm62 .sm62-exploded__copy { display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;flex:none;gap:24px;height:auto;padding:0 var(--sm-mobile-gutter); }
+  :root .product-page--sm62 .sm62-exploded__copy :is(h2,.sm62-exploded__paragraph) { margin:0; }
+  :root .product-page--sm62 #switches .sm62-photo__media { aspect-ratio:1;overflow:hidden; }
+  :root .product-page--sm62 #switches .sm62-photo__media>picture img { object-fit:cover;object-position:50% 50%;transform:scale(1.06); }
+  :root .product-page--sm62 #switches :is(.sm62-photo__copy,.sm62-photo__copy>p,.sm62-mobile-switch-summary) { text-align:center; }
+  /* Match the live Phenom table tiers, not SM62's miniature monospace scale. */
+  :root .product-page--sm62 #specifications :is(dt,dd,.specs-chapter__toggle) { font-family:'Zen Kaku Gothic New',ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:normal; }
+  :root .product-page--sm62 #specifications .specs-chapter__toggle { font-size:17px;font-weight:700;line-height:1.35; }
+  :root .product-page--sm62 #specifications dt { font-size:14px;font-weight:600;line-height:1.4; }
+  :root .product-page--sm62 #specifications dd { font-size:14px;font-weight:400;line-height:1.45; }
+  :root .product-page--sm62 #folding .sm62-folding { padding:40px var(--sm-mobile-gutter) 0; }
+  :root .product-page--sm62 #folding .sm62-folding__viewport { display:flex;flex-direction:column;gap:28px; }
+  :root .product-page--sm62 #folding .sm62-folding__edge-plates { position:static;flex:none;width:100%; }
+  :root .product-page--sm62 #folding .sm62-folding__media { flex:none;width:calc(100% + 2 * var(--sm-mobile-gutter));margin-inline:calc(-1 * var(--sm-mobile-gutter));aspect-ratio:1; }
+  :root .product-page--sm62 #folding .sm62-folding__media { --bag-lift:clamp(36px,12vw,64px); }
+  :root .product-page--sm62 #folding .sm62-folding__poster { transform:translateY(calc(-1 * var(--bag-lift))); }
+  :root .product-page--sm62 #folding .sm62-folding__photo-tail { clip-path:inset(calc(50% + 540 * var(--fold-unit) - var(--bag-lift)) 0 0); }
+  :root .product-page--sm62 #folding .sm62-folding__photo-tail img { top:calc(50% - 315 * var(--fold-unit) - var(--bag-lift)); }
+  :root .product-page--sm62 #choose>p:not(.sm62-index) { text-align:center; }
+}

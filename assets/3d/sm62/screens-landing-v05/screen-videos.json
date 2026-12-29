@@ -1,0 +1,38 @@
+[
+  {
+    "mode": "clock",
+    "file": "clock.mp4",
+    "source": "assets/3d/sm62/references/display-animation-originals-v01/video_e8f46ca16736.mp4",
+    "sha256": "7f895361f2ba6855545aa93f641d47735988d7c9c1bfb46c15cf938a95786274",
+    "native_pixels": [
+      240,
+      280
+    ],
+    "duration_seconds": 12,
+    "fps": 20
+  },
+  {
+    "mode": "media",
+    "file": "media.mp4",
+    "source": "assets/3d/sm62/references/display-animation-originals-v01/video_c543078ea1bf.mp4",
+    "sha256": "03068d7f86a6506aeb73dcb22def5b2234237465919ce4643e6763a3d2013775",
+    "native_pixels": [
+      240,
+      280
+    ],
+    "duration_seconds": 12,
+    "fps": 20
+  },
+  {
+    "mode": "ship",
+    "file": "ship.mp4",
+    "source": "assets/3d/sm62/references/display-animation-originals-v01/video_2654126721c4.mp4",
+    "sha256": "a382c0dab3740556265e20c1bc3aa25449c964dbcce5cb843d34d62181784677",
+    "native_pixels": [
+      240,
+      280
+    ],
+    "duration_seconds": 12,
+    "fps": 20
+  }
+]

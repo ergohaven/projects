@@ -1,0 +1,199 @@
+/* Desktop SCENARIOS / SWITCHES, frozen 2560×1440 (2545px client) basis.
+   Load after the original SM62 sheets. The retained monitor 1.08 and native
+   autolayer percentages are intentional; no chapter/root transform or zoom.
+   The union includes desktop-site/fine-pointer windows below 981px. */
+@media (min-width:981px), (pointer:fine) {
+  .product-page--sm62 #games,
+  .product-page--sm62 #switches {
+    --sm-u:var(--sm-desktop-u);
+    font-size:calc(22px * var(--sm-ds));
+  }
+  .product-page--sm62 #games {
+    --scenario-drop:calc(64px * var(--sm-ds));
+    /* Preserve the source's 2560/2541 hint unit, not a rounded 1px. */
+    --scenario-cn:calc(1.007477371113735px * var(--sm-ds));
+    --scenario-hints-offset:0px;
+    position:relative;display:grid;place-items:center;
+    height:100svh;min-height:0;padding:0;box-sizing:border-box;
+  }
+  .product-page--sm62 #games .sm62-editorial__inner {
+    width:calc(2289px * var(--sm-ds));max-width:none;
+    height:calc(1328px * var(--sm-ds));min-height:0;margin:auto;
+    display:grid;grid-template-rows:auto minmax(0,1fr);
+    gap:calc(107.2px * var(--sm-ds));
+    translate:0 var(--scenario-center-y,0px);
+  }
+  .product-page--sm62 #games .sm62-scenarios__intro {
+    width:100%;max-width:none;min-height:calc(171.712px * var(--sm-ds));
+    translate:0 var(--scenario-title-y,0px);
+  }
+  .product-page--sm62 #games .sm62-scenarios__intro h2 {
+    margin:0;font-size:calc(82px * var(--sm-ds));font-weight:650;line-height:.98;
+  }
+  @media (scripting:enabled) {
+    .product-page--sm62 #games:not([data-spacing-ready]) #sm62-games-title {visibility:hidden}
+  }
+  .product-page--sm62 #games .sm62-scenarios__mobile-copy {display:none}
+  .product-page--sm62 #games .sm62-scenarios__copy-line {display:block}
+  .product-page--sm62 #games .sm62-scenarios__scene-slot {
+    container-type:size;margin-bottom:calc(-1 * var(--scenario-drop));
+    translate:0 calc(-1 * var(--scenario-tighten-y,0px) + var(--scenario-scene-y,0px));
+  }
+  .product-page--sm62 #games .sm62-scenarios__stage {
+    width:calc(939.52px * var(--sm-ds));
+  }
+  .product-page--sm62 #games .sm62-scenarios__stage--autolayer-v04 {
+    --scenario-physical-width:212cqw;--scenario-physical-shift:5.321891267cqw;
+  }
+  .product-page--sm62 #games .sm62-scenarios__monitor {
+    --tab-height:calc(32px * var(--sm-ds));min-width:0;
+    border-width:calc(1px * var(--sm-ds));
+  }
+  .product-page--sm62 #games .sm62-scenarios__chrome {
+    left:calc(-1px * var(--sm-ds));
+    top:calc(-1 * var(--tab-height) - 5px * var(--sm-ds));
+    width:calc(100% + 2px * var(--sm-ds));
+    height:calc(100% + var(--tab-height) + 6px * var(--sm-ds) - .789cqw);
+  }
+  .product-page--sm62 #games .sm62-scenarios__chrome path {stroke-width:var(--sm-ds)}
+  .product-page--sm62 #games .sm62-scenarios__tabs {
+    top:calc(-1 * var(--tab-height) - 4px * var(--sm-ds));
+  }
+  .product-page--sm62 #games .sm62-scenarios__tab {
+    height:calc(44px * var(--sm-ds));
+    margin-top:calc((var(--tab-height) - 44px * var(--sm-ds))/2);
+    font-size:1.5cqw;letter-spacing:normal;
+  }
+  .product-page--sm62 #games .sm62-scenarios__tab:focus-visible,
+  .product-page--sm62 #games .sm62-scenarios__arrow:focus-visible {
+    outline-width:calc(1px * var(--sm-ds));outline-offset:calc(1px * var(--sm-ds));
+  }
+  .product-page--sm62 #games .sm62-scenarios__arrow {
+    top:calc(.658cqw + (100% - 2.105cqw - 2px * var(--sm-ds))/2);
+    width:calc(52px * var(--sm-ds));height:calc(52px * var(--sm-ds));
+    border-radius:calc(6px * var(--sm-ds));
+  }
+  .product-page--sm62 #games .sm62-scenarios__arrow--previous {right:calc(100% + 4px * var(--sm-ds))}
+  .product-page--sm62 #games .sm62-scenarios__arrow--next {left:calc(100% + 4px * var(--sm-ds))}
+  .product-page--sm62 #games .sm62-scenarios__arrow svg {
+    width:calc(32px * var(--sm-ds));height:calc(32px * var(--sm-ds));
+  }
+  .product-page--sm62 #games .sm62-scenarios__ambient span {
+    box-shadow:0 0 calc(48px * var(--sm-ds)) var(--scenario-glow);
+  }
+  .product-page--sm62 #games .sm62-scenarios__pc-cable {top:calc(54.732239cqw + .875px * var(--sm-ds))}
+  .product-page--sm62 #games .sm62-scenarios__surface-shadow {top:calc(41.482239cqw + .875px * var(--sm-ds))}
+  .product-page--sm62 #games .sm62-scenarios__stage--autolayer-v04>.sm62-scenarios__pc-cable {top:auto}
+  .product-page--sm62 #games .sm62-scenario-layout {
+    inset:calc(12% + 2.01cqw) -76% auto;
+    translate:0 var(--scenario-tighten-y,0px);
+  }
+  .product-page--sm62 #games .sm62-scenario-layout svg {width:29%;opacity:.52}
+  .product-page--sm62 #games .sm62-scenarios__hints {
+    position:absolute;z-index:4;display:grid;left:50%;top:calc(12% + 2.01cqw);
+    width:calc(2304px * var(--sm-ds));
+    grid-template-columns:minmax(0,1fr) calc(128cqw + 144px * var(--sm-ds)) minmax(0,1fr);
+    grid-template-rows:min-content auto min-content;row-gap:0;
+    translate:-50% calc(-100% - 3cqw + var(--scenario-tighten-y,0px) - var(--scenario-card-lift,0px));
+    pointer-events:none;
+  }
+  .product-page--sm62 #games .sm62-scenarios__side-copy {
+    position:relative;box-sizing:border-box;display:grid;grid-template-rows:subgrid;
+    grid-row:1 / span 3;row-gap:0;min-width:0;width:100%;
+    min-height:calc(228 * var(--scenario-cn));padding:calc(32 * var(--scenario-cn));
+    border-radius:calc(8px * var(--sm-ds));background:var(--scenario-card);
+    text-align:left;pointer-events:auto;
+  }
+  .product-page--sm62 #games .sm62-scenarios__side-copy--left {grid-column:1}
+  .product-page--sm62 #games .sm62-scenarios__side-copy--right {grid-column:3}
+  .product-page--sm62 #games .sm62-scenarios__side-copy::after {
+    content:"";position:absolute;inset:0;box-sizing:border-box;
+    border:calc(1px * var(--sm-ds)) solid var(--scenario-card-frame);border-radius:inherit;pointer-events:none;
+  }
+  .product-page--sm62 #games .sm62-scenarios__number {
+    display:block;flex:none;margin-bottom:calc(20px * var(--sm-ds));
+    font-size:calc(23.92px * var(--sm-ds));font-weight:500;line-height:1.35;letter-spacing:.08em;
+    text-box-trim:trim-both;text-box-edge:cap alphabetic;
+  }
+  .product-page--sm62 #games .sm62-scenarios__hint-copy {display:contents}
+  .product-page--sm62 #games .sm62-scenarios__hint-copy h3 {
+    margin:0 0 calc(16 * var(--scenario-cn));font-weight:650;
+    font-size:calc(30 * var(--scenario-cn));line-height:1.13;align-self:end;
+  }
+  .product-page--sm62 #games .sm62-scenarios__hint-copy h3::after {
+    content:"";display:block;width:36%;height:calc(1px * var(--sm-ds));
+    margin-top:calc(16 * var(--scenario-cn));background:var(--scenario-card-frame);
+  }
+  .product-page--sm62 #games .sm62-scenarios__side-copy .sm62-lead {
+    width:auto;max-width:none;margin:0;font-size:calc(19 * var(--scenario-cn));line-height:1.45;align-self:start;
+  }
+
+  /* Full chapter remains viewport-based; the original 112.5svh photo/copy
+     budget is a centered 2545×1620 design domain at every aspect ratio. */
+  .product-page--sm62 #switches {
+    display:block;position:relative;min-height:max(100svh,calc(1620px * var(--sm-ds)));
+    height:max(100svh,calc(1620px * var(--sm-ds)));background:#080808;
+  }
+  .product-page--sm62 #switches .sm62-photo__media,
+  .product-page--sm62 #switches .sm62-switch-plates {
+    position:absolute;inset:auto;left:50%;top:50%;
+    width:var(--sm-design-w);height:calc(1620px * var(--sm-ds));
+    translate:-50% -50%;margin:0;aspect-ratio:auto;
+  }
+  .product-page--sm62 #switches .sm62-photo__media {z-index:-1}
+  .product-page--sm62 #switches .sm62-photo__media>picture>img {object-fit:cover;object-position:50% 50%}
+  .product-page--sm62 #switches .sm62-switch-plates {
+    z-index:2;display:block;padding:0;pointer-events:none;
+  }
+  .product-page--sm62 #switches .sm62-photo__copy {
+    position:absolute;inset:auto;left:50%;top:50%;translate:-50% -50%;
+    box-sizing:border-box;width:var(--sm-design-w);height:calc(1620px * var(--sm-ds));min-height:0;
+    display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;
+    padding:calc(100px * var(--sm-ds)) calc(128px * var(--sm-ds)) calc(256px * var(--sm-ds) + var(--sm-switch-copy-lift,0px));
+  }
+  .product-page--sm62 #switches .sm62-photo__copy>* {width:calc(640px * var(--sm-ds));max-width:100%}
+  .product-page--sm62 #switches .sm62-photo__copy>h2 {
+    width:max-content;max-width:calc(2304px * var(--sm-ds));
+    font-size:calc(82px * var(--sm-ds));line-height:.98;margin:calc(28px * var(--sm-ds)) 0;
+  }
+  .product-page--sm62:lang(ru) #switches .sm62-photo__copy>h2 {max-width:calc(742.4px * var(--sm-ds))}
+  .product-page--sm62 #switches .sm62-photo__copy>.sm62-switch-copy-paragraph {
+    width:max-content;max-width:calc(2304px * var(--sm-ds));font-size:max(14px,calc(22px * var(--sm-ds)));line-height:1.5;
+  }
+  .product-page--sm62 #switches .sm62-switch-hint {
+    width:max-content;max-width:100%;font-size:calc(16px * var(--sm-ds));
+    padding:calc(18px * var(--sm-ds)) calc(26px * var(--sm-ds));
+    border-width:calc(1px * var(--sm-ds));
+  }
+  .product-page--sm62 #switches .sm62-switch-hint::before,
+  .product-page--sm62 #switches .sm62-switch-hint::after {width:calc(9px * var(--sm-ds));height:calc(9px * var(--sm-ds))}
+  .product-page--sm62 #switches .sm62-switch-hint::before {
+    top:calc(-1px * var(--sm-ds));left:calc(-1px * var(--sm-ds));border-width:calc(2px * var(--sm-ds)) 0 0 calc(2px * var(--sm-ds));
+  }
+  .product-page--sm62 #switches .sm62-switch-hint::after {
+    bottom:calc(-1px * var(--sm-ds));right:calc(-1px * var(--sm-ds));border-width:0 calc(2px * var(--sm-ds)) calc(2px * var(--sm-ds)) 0;
+  }
+  .product-page--sm62 #switches .sm62-switch-plate {
+    position:absolute;inset:auto;display:grid;grid-template-columns:max-content;
+    width:calc(380px * var(--sm-ds));max-width:100%;height:auto;min-height:0;
+    padding:calc(13.6px * var(--sm-ds)) calc(38.4px * var(--sm-ds));
+    font-size:calc(14px * var(--sm-ds));line-height:1.5;letter-spacing:.10em;
+    border-width:calc(1px * var(--sm-ds));
+  }
+  .product-page--sm62 #switches .sm62-switch-plate>h3,
+  .product-page--sm62 #switches .sm62-switch-plate>p {width:max-content;max-width:none;white-space:nowrap}
+  .product-page--sm62 #switches .sm62-switch-plate>h3 {border-bottom-width:calc(1px * var(--sm-ds))}
+  .product-page--sm62 #switches .sm62-switch-plate::before,
+  .product-page--sm62 #switches .sm62-switch-plate::after {width:calc(8px * var(--sm-ds));height:calc(8px * var(--sm-ds))}
+  .product-page--sm62 #switches .sm62-switch-plate::before {
+    top:calc(-1px * var(--sm-ds));left:calc(-1px * var(--sm-ds));border-width:calc(1px * var(--sm-ds)) 0 0 calc(1px * var(--sm-ds));
+  }
+  .product-page--sm62 #switches .sm62-switch-plate::after {
+    bottom:calc(-1px * var(--sm-ds));right:calc(-1px * var(--sm-ds));border-width:0 calc(1px * var(--sm-ds)) calc(1px * var(--sm-ds)) 0;
+  }
+  .product-page--sm62 #switches .sm62-switch-plate__stem {display:block;height:calc(1px * var(--sm-ds))}
+  .product-page--sm62 #switches .sm62-switch-target {min-width:0;min-height:0}
+}
+@media (min-width:981px) and (max-width:1600px), (max-width:980px) and (pointer:fine) {
+  .product-page--sm62 #switches {--sm-switch-copy-lift:clamp(0px, 810px * var(--sm-ds) - 50svh, 100px)}
+}

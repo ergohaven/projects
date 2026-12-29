@@ -1,0 +1,4 @@
+{{- /* Escape author copy before adding narrowly scoped no-break terms. */ -}}
+{{- $text := . | htmlEscape -}}
+{{- $text = replaceRE `(PLA-пластика|3D-печати|3D printing|low-profile)` `<span class="sm62-exploded__term">$1</span>` $text -}}
+{{- return ($text | safeHTML) -}}

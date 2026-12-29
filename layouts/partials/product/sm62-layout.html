@@ -1,0 +1,42 @@
+{{- $ru := eq .Language.Lang "ru" -}}
+{{- $layout := hugo.Data.key_layouts.sm62 -}}
+{{- $locale := .Language.Lang -}}
+<section id="layout" class="sm62-layout" data-style-revision="sm62-v6-legend-fixes" aria-labelledby="sm62-layout-title">
+  <canvas class="sm62-layout__starfield" aria-hidden="true" width="1" height="1"></canvas>
+  <header class="sm62-layout__intro"><h2 id="sm62-layout-title">{{ .Params.layout_copy.title }}</h2></header>
+  <div class="sm62-layout__explorer" data-key-layout><div class="sm62-layout__stage" data-key-layout-model-view="default">
+    <div class="key-layout-panels">
+      {{ range $layer := slice (dict "id" "base" "anchor" "top" "ru" "Основной" "en" "Base") (dict "id" "navigation" "anchor" "bottom" "ru" "Навигация" "en" "Navigation") }}
+        {{ $name := cond $ru $layer.ru $layer.en }}
+        {{ $sourceLayer := cond (eq $layer.id "base") "MAIN" "NAV" }}
+        <article id="sm62-panel-{{ $layer.id }}" class="sm62-layout__panel" role="tabpanel" aria-labelledby="sm62-tab-{{ $layer.id }}" data-key-layout-layer-panel="{{ $layer.id }}" data-sm62-source-layer="{{ $sourceLayer }}"{{ if ne $layer.id "base" }} hidden{{ end }}>
+          <div class="sm62-layout__halves key-layout-diagram">
+            {{ range $half := $layout.halves }}
+              <svg class="sm62-layout__half" viewBox="{{ $half.viewbox }}" role="img" aria-label="{{ $name }} — {{ if $ru }}{{ if eq $half.side "left" }}левая{{ else }}правая{{ end }} половина SM62{{ else }}{{ $half.side }} half of SM62{{ end }}" data-half="{{ $half.side }}" data-source-commit="{{ (index $layout.provenance "keyboard.json").commit }}">
+                {{ range $key := $half.keys }}{{ $legend := index $key.layers $sourceLayer }}
+                  <g class="sm62-key sm62-key--{{ $legend.kind }}" transform="rotate({{ $key.r }} {{ $key.rx }} {{ $key.ry }})" data-matrix="{{ $key.matrix }}" data-position="{{ $key.position }}" data-keycode="{{ $legend.keycode }}">
+                    <rect class="sm62-key__face" x="{{ $key.x }}" y="{{ $key.y }}" width="{{ $key.w }}" height="{{ $key.h }}" rx="{{ mul $key.w (cond (eq $sourceLayer "NAV") 0.10552260228962751 0.10548969762997934) }}" style="stroke-width:{{ mul $key.w (cond (eq $sourceLayer "NAV") 0.009175803271884619 0.0091730435008171) }}"/>
+                    {{ if ne $legend.kind "inherited" }}
+                      {{ $glyphs := index hugo.Data.key_layouts.sm62_phenom_glyphs.glyphs $locale }}
+                      {{ $glyph := index $glyphs $legend.keycode }}
+                      {{ if and (eq $sourceLayer "MAIN") (isset $glyphs (printf "%s__base" $legend.keycode)) }}{{ $glyph = index $glyphs (printf "%s__base" $legend.keycode) }}{{ end }}
+                      {{ if $glyph.svg }}<g class="sm62-key__glyph" transform="translate({{ $key.cx }} {{ $key.cy }}) scale({{ div $key.w 100.0 }})" data-glyph-source="{{ $glyph.source }}" aria-hidden="true">{{ if eq $legend.keycode "KC_PSCR" }}<g transform="translate(-4.120407104492 0.262598037720)">{{ $glyph.svg | safeHTML }}</g>{{ else if and (eq $sourceLayer "NAV") (eq $legend.keycode "KC_MPLY") }}<g transform="scale(0.75)">{{ $glyph.svg | safeHTML }}</g>{{ else }}{{ $glyph.svg | safeHTML }}{{ end }}</g>{{ end }}
+                    {{ end }}
+                  </g>
+                {{ end }}
+              </svg>
+              {{ if eq $half.side "left" }}
+                {{ $copy := index $.Params.layout_copy.layers $layer.id }}
+                <div class="sm62-layout__layer-copy"><h3>{{ $copy.title }}</h3><p>{{ if $copy.sentences }}{{ range $i,$sentence := $copy.sentences }}{{ if $i }} {{ end }}<span class="sm62-layout__sentence">{{ $sentence }}</span>{{ end }}{{ else }}{{ $copy.text }}{{ end }}</p></div>
+              {{ end }}
+            {{ end }}
+          </div>
+        </article>
+      {{ end }}
+    </div>
+    <div class="sm62-layout__tabs" role="tablist" aria-label="{{ if $ru }}Слои раскладки SM62{{ else }}SM62 layout layers{{ end }}">
+      <button id="sm62-tab-base" type="button" role="tab" aria-selected="true" aria-controls="sm62-panel-base" tabindex="0" class="is-active" data-key-layout-layer-target="base">{{ if $ru }}ОСНОВНОЙ{{ else }}BASE{{ end }}</button>
+      <button id="sm62-tab-navigation" type="button" role="tab" aria-selected="false" aria-controls="sm62-panel-navigation" tabindex="-1" data-key-layout-layer-target="navigation">{{ if $ru }}НАВИГАЦИЯ{{ else }}NAVIGATION{{ end }}</button>
+    </div>
+  </div></div>
+</section>

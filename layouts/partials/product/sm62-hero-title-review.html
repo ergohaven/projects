@@ -1,0 +1,12 @@
+{{- $ru := eq .Language.Lang "ru" -}}
+<style>
+{{ range $font := slice "manrope" "sora" "inter" }}{{ $asset := resources.Get (printf "fonts/sm62/title-review-v01/%s-600-62.ttf" $font) }}
+@font-face{font-family:"SM62 digits {{ $font }}";font-style:normal;font-weight:600;font-display:block;src:url("{{ $asset.RelPermalink }}") format("truetype");unicode-range:U+0032,U+0036}
+{{ end }}
+</style>
+<div class="sm62-title-comparison">
+<h1 id="product-title" data-title-label="{{ if $ru }}0 · Исходный — Zen Kaku Gothic New{{ else }}0 · Original — Zen Kaku Gothic New{{ end }}"><span class="sm62-title-space">SPACE</span> <span class="sm62-title-lockup"><span class="sm62-title-mission">MISSION</span> <span class="sm62-title-final-digits">62</span></span></h1>
+{{ range $i, $font := slice (dict "slug" "manrope" "name" "Manrope") (dict "slug" "spacegrotesk" "name" "Space Grotesk") (dict "slug" "sora" "name" "Sora") (dict "slug" "inter" "name" "Inter") }}
+<div class="sm62-title-variant" data-title-label="{{ add $i 1 }} · {{ $font.name }}" aria-hidden="true" hidden><span class="sm62-title-letters">SPACE MISSION</span> <span class="sm62-title-digits" data-digit-font="{{ $font.slug }}">62</span></div>
+{{ end }}
+</div>

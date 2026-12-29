@@ -1,0 +1,403 @@
+{
+  "source_scene": "exports/sm62-hero-wired-v11/sm62-hero-wired-v11.blend",
+  "pixels": [
+    1280,
+    639
+  ],
+  "camera": "true top normal ORTHO, source CAD axes, no mirror",
+  "printed_material_records": [
+    {
+      "object": "Solid_19048",
+      "physical_scale_m_per_local_unit": [
+        0.001,
+        0.001,
+        0.001
+      ],
+      "field_bounds": [
+        [
+          0.1349722693394505,
+          0.40330462162925995,
+          0.2754299052756881
+        ],
+        [
+          0.9298382323812329,
+          0.8834320630355101,
+          0.3343825359147643
+        ]
+      ],
+      "grain_pixels_per_mm": 33.792,
+      "field_mm": 242.42424242424244,
+      "material": "EH approved photo-grain printed polymer v03"
+    },
+    {
+      "object": "fin_case_right.003",
+      "physical_scale_m_per_local_unit": [
+        0.001,
+        0.001,
+        0.001
+      ],
+      "field_bounds": [
+        [
+          0.06739061604847306,
+          0.11100016381474251,
+          0.4694091085654507
+        ],
+        [
+          0.8622565790902554,
+          0.5911276052209925,
+          0.5283658757072697
+        ]
+      ],
+      "grain_pixels_per_mm": 33.792,
+      "field_mm": 242.42424242424244,
+      "material": "EH approved photo-grain printed polymer v03"
+    },
+    {
+      "object": "fin_plate_left.003",
+      "physical_scale_m_per_local_unit": [
+        0.001,
+        0.001,
+        0.001
+      ],
+      "field_bounds": [
+        [
+          0.1484494395047553,
+          0.3177645372774787,
+          0.5416994250871553
+        ],
+        [
+          0.9309264824181922,
+          0.7917014574434945,
+          0.5767619241036787
+        ]
+      ],
+      "grain_pixels_per_mm": 33.792,
+      "field_mm": 242.42424242424244,
+      "material": "EH approved photo-grain printed polymer v03"
+    },
+    {
+      "object": "fin_plate_right.003",
+      "physical_scale_m_per_local_unit": [
+        0.001,
+        0.001,
+        0.001
+      ],
+      "field_bounds": [
+        [
+          0.08265455063342772,
+          0.4132410530900707,
+          0.4451715518422053
+        ],
+        [
+          0.8651455530142755,
+          0.8871809944963207,
+          0.4802341555989907
+        ]
+      ],
+      "grain_pixels_per_mm": 33.792,
+      "field_mm": 242.42424242424244,
+      "material": "EH approved photo-grain printed polymer v03"
+    }
+  ],
+  "screens": {
+    "left": {
+      "optical_bounds_px": [
+        218.40450286865234,
+        220.89527016878128,
+        335.29285430908203,
+        361.303000241518
+      ],
+      "optical_world_corners": [
+        [
+          -0.1082046777009964,
+          0.025307416915893555,
+          0.01230480894446373
+        ],
+        [
+          -0.0782046765089035,
+          0.025307416915893555,
+          0.01230480894446373
+        ],
+        [
+          -0.0782046765089035,
+          -0.010728955268859863,
+          0.01230480894446373
+        ],
+        [
+          -0.1082046777009964,
+          -0.010728955268859863,
+          0.01230480894446373
+        ]
+      ],
+      "visible_aperture_px": [
+        225.33333333333334,
+        228.0,
+        331.6666666666667,
+        349.0
+      ],
+      "native_visible_aperture_px": [
+        676,
+        684,
+        995,
+        1047
+      ]
+    },
+    "right": {
+      "optical_bounds_px": [
+        944.8300170898438,
+        220.89481312036514,
+        1061.7183685302734,
+        361.303000241518
+      ],
+      "optical_world_corners": [
+        [
+          0.07823621481657028,
+          0.025307536125183105,
+          0.01230581384152174
+        ],
+        [
+          0.10823620855808258,
+          0.025307536125183105,
+          0.01230581384152174
+        ],
+        [
+          0.10823620855808258,
+          -0.010728955268859863,
+          0.01230581384152174
+        ],
+        [
+          0.07823621481657028,
+          -0.010728955268859863,
+          0.01230581384152174
+        ]
+      ],
+      "visible_aperture_px": [
+        948.3333333333334,
+        228.33333333333334,
+        1054.6666666666667,
+        349.0
+      ],
+      "native_visible_aperture_px": [
+        2845,
+        685,
+        3164,
+        1047
+      ]
+    }
+  },
+  "cables": {
+    "bridge-left": {
+      "off_translation_world": [
+        0.010999999940395355,
+        0.0,
+        0.0
+      ],
+      "off_translation_px": [
+        42.85905706088477,
+        -0.0
+      ],
+      "rigid_parts": [
+        "Connector A - L-head satin black barrel",
+        "Connector A - L-head short tapered textile relief",
+        "Connector A - L-head perpendicular black plug seat",
+        "Connector A - L-head hollow USB-C metal shell",
+        "Connector A - L-head recessed black USB-C insert"
+      ],
+      "exit_world_connected": [
+        -0.0676884651184082,
+        0.03581991419196129,
+        0.004464997909963131
+      ],
+      "crop_px": [
+        365,
+        -400,
+        460,
+        300
+      ]
+    },
+    "bridge-right": {
+      "off_translation_world": [
+        -0.010999999940395355,
+        0.0,
+        0.0
+      ],
+      "off_translation_px": [
+        -42.85905706088477,
+        -0.0
+      ],
+      "rigid_parts": [
+        "Connector B - L-head satin black barrel",
+        "Connector B - L-head short tapered textile relief",
+        "Connector B - L-head perpendicular black plug seat",
+        "Connector B - L-head hollow USB-C metal shell",
+        "Connector B - L-head recessed black USB-C insert"
+      ],
+      "exit_world_connected": [
+        0.06768849492073059,
+        0.03582008555531502,
+        0.004466019570827484
+      ],
+      "crop_px": [
+        820,
+        -400,
+        920,
+        300
+      ]
+    },
+    "pc": {
+      "off_translation_world": [
+        0.0,
+        0.008999999612569809,
+        0.0
+      ],
+      "off_translation_px": [
+        0.0,
+        -35.08073789973822
+      ],
+      "rigid_parts": [
+        "SM62 power - V46 metal Type-C shell",
+        "SM62 power - V46 measured oval housing",
+        "SM62 power - V46 measured round short relief",
+        "SM62 power - V46 USB-C central tongue"
+      ],
+      "exit_world_connected": [
+        -0.09937451779842377,
+        0.07171459496021271,
+        0.004214995075017214
+      ],
+      "crop_px": [
+        210,
+        -400,
+        300,
+        150
+      ]
+    }
+  },
+  "frame_world": [
+    0.32851865834808897,
+    0.16393611128901092
+  ],
+  "limitations": [
+    "Cable shadows not rendered onto receiving stage; base precedes cable with product foreground occlusion.",
+    "Offscreen bridge joins preserved conceptually by cropped straight runs; editable closed U path added separately.",
+    "Review resolution/sample control, not final artwork approval."
+  ],
+  "ui": {
+    "left": [
+      {
+        "file": "ui/time-no-date-no-ru-v01.png",
+        "canonical": "assets/3d/sm62/displays/time-no-date-no-ru-v01.png",
+        "sha256": "767b856e334bc4e9ee1c57e3e1e4c02a9385f6779168d0c31bb073331d4597e0",
+        "pixels": [
+          425,
+          490
+        ]
+      },
+      {
+        "file": "ui/media.png",
+        "canonical": "assets/3d/sm62/displays/media.png",
+        "sha256": "a4e53928cc37ccfd15a61f8018fe14f6bc14e2f1d92e9f027992abc59188b732",
+        "pixels": [
+          425,
+          490
+        ]
+      },
+      {
+        "file": "ui/ship.png",
+        "canonical": "assets/3d/sm62/displays/ship.png",
+        "sha256": "2cb8c06355eb14a2c6b0e8264beebc9befe9377237b55af99071cad060717cc6",
+        "pixels": [
+          425,
+          490
+        ]
+      },
+      {
+        "file": "ui/layout-left-qwe.png",
+        "canonical": "assets/3d/sm62/displays/layout-left-qwe.png",
+        "sha256": "870a6f2e841e5376e0968c4b6093483991b65285ed5901389bf6b4c42b172aa2",
+        "pixels": [
+          425,
+          490
+        ]
+      }
+    ],
+    "right": [
+      {
+        "file": "ui/time-no-date-no-ru-v01.png",
+        "canonical": "assets/3d/sm62/displays/time-no-date-no-ru-v01.png",
+        "sha256": "767b856e334bc4e9ee1c57e3e1e4c02a9385f6779168d0c31bb073331d4597e0",
+        "pixels": [
+          425,
+          490
+        ]
+      },
+      {
+        "file": "ui/media.png",
+        "canonical": "assets/3d/sm62/displays/media.png",
+        "sha256": "a4e53928cc37ccfd15a61f8018fe14f6bc14e2f1d92e9f027992abc59188b732",
+        "pixels": [
+          425,
+          490
+        ]
+      },
+      {
+        "file": "ui/ship.png",
+        "canonical": "assets/3d/sm62/displays/ship.png",
+        "sha256": "2cb8c06355eb14a2c6b0e8264beebc9befe9377237b55af99071cad060717cc6",
+        "pixels": [
+          425,
+          490
+        ]
+      },
+      {
+        "file": "ui/layout-right-yui.png",
+        "canonical": "assets/3d/sm62/displays/layout-right-yui.png",
+        "sha256": "9aeed6f643dda1cea477ed71b40bb0e064a02c812d4d50cdcf3fbded161c96d6",
+        "pixels": [
+          425,
+          490
+        ]
+      }
+    ]
+  },
+  "references": [
+    {
+      "cache": "/home/agent/.hermes/profiles/dex/cache/images/img_2f4583cede03.png",
+      "canonical": "assets/3d/sm62/references/screens-block-v01/img_2f4583cede03.png",
+      "sha256": "17d29e76aeabccac45dacc50cc56b85d69f834765fb24209141396b48e6858f3",
+      "pixels": [
+        2541,
+        1268
+      ]
+    },
+    {
+      "cache": "/home/agent/.hermes/profiles/dex/cache/images/img_b70d973b5cc6.png",
+      "canonical": "assets/3d/sm62/references/screens-block-v01/img_b70d973b5cc6.png",
+      "sha256": "7ccbb60b4d8dc0198fc6073a23f2edba831fd979406fe3d8648be1f2029c666c",
+      "pixels": [
+        2541,
+        1268
+      ]
+    }
+  ],
+  "native_pixels": [
+    3840,
+    1917
+  ],
+  "browser_coordinate_pixels": [
+    1280,
+    639
+  ],
+  "native_samples": 192,
+  "cable_overscan": {
+    "version": "cable-only-v06",
+    "source_scene": "exports/sm62-screens-overscan-v01/overscan-control.blend",
+    "source_frame": "original legacy1280x639, native3x",
+    "top_legacy_y": -400,
+    "new_keys": false,
+    "product_images_changed": false,
+    "geometry_shaders_product_poses_unchanged": true,
+    "method": "Native real original500mm woven runs, no pixel-row extrapolation",
+    "samples": 192
+  }
+}

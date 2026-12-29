@@ -1,0 +1,33 @@
+/* Latest user template: central copy only. Native scene/player geometry is untouched. */
+.sm62-screen-heading-line,.sm62-screen-body-line,.sm62-screen-benefits dd>span{display:block}
+:root[data-theme=light] .product-page--sm62 #main-content #displays{
+ --sm62-ips-surface:#e6e2dc;--sm62-ips-rule:#b0aaa3;--sm62-ips-mode:#494540;
+ --sm-text-heading:#242225;--sm-text-body:#55504b;--sm-text-muted:#605951;
+ background:var(--sm62-ips-surface);
+}
+:root[data-theme=light] .product-page--sm62 #displays .sm62-screens{background:var(--sm62-ips-surface)}
+:root[data-theme=light] .product-page--sm62 #displays .sm62-screens .copy{color:var(--sm-text-heading)}
+:root[data-theme=light] .product-page--sm62 #displays .sm62-screen-benefits>div{border-color:var(--sm62-ips-rule);background:#f0ede8}
+:root[data-theme=light] .product-page--sm62 #displays .sm62-screen-benefits dt::after{background:var(--sm62-ips-rule)}
+:root[data-theme=light] .product-page--sm62 #displays .screen-discovery-hint{border-color:var(--sm62-ips-rule)}
+:root[data-theme=light] .product-page--sm62 #displays .screen-discovery-hint::before,
+:root[data-theme=light] .product-page--sm62 #displays .screen-discovery-hint::after{border-color:var(--sm62-ips-mode)}
+:root[data-theme=light] .product-page--sm62 #displays .dots button::after{border-color:var(--sm62-ips-rule)}
+:root[data-theme=light] .product-page--sm62 #displays .dots button:is([aria-pressed=true],:hover)::before{background:var(--sm62-ips-mode)}
+:root[data-theme=light] .product-page--sm62 #displays .screen-mode-indicator{border-color:var(--sm62-ips-mode)}
+.product-page--sm62 .sm62-screens .copy{--screen-copy-u:clamp(10px,min(.625vw,1.111111vh),24px)}
+.product-page--sm62 .sm62-screens .copy h2{font-size:clamp(30px,2.5vw,64px);line-height:1.13;letter-spacing:-.035em;font-weight:650;margin:0 0 30px;text-wrap:initial}
+.sm62-screen-benefits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0;text-align:left;font-size:14px;line-height:1.25}
+.sm62-screen-benefits>div{box-sizing:border-box;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:18px;border:1px solid #444;border-radius:8px;background:transparent}
+.sm62-screen-benefit-number{--number-u:clamp(10px,min(.625vw,1.111111vh),24px);display:block;flex:none;font-size:clamp(calc(1.2075 * var(--number-u)),1.4375vw,calc(1.495 * var(--number-u)));font-weight:500;line-height:1.35;letter-spacing:.08em;color:var(--sm-muted);text-box-trim:trim-both;text-box-edge:cap alphabetic;margin-bottom:14px}
+@supports not (text-box-trim:trim-both){.sm62-screen-benefit-number{transform:translateY(-.28em)}}
+.sm62-screen-benefits dt{margin:0;font-size:16px;line-height:1.3;font-weight:600;color:#f0eeeb}
+.sm62-screen-benefits dt::after{content:"";display:block;width:64px;height:1px;background:#444;margin:8px 0}
+.sm62-screen-benefits dd{margin:auto 0 0;color:#bcb8b4;text-wrap:initial}
+.product-page--sm62 .sm62-screens .copy>p{margin:28px -12% 0;font-size:14px;line-height:1.4;color:#bcb8b4;text-wrap:initial}
+.product-page--sm62 .sm62-screens .screen-discovery-hint{width:max-content;max-width:100%;margin:28px auto 0;padding:14px 20px;font-size:12px;line-height:1.25;letter-spacing:.04em;text-transform:none;background:transparent}
+@media(min-width:981px){.sm62-screens .copy:has(.sm62-screen-benefits){width:calc(var(--screen-stage-h) * 1280 / 639 * .296);top:50%;transform:translate(-50%,-50%)}.sm62-screen-benefits>div{padding:16px}.sm62-screen-benefits dd{letter-spacing:-.025em}.product-page--sm62 .sm62-screens .copy>p{margin-left:-18%;margin-right:-18%}}
+@media(min-width:1800px){.sm62-screen-benefits{font-size:18px;gap:24px}.sm62-screen-benefits>div{padding:26px}.sm62-screen-benefits dt{font-size:24px}.sm62-screen-benefit-number{margin-bottom:20px}.sm62-screen-benefits dt::after{margin:12px 0}.product-page--sm62 .sm62-screens .copy h2{margin-bottom:44px}.product-page--sm62 .sm62-screens .copy>p{font-size:18px;margin-top:40px}.product-page--sm62 .sm62-screens .screen-discovery-hint{margin-top:40px;font-size:16px;padding:18px 26px}}
+@media(max-width:980px){.product-page--sm62 .sm62-screens .copy h2{font-size:clamp(28px,5vw,40px);margin-bottom:28px}.sm62-screen-benefit-number{font-size:16px}.sm62-screen-benefits>div{padding:18px}.product-page--sm62 .sm62-screens .copy>p{margin:28px 0 0;font-size:15px}.product-page--sm62 .sm62-screens .screen-discovery-hint{font-size:12px;padding:14px 16px}}
+/* Reading space may grow at short desktop sizes; never shrink/crop the native scene. */
+@media(min-width:981px) and (max-height:650px),(min-width:981px) and (max-width:1100px){.sm62-screens{height:auto;min-height:100svh;padding:40px 0}.sm62-screens-stage{grid-area:1/1}.sm62-screens .copy:has(.sm62-screen-benefits){position:relative;grid-area:1/1;left:auto;top:auto;transform:none}.sm62-screen-benefits>div{padding:14px}.sm62-screen-benefits{gap:12px}.sm62-screen-benefits dd>span{display:inline}.sm62-screen-benefits dd>span+span::before{content:" "}}

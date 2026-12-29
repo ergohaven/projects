@@ -1,0 +1,42 @@
+{{- $ru := eq .Language.Lang "ru" -}}
+{{- $config := merge (dict "video_light" "videos/products/sm62/portability-original-loop-v01/sm62-folding-3840x2160-60.mp4" "video_dark" "videos/products/sm62/portability-original-loop-v01/sm62-folding-3840x2160-60.mp4" "video_mobile" "videos/products/sm62/portability-original-loop-v01/sm62-folding-1920x1080-60.mp4" "poster" "videos/products/sm62/portability-original-loop-v01/sm62-folding-poster.jpg") (.Params.portability | default dict) -}}
+<section id="folding" class="sm62-portability" aria-labelledby="folding-title">
+  <div class="sm62-portability__copy">
+    <h2 id="folding-title">{{ if $ru }}<span>Играйте там,</span><span>где удобно</span>{{ else }}<span>Play wherever</span> <span>you like</span>{{ end }}</h2>
+    <p class="sm62-portability__intro">{{ if $ru }}В&nbsp;сложенном виде SM62 занимает меньше места в&nbsp;сумке, а&nbsp;магнитная фиксация надежно удерживает половины.{{ else }}Folded, SM62 takes up less room in your bag, and magnets hold the two halves securely together.{{ end }}</p>
+    <div class="sm62-portability__tile-group">
+      <dl class="sm62-portability__tiles">
+        <div>
+          <dt><span class="sm62-portability__number" aria-hidden="true">01</span><span class="sm62-portability__label-line">{{ if $ru }}Вес обеих половинок{{ else }}Weight of both halves{{ end }}</span> <span class="sm62-portability__label-line">{{ if $ru }}в&nbsp;сложенном виде{{ else }}when folded{{ end }}</span></dt>
+          <dd>{{ if $ru }}442&nbsp;грамма{{ else }}442&nbsp;g{{ end }}</dd>
+        </div>
+        <div>
+          <dt><span class="sm62-portability__number" aria-hidden="true">02</span><span class="sm62-portability__label-line">{{ if $ru }}Толщина корпуса{{ else }}Case thickness{{ end }}</span> <span class="sm62-portability__label-line">{{ if $ru }}вместе с&nbsp;кейкапами{{ else }}with keycaps{{ end }}</span></dt>
+          <dd>{{ if $ru }}35&nbsp;мм{{ else }}35&nbsp;mm{{ end }}</dd>
+        </div>
+      </dl>
+    </div>
+    <p class="sm62-portability__intro sm62-portability__closing-note">{{ if $ru }}Ваш любимый девайс всегда может быть под&nbsp;рукой.{{ else }}Keep your favorite keyboard close at hand.{{ end }}</p>
+
+  </div>
+  <div class="sm62-portability__media">
+    {{ if and $config.video_light $config.video_dark }}
+      {{ $poster := resources.Get $config.poster }}
+      {{ $mobile := resources.Get $config.video_mobile }}
+      <div class="sm62-portability__screen" data-theme-video-group data-portability-video>
+        {{ range slice "light" "dark" }}
+          {{ $path := index $config (printf "video_%s" .) }}
+          {{ $video := resources.Get $path }}
+          {{ if not $video }}{{ errorf "SM62 portability video missing: %s" $path }}{{ end }}
+          <video data-theme-video="{{ . }}" muted loop playsinline controls preload="auto" width="3840" height="2160" poster="{{ $poster.RelPermalink }}" aria-label="{{ if $ru }}Складывание SM62 и переноска в рюкзаке{{ else }}SM62 folding and backpack carry{{ end }}"><source data-src="{{ $video.RelPermalink }}" data-mobile-src="{{ $mobile.RelPermalink }}" type="video/mp4"></video>
+        {{ end }}
+      </div>
+      <script>(()=>{const group=document.currentScript.previousElementSibling;const phone=matchMedia('(max-width:980px) and (pointer:coarse)').matches;group.querySelectorAll('video').forEach(video=>{const source=video.querySelector('source');if(phone)source.dataset.src=source.dataset.mobileSrc;video.addEventListener('play',()=>{video.controls=false;});video.addEventListener('pause',()=>{if(video.readyState>=2&&group.hasAttribute('data-video-in-view')&&video.getAttribute('aria-hidden')!=='true')video.controls=true;});});})();</script>
+      <noscript><p><a href="{{ $mobile.RelPermalink }}">{{ if $ru }}Смотреть видео складывания SM62{{ else }}Watch the SM62 folding video{{ end }}</a></p></noscript>
+    {{ else }}
+      <div class="sm62-portability__screen sm62-portability__screen--pending" role="img" aria-label="{{ if $ru }}Место для будущего видео складывания SM62, формат 16:9{{ else }}Reserved for the SM62 folding video, 16:9{{ end }}">
+        <div class="sm62-portability__placeholder"><svg viewBox="0 0 80 50" aria-hidden="true"><path d="M20 2H2v14m58-14h18v14M2 34v14h18m40 0h18V34M32 25h16m-8-8v16"/></svg><p>{{ if $ru }}Видео складывания{{ else }}Folding film{{ end }}</p><span>{{ if $ru }}Готовится контрольный рендер{{ else }}Composition review in progress{{ end }}</span></div>
+      </div>
+    {{ end }}
+  </div>
+</section>

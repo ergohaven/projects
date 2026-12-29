@@ -1,0 +1,225 @@
+/* Desktop content: freeze the painted 2560×1440 composition, not the old
+   responsive breakpoints. --sm-ds is supplied by the desktop sizing controller.
+   No transforms/zoom: all boxes remain in native document coordinates.
+   Load after the existing SM62 chapter and mobile styles. */
+@media (min-width:981px), (pointer:fine) {
+  .product-page--sm62 #connection {
+    /* The old connection unit used innerWidth=2560, not clientWidth=2545. */
+    --cn:calc(1.0074773711px * var(--sm-ds));
+    box-sizing:border-box;
+    display:flex;
+    align-items:center;
+    min-height:100svh;
+    height:auto;
+    max-height:none;
+    padding:calc(86 * var(--cn))
+      calc((100% - var(--sm-design-w)) / 2 + 100 * var(--cn) - 15px * var(--sm-ds))
+      calc(86 * var(--cn))
+      calc((100% - var(--sm-design-w)) / 2 + 99 * var(--cn));
+    font-size:calc(22px * var(--sm-ds));
+    line-height:1.5;
+  }
+  .product-page--sm62 #connection > .sm62-editorial__inner {
+    width:calc(2342 * var(--cn));
+    max-width:none;
+    min-height:0;
+    height:auto;
+    flex:none;
+  }
+  .product-page--sm62 #connection .sm62-connection__header {
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:calc(32px * var(--sm-ds));
+    min-height:calc(151 * var(--cn));
+    margin:0;
+  }
+  :root .product-page--sm62 #connection h2 {
+    margin:0;
+    width:auto;
+    max-width:none;
+    text-align:left;
+    text-wrap:initial;
+    font-size:calc(64.4786px * var(--sm-ds)) !important;
+    line-height:.98;
+    font-weight:650;
+    letter-spacing:normal;
+  }
+  :root .product-page--sm62 #connection .sm62-connection__header .sm62-lead {
+    width:calc(352 * var(--cn));
+    max-width:none;
+    margin:calc(28 * var(--cn)) 0 0;
+    font-size:calc(19 * var(--cn));
+    line-height:1.18;
+    text-align:left;
+  }
+  :root .product-page--sm62 #connection .sm62-connection__header .sm62-lead.sm62-connection__lead--authored {
+    width:max-content;
+    max-width:100%;
+    text-wrap:initial;
+  }
+  .product-page--sm62 #connection .sm62-connection__line { display:block; }
+  .product-page--sm62 #connection .sm62-connection__bento {
+    display:grid;
+    grid-template-columns:calc(400 * var(--cn)) calc(400 * var(--cn)) minmax(0,1fr) calc(400 * var(--cn));
+    grid-template-rows:calc(376.7965368px * var(--sm-ds)) calc(400.9759937px * var(--sm-ds));
+    gap:calc(50 * var(--cn));
+    margin:0;
+  }
+  .product-page--sm62 #connection .sm62-connection__pair { display:contents; }
+  .product-page--sm62 #connection .sm62-connection__card {
+    padding:calc(32 * var(--cn));
+    gap:calc(20px * var(--sm-ds));
+    min-height:0;
+    border-radius:calc(8px * var(--sm-ds));
+  }
+  .product-page--sm62 #connection .sm62-connection__number {
+    font-size:calc(23.92px * var(--sm-ds));
+    line-height:1.35;
+  }
+  .product-page--sm62 #connection .sm62-connection__copy h3 {
+    font-size:calc(30 * var(--cn));
+    line-height:1.13;
+    margin:0 0 calc(16 * var(--cn));
+  }
+  .product-page--sm62 #connection .sm62-connection__copy h3::after {
+    height:calc(1px * var(--sm-ds));
+    margin-top:calc(16 * var(--cn));
+  }
+  .product-page--sm62 #connection .sm62-connection__copy p {
+    max-width:none;
+    font-size:calc(19 * var(--cn));
+    line-height:1.45;
+  }
+  .product-page--sm62 #connection .sm62-connection__copy p+p { margin-top:calc(34 * var(--cn)); }
+  .product-page--sm62 #connection .sm62-connection__point { padding-left:calc(14px * var(--sm-ds)); }
+  .product-page--sm62 #connection .sm62-connection__media {
+    width:100%;
+    height:100%;
+    min-height:0;
+    aspect-ratio:auto;
+    border-radius:calc(8px * var(--sm-ds));
+  }
+  .product-page--sm62 #connection .sm62-connection__media img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    aspect-ratio:auto;
+  }
+  .product-page--sm62 #connection .sm62-connection__kit {
+    width:100%;
+    height:100%;
+    min-height:0;
+    max-height:none;
+    aspect-ratio:auto;
+  }
+  .product-page--sm62 #connection :is(.sm62-connection__kit > img,.sm62-cable-piece) {
+    filter:drop-shadow(calc(2px * var(--sm-ds)) calc(3px * var(--sm-ds)) calc(2px * var(--sm-ds)) rgb(0 0 0 / .35))
+      drop-shadow(calc(5px * var(--sm-ds)) calc(8px * var(--sm-ds)) calc(7px * var(--sm-ds)) rgb(0 0 0 / .22));
+  }
+  .product-page--sm62 #connection :is(.sm62-connection__card,.sm62-connection__media)::after { border-width:calc(1px * var(--sm-ds)); }
+  .product-page--sm62 #connection .sm62-connection__kit::after { height:calc(1px * var(--sm-ds)); }
+
+  .product-page--sm62 #software.sm62-entropy {
+    --sm-u:var(--sm-desktop-u);
+    box-sizing:border-box;
+    display:grid;
+    grid-template-columns:calc(1521.015625px * var(--sm-ds)) calc(639.984375px * var(--sm-ds));
+    grid-template-rows:auto;
+    gap:calc(128px * var(--sm-ds));
+    align-items:center;
+    align-content:center;
+    min-height:100svh;
+    padding:calc(100.8px * var(--sm-ds)) calc((100% - var(--sm-design-w)) / 2 + 128px * var(--sm-ds));
+    font-size:calc(22px * var(--sm-ds));
+    line-height:1.5;
+  }
+  .product-page--sm62 #software > .sm62-entropy__media { grid-column:1;grid-row:1; }
+  .product-page--sm62 #software > .sm62-entropy__copy {
+    grid-column:2;
+    grid-row:1;
+    font-size:calc(23.92px * var(--sm-ds));
+    line-height:1.5;
+  }
+  :root .product-page--sm62 #software h2 {
+    /* The story's 82px cap wins over Entropy's nominal 88px at baseline. */
+    font-size:calc(82px * var(--sm-ds)) !important;
+    line-height:.96;
+    font-weight:650;
+    letter-spacing:normal;
+    margin:0 0 calc(28px * var(--sm-ds));
+  }
+  .product-page--sm62 #software .sm62-entropy__copy .sm62-lead {
+    width:calc(636px * var(--sm-ds));
+    max-width:none;
+    margin:0;
+    font-size:calc(23.92px * var(--sm-ds));
+    line-height:1.5;
+  }
+  .product-page--sm62 #software .sm62-entropy__copy .sm62-lead+.sm62-lead { margin-top:1em; }
+  .product-page--sm62 #software .sm62-entropy__screen {
+    aspect-ratio:2880/1658;
+    border-width:calc(1px * var(--sm-ds));
+    border-radius:calc(18px * var(--sm-ds));
+  }
+  .product-page--sm62 #software .sm62-entropy__action {
+    min-height:calc(60px * var(--sm-ds));
+    padding:0 calc(36px * var(--sm-ds));
+    margin-top:calc(28px * var(--sm-ds));
+    border-width:calc(1px * var(--sm-ds));
+    border-radius:calc(5px * var(--sm-ds));
+    font-size:calc(15.2px * var(--sm-ds));
+    font-weight:650;
+    letter-spacing:.05em;
+    line-height:1.2;
+  }
+  :root .product-page--sm62 #software .sm62-entropy__action:is(:hover,:focus-visible) { transform:translateY(calc(-2px * var(--sm-ds))); }
+  .product-page--sm62 #software .sm62-entropy__action:focus-visible {
+    outline-width:calc(3px * var(--sm-ds));
+    outline-offset:calc(4px * var(--sm-ds));
+  }
+
+  /* Readability v01: larger type in the two technical chapters only.
+     Keep authored line groups, card geometry, colors and native phone styles. */
+  :root .product-page--sm62 #connection h2 {
+    font-size:calc(80px * var(--sm-ds)) !important;
+  }
+  :root .product-page--sm62 #connection .sm62-connection__header .sm62-lead {
+    font-size:calc(23.92px * var(--sm-ds));
+    line-height:1.35;
+  }
+  :root .product-page--sm62 #connection .sm62-connection__copy h3 {
+    font-size:calc(36 * var(--cn));
+  }
+  :root .product-page--sm62 #connection .sm62-connection__copy p {
+    font-size:calc(22 * var(--cn));
+  }
+  :root .product-page--sm62 #connection .sm62-connection__number {
+    font-size:calc(26px * var(--sm-ds));
+  }
+  :root .product-page--sm62 #connection :is(h2>span,.sm62-connection__line,.sm62-connection__copy h3,.sm62-connection__point) {
+    white-space:nowrap;
+  }
+  :root .product-page--sm62 #displays h2 {
+    font-size:calc(80px * var(--sm-ds));
+    line-height:1.13;
+  }
+  :root .product-page--sm62 #displays .copy>p {
+    font-size:calc(24px * var(--sm-ds));
+  }
+  :root .product-page--sm62 #displays .sm62-screen-benefit-number {
+    font-size:calc(26px * var(--sm-ds));
+  }
+  :root .product-page--sm62 #displays .sm62-screen-benefits dt {
+    font-size:calc(28px * var(--sm-ds));
+    line-height:1.3;
+  }
+  :root .product-page--sm62 #displays .sm62-screen-benefits dd {
+    font-size:calc(22px * var(--sm-ds));
+    line-height:1.3;
+  }
+  :root .product-page--sm62 #displays :is(.sm62-screen-heading-line,.sm62-screen-benefits dt,.sm62-screen-benefits dd>span,.sm62-screen-body-line) {
+    white-space:nowrap;
+  }
+}

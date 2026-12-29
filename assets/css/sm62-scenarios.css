@@ -1,0 +1,196 @@
+/* Chapter 05 owns its composition; source-neutral PNG registration is unchanged. */
+.product-page--sm62 #games{box-sizing:border-box;padding-block:clamp(24px,4svh,56px);overflow:clip}
+#games .sm62-editorial__inner{width:100%;max-width:none;display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(24px,3svh,44px)}
+#games .sm62-scenarios__intro{width:90%;max-width:calc(70 * var(--sm-u));margin:auto;text-align:center}
+#games .sm62-scenarios__intro h2{width:auto;max-width:none;text-align:center;margin:0 0 calc(1.3 * var(--sm-u));font-size:clamp(30px,calc(3.6 * var(--sm-u)),58px);line-height:1.12;letter-spacing:-.035em}
+#games .sm62-scenarios__intro .sm62-lead{margin:0 auto;max-width:52em;font-size:clamp(16px,calc(1.2 * var(--sm-u)),20px);line-height:1.5;text-wrap:pretty}
+.sm62-scenarios__scene-slot{min-height:0;display:grid;place-items:center}
+.sm62-scenarios__stage{position:relative;isolation:isolate;width:min(42vw,calc(64 * var(--sm-u)));margin:auto;padding:0;container-type:inline-size}
+/* Scale the complete original monitor, not its chin. Flow stays unchanged so
+   the authored foreground/cables retain their exact registration. */
+.sm62-scenarios__monitor{--tab-height:clamp(26px,calc(2 * var(--sm-u)),36px);position:relative;z-index:2;box-sizing:border-box;width:118.25%;left:50%;translate:-50% 0;transform:scale(1.08);transform-origin:center;padding:.658cqw .658cqw 0;border:1px solid transparent;border-radius:1.118cqw;background:none}
+/* Trim only the painted lower contour; retain the chin's flow budget so the
+   game image, foreground keyboard, mouse and cables do not move. */
+.sm62-scenarios__chrome{position:absolute;z-index:-1;left:-1px;top:calc(-1 * var(--tab-height) - 5px);width:calc(100% + 2px);height:calc(100% + var(--tab-height) + 6px - .789cqw);overflow:visible;pointer-events:none}
+.sm62-scenarios__chrome path{fill:#3b3b3e;stroke:#66636a;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+[data-theme=dark] #games .sm62-scenarios__chrome path{stroke:#949198}
+.sm62-scenarios__tabs{position:absolute;z-index:5;left:0;right:0;top:calc(-1 * var(--tab-height) - 4px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:var(--tab-height)}
+.sm62-scenarios__tab{position:relative;display:grid;place-items:center;min-width:0;height:max(44px,var(--tab-height));margin-top:calc((var(--tab-height) - max(44px,var(--tab-height)))/2);padding:0;border:0;border-radius:0;background:none;color:var(--sm-muted);font-family:inherit;font-weight:700;font-size:clamp(10px,1.5cqw,15px);line-height:1;white-space:nowrap;cursor:pointer}
+#games .sm62-scenarios__tab[aria-selected=true]{color:#e9e7e3}
+.sm62-scenarios__tab:hover{color:#e9e7e3}
+#games .sm62-scenarios__tab[data-scenario-loading]{color:#e9e7e3;text-decoration:underline;text-underline-offset:.35em;text-decoration-color:#E0B85A}
+:root:not([data-theme=dark]) #games .sm62-scenarios__tab[aria-selected=false]:is(:hover,:focus-visible,[data-scenario-loading]){color:var(--sm-ink)}
+.sm62-scenarios__tab:focus-visible{outline:1px solid #E0B85A;outline-offset:1px}
+.sm62-scenarios__stage[data-scene-pending=true]{visibility:hidden}
+#games img[data-scene-missing=true]{visibility:hidden}
+.sm62-scenarios__viewport{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:.46cqw;background:#14171b}
+.sm62-scenarios__screen{position:absolute;inset:0;overflow:hidden;background:#171b20;color:#f0eeeb}
+.sm62-scenarios__screen[hidden],#games [hidden]{display:none!important}
+.sm62-scenarios__screen img,.sm62-scenarios__screen video{display:block;width:100%;height:100%;object-fit:contain}
+.sm62-game-window,.sm62-game-art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sm62-scenarios__chin{height:1.447cqw}
+/* The same native key geometry/glyphs as the explorer, never reflected text.
+   Outer keys remain visible; the inner ends dissolve before monitor occlusion. */
+.sm62-scenario-layout{position:absolute;z-index:1;inset:12% -76% auto;display:flex;justify-content:space-between;pointer-events:none}
+.sm62-scenario-layout svg{display:block;width:29%;height:auto;overflow:visible;opacity:.52}
+#games .sm62-scenario-layout svg[data-half=left]{transform:none;mask-image:linear-gradient(90deg,#000 0%,#000 25%,#0009 54%,transparent 82%,transparent 100%)}
+#games .sm62-scenario-layout svg[data-half=right]{transform:none;mask-image:linear-gradient(270deg,#000 0%,#000 25%,#0009 54%,transparent 82%,transparent 100%)}
+#games .sm62-key__face{fill:color-mix(in srgb,var(--sm-muted) 18%,transparent);stroke:var(--sm-muted);stroke-width:1.3px!important;transition:stroke 240ms ease,fill 240ms ease}
+/* Presentation only: retain SVG geometry, keycodes and accessible half names. */
+#games .sm62-scenario-layout .sm62-key__glyph{display:none}
+#games .sm62-key.is-highlighted .sm62-key__face{fill:color-mix(in srgb,#E0B85A 60%,transparent);stroke:#E0B85A}
+.sm62-scenarios__model{position:relative;display:block;z-index:3;width:100%;height:auto;pointer-events:none;margin-top:-8.96%}
+#games .sm62-scenarios__stage>.sm62-scenarios__model--wide{width:320%;max-width:none;left:50%;translate:-68.0859375% 0;filter:drop-shadow(1px 3px 2px #0009) drop-shadow(2px 7px 6px #0005)}
+.sm62-scenarios__ambient{position:absolute;z-index:-1;inset:0;pointer-events:none;border-radius:inherit}
+.sm62-scenarios__ambient span{position:absolute;inset:0;opacity:0;border-radius:inherit;transition:opacity 650ms ease;box-shadow:0 0 clamp(18px,2.4vw,48px) var(--scenario-glow)}
+.sm62-scenarios__ambient span[data-tone="0"]{--scenario-glow:#538bcf7a}
+.sm62-scenarios__ambient span[data-tone="1"]{--scenario-glow:#44ab9173}
+.sm62-scenarios__ambient span[data-tone="2"]{--scenario-glow:#9d70be7a}
+.sm62-scenarios__ambient span[data-tone="3"]{--scenario-glow:#e0b85a75}
+.sm62-scenarios__ambient span[data-tone="4"]{--scenario-glow:#6c98b875}
+.sm62-scenarios__ambient span.is-active{opacity:1}
+/* Inverse scale keeps the original physical arrow targets/icons unchanged. */
+.sm62-scenarios__arrow{position:absolute;z-index:5;top:calc(.658cqw + (100% - 2.105cqw - 2px)/2);translate:0 -50%;transform:scale(calc(1 / 1.08));display:grid;place-items:center;box-sizing:border-box;width:52px;height:52px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--sm-text);cursor:pointer;transition:color 180ms ease,background-color 180ms ease}
+.sm62-scenarios__arrow--previous{right:calc(100% + 4px)}
+.sm62-scenarios__arrow--next{left:calc(100% + 4px)}
+.sm62-scenarios__arrow svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round;transform:rotate(-90deg)}
+.sm62-scenarios__arrow--previous svg{transform:rotate(90deg)}
+.sm62-scenarios__arrow:hover,.sm62-scenarios__arrow:focus-visible{color:#E0B85A;background:#E0B85A0a}
+.sm62-scenarios__arrow:focus-visible{outline:1px solid #E0B85A;outline-offset:1px}
+.sm62-scenarios__feedback{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+@media(min-width:981px){
+ .product-page--sm62 #games{height:100svh;min-height:0}
+ #games .sm62-editorial__inner{height:100%;min-height:0}
+ #games .sm62-scenarios__scene-slot{container-type:size}
+ #games .sm62-scenarios__stage{width:min(36.7vw,calc(69 * var(--sm-u)),calc(100cqh / 1.05))}
+}
+@media(max-width:980px){
+ .product-page--sm62 #games{padding-block:48px;min-height:0}
+ #games .sm62-editorial__inner{gap:36px}
+ #games .sm62-scenarios__intro{width:100%;max-width:720px}
+ .sm62-scenarios__stage{width:52vw}
+ .sm62-scenario-layout{inset:22% -38% auto}
+ .sm62-scenario-layout svg{width:40%}
+}
+@media(max-width:540px){
+
+ #games .sm62-scenarios__intro h2{font-size:30px}
+ #games .sm62-scenarios__intro .sm62-lead{font-size:16px}
+ .sm62-scenarios__stage{width:52vw}
+ .sm62-scenario-layout{inset:34% -25% auto}
+ .sm62-scenario-layout svg{width:39%;opacity:.46}
+}
+@media(max-width:350px){
+ /* Five genuine44px header targets at the narrowest supported phone width.
+    Only this phone monitor grows; desktop and physical foreground registration stay unchanged. */
+ .sm62-scenarios__monitor{min-width:207px}
+ .sm62-scenarios__tab:last-child{letter-spacing:-.04em}
+}
+/* The temporary angle PNG retains its full uncropped pixels. Match the old
+   5120x709 presentation window by clipping EMPTY vertical padding only;
+   keep product width, monitor registration and the complete cable unchanged. */
+#games .sm62-scenarios__model--angle-control{aspect-ratio:5120/709;object-fit:cover;object-position:50% calc(279 / 571 * 100%)}
+/* v08 is the exact 1242x275 crop of source [774,117,2016,392].
+   Keep the old stage height/monitor scale without restoring left overscan.
+   The 283.6-source-pixel frame matches the old 5120:709 slot; only the
+   compact image itself draws, at unchanged source-pixel scale. */
+#games .sm62-scenarios__stage>.sm62-scenarios__model--compact-frame{width:194.0625%;max-width:none;left:50.09375%;translate:-50% 0;aspect-ratio:6210/1418;filter:drop-shadow(1px 3px 2px #0009) drop-shadow(2px 7px 6px #0005)}
+/* Authentic v09 PC-only Blender plate, source crop [950,85,1310,220].
+   Same 2048x512 projection as v08; monitor (2) and keyboard (3) occlude it.
+   Top includes the monitor's two border pixels outside its 16:9 viewport. */
+#games .sm62-scenarios__pc-cable{position:absolute;z-index:1;pointer-events:none;display:block;max-width:none;width:56.25%;height:auto;left:-19.4375%;top:calc(54.763489cqw + .875px)}
+#games .sm62-scenarios__compact-art{position:absolute;display:block;top:1.904090268%;left:0;width:100%;max-width:none;height:auto}
+/* Native v10 shares the v08 frame coordinates. Cycles shadow catcher is a
+   black-RGB alpha plate behind the monitor/product; no CSS shadow doubling. */
+#games .sm62-scenarios__stage--native-surface>.sm62-scenarios__model--compact-frame{filter:none}
+#games .sm62-scenarios__stage--native-surface .sm62-scenarios__compact-art{top:calc(13 / 709 * 100%)}
+#games .sm62-scenarios__surface-shadow{position:absolute;z-index:0;pointer-events:none;display:block;max-width:none;width:320%;height:auto;left:-167.875%;top:calc(41.482239cqw + .875px)}
+#games .sm62-scenarios__stage--native-surface .sm62-scenarios__pc-cable{top:calc(54.732239cqw + .875px)}
+/* v11 authored-product mode omits the old catcher and disables wrapper filters.
+   Ground the actual RGBA images, including the separate PC cable, instead. */
+#games .sm62-scenarios__stage--authored-shadows .sm62-scenarios__compact-art{filter:drop-shadow(0 3px 1.5px #0009) drop-shadow(0 8px 5px #0005)}
+#games .sm62-scenarios__stage--authored-shadows .sm62-scenarios__pc-cable{filter:drop-shadow(0 2px 1px #0008) drop-shadow(0 5px 3px #0004)}
+@media(max-width:540px){.sm62-scenarios__arrow--previous{right:100%}.sm62-scenarios__arrow--next{left:100%}.sm62-scenarios__arrow{width:48px;height:48px}}
+@media(max-width:980px) and (prefers-reduced-motion:reduce){.sm62-scenarios__ambient span,#games .sm62-key__face{transition:none}}
+
+/* Allocate the downward move to the whole scene, preserving its native size.
+   The negative row margin preserves the size-container budget on desktop. */
+#games{--scenario-drop:clamp(34px,4.5svh,64px)}
+#games .sm62-editorial__inner{row-gap:calc(clamp(24px,3svh,44px) + var(--scenario-drop))}
+#games .sm62-scenarios__scene-slot{margin-bottom:calc(-1 * var(--scenario-drop))}
+@media(max-width:980px){#games .sm62-editorial__inner{row-gap:calc(36px + var(--scenario-drop))}#games .sm62-scenarios__scene-slot{margin-bottom:0}}
+/* Black-on-graphite needs stronger alpha-derived grounding, not a fake floor. */
+[data-theme=dark] #games .sm62-scenarios__stage--authored-shadows .sm62-scenarios__compact-art{filter:drop-shadow(0 4px 2px #000d) drop-shadow(0 12px 8px #000a)}
+[data-theme=dark] #games .sm62-scenarios__stage--authored-shadows .sm62-scenarios__pc-cable{filter:drop-shadow(0 3px 1.5px #000b) drop-shadow(0 7px 4px #0008)}
+/* Restored native catcher owns keyboard AND cable grounding. Only this
+   registered native/authored branch bypasses silhouette-based CSS bands. */
+#games .sm62-scenarios__stage--native-surface.sm62-scenarios__stage--authored-shadows .sm62-scenarios__compact-art,
+#games .sm62-scenarios__stage--native-surface.sm62-scenarios__stage--authored-shadows .sm62-scenarios__pc-cable{filter:none}
+/* Authored sentence lines on desktop; phones retain natural readable reflow. */
+@media(min-width:981px){#games .sm62-scenarios__intro{max-width:calc(90 * var(--sm-u))}#games .sm62-scenarios__copy-line{display:block}}
+
+/* Desktop side notes: preserve the scene budget and native artwork registration. */
+.sm62-scenarios__hints,.sm62-scenarios__side-copy{display:none}
+@media(min-width:981px){
+ #games .sm62-scenarios__intro{width:100%;max-width:none;min-height:calc(clamp(30px,calc(3.6 * var(--sm-u)),58px) * 1.12 + 1.3 * var(--sm-u) + clamp(16px,calc(1.2 * var(--sm-u)),20px) * 4.5)}
+ #games .sm62-scenarios__intro h2{margin:0;font-size:max(38px,calc(5.125 * var(--sm-u)));font-weight:650;line-height:.98;letter-spacing:-.035em}
+ #games .sm62-scenarios__mobile-copy{display:none}
+ #games .sm62-scenario-layout{top:calc(12% + 2.01cqw)}
+ #games .sm62-scenarios__hints{position:absolute;z-index:4;top:calc(12% + 2.01cqw);left:50%;width:90vw;display:grid;grid-template-columns:minmax(0,1fr) calc(128cqw + 144px) minmax(0,1fr);align-items:stretch;translate:-50% calc(-100% - 3cqw);pointer-events:none}
+ #games .sm62-scenarios__side-copy{position:relative;grid-row:1;min-width:0;text-align:left;pointer-events:auto}
+ #games .sm62-scenarios__side-copy--left{grid-column:1}
+ #games .sm62-scenarios__side-copy--right{grid-column:3}
+ #games .sm62-scenarios__side-copy .sm62-lead{width:auto;max-width:none;margin:0;font-size:clamp(16px,calc(1.2 * var(--sm-u)),20px);line-height:1.5;text-wrap:pretty}
+ #games .sm62-scenarios__side-copy .sm62-lead+.sm62-lead{margin-top:calc(.75 * var(--sm-u))}
+}
+
+/* Numbered hint tiles share Connection's palette, numeral metrics and type tiers.
+   Keep the existing desktop anchors and all physical scene registration. */
+#games{--scenario-card:#e3e1de;--scenario-card-frame:#929292;--scenario-cn:min(calc(100vw / 2541),calc(100svh / 1268))}
+[data-theme=dark] #games{--scenario-card:#363636;--scenario-card-frame:#5b5b5b}
+@media(min-width:981px){
+ #games .sm62-scenarios__side-copy{box-sizing:border-box;display:grid;grid-template-rows:subgrid;grid-row:1 / span 3;row-gap:0;width:100%;min-height:max(174px,calc(228 * var(--scenario-cn)));padding:clamp(18px,calc(32 * var(--scenario-cn)),40px);border-radius:8px;background:var(--scenario-card)}
+ #games .sm62-scenarios__hints{grid-template-rows:min-content auto min-content;row-gap:0}
+ #games .sm62-scenarios__hint-copy{display:contents}
+ #games .sm62-scenarios__number{margin-bottom:20px}
+ #games .sm62-scenarios__hint-copy h3{align-self:end}
+ #games .sm62-scenarios__hint-copy p{align-self:start}
+ #games .sm62-scenarios__side-copy::after{content:"";position:absolute;inset:0;box-sizing:border-box;border:1px solid var(--scenario-card-frame);border-radius:inherit;pointer-events:none}
+ #games .sm62-scenarios__number{--number-u:clamp(10px,min(.625vw,1.111111vh),24px);display:block;flex:none;font-size:clamp(calc(1.2075 * var(--number-u)),1.4375vw,calc(1.495 * var(--number-u)));font-weight:500;line-height:1.35;letter-spacing:.08em;text-box-trim:trim-both;text-box-edge:cap alphabetic}
+ #games .sm62-scenarios__hint-copy{width:100%;margin:auto 0 0}
+ #games .sm62-scenarios__hint-copy h3{margin:0 0 clamp(12px,calc(16 * var(--scenario-cn)),20px);font-family:inherit;font-weight:650;font-size:max(20px,calc(30 * var(--scenario-cn)));line-height:1.13;text-wrap:balance}
+ #games .sm62-scenarios__hint-copy h3::after{content:"";display:block;width:36%;height:1px;margin-top:clamp(12px,calc(16 * var(--scenario-cn)),20px);background:var(--scenario-card-frame)}
+ #games .sm62-scenarios__side-copy .sm62-lead{font-size:max(16px,calc(19 * var(--scenario-cn)));line-height:1.45}
+}
+@supports not (text-box-trim:trim-both){#games .sm62-scenarios__number{transform:translateY(-.28em)}}
+@media(min-width:1101px) and (max-width:1700px){#games .sm62-scenarios__side-copy{padding:18px}#games .sm62-scenarios__side-copy .sm62-lead{line-height:1.3}}
+@media(min-width:981px) and (max-width:1100px){#games .sm62-scenarios__side-copy{min-height:240px;padding:16px;row-gap:0}#games .sm62-scenarios__number{margin-bottom:12px}}
+@media(min-width:981px) and (max-height:740px){#games .sm62-scenarios__side-copy{padding:10px 16px;row-gap:0}#games .sm62-scenarios__number{margin-bottom:4px}}
+@media(min-width:1101px) and (max-height:740px){#games{--scenario-hints-offset:12px}}
+/* Half the measured title-to-monitor distance, then center the whole visible
+   chapter. Keep source media sizes, registered shadows/cables and side-copy
+   anchors unchanged; the phone composition keeps its original flow. */
+@media(min-width:981px){
+ #games .sm62-editorial__inner{translate:0 var(--scenario-center-y,0px)}
+ #games .sm62-scenarios__scene-slot{translate:0 calc(-1 * var(--scenario-tighten-y,0px))}
+ #games .sm62-scenario-layout{translate:0 var(--scenario-tighten-y,0px)}
+ #games .sm62-scenarios__hints{translate:-50% calc(-100% - 3cqw + var(--scenario-tighten-y,0px) - var(--scenario-card-lift,0px) + var(--scenario-hints-offset,0px))}
+}
+@media(min-width:981px) and (max-width:1100px){
+ #games .sm62-scenarios__hints{width:96vw;grid-template-columns:minmax(0,1fr) calc(128cqw + 32px) minmax(0,1fr)}
+ #games .sm62-scenarios__side-copy{min-height:210px}
+}
+
+/* Approved autolayer v04: immutable locale keyboard PNG, independent logo-free
+   mouse and native catchers. Retain the old flow/spacing anchor above; only the
+   registered physical plates move right, not the monitor, copy or controls. */
+#games .sm62-scenarios__stage--autolayer-v04{--scenario-physical-width:212cqw;--scenario-physical-shift:5.321891267cqw}
+#games .sm62-scenarios__stage--autolayer-v04 .sm62-scenarios__physical-group{position:absolute;width:var(--scenario-physical-width);aspect-ratio:2000/720;left:calc(50% - .09375cqw + var(--scenario-physical-shift));bottom:-12.3cqw;transform:translateX(-50%);pointer-events:none}
+#games .sm62-scenarios__stage--autolayer-v04 .sm62-scenarios__registered-shadow,
+#games .sm62-scenarios__stage--autolayer-v04 .sm62-scenarios__mouse{position:absolute;display:block;max-width:none;width:100%;height:auto;inset:0 auto auto 0;pointer-events:none}
+#games .sm62-scenarios__stage--autolayer-v04 .sm62-scenarios__physical-group .sm62-scenarios__edited-keyboard{top:36.627997851%;left:2.6580811403%;width:76.438676792%;height:auto;filter:none}
+#games img[data-foreground-src]:not([src]){display:none}
+#games .sm62-scenarios__stage--autolayer-v04>.sm62-scenarios__pc-cable{width:var(--scenario-physical-width);height:auto;left:calc(50% + var(--scenario-physical-shift));top:auto;bottom:-12.3cqw;transform:translateX(-50%);filter:none}
+/* Keep the complete mouse silhouette inside narrow content widths, including
+   the desktop-emulated scrollbar gutter. All physical plates resize together. */
+@media(max-width:980px){#games .sm62-scenarios__stage--autolayer-v04{--scenario-physical-width:204cqw;--scenario-physical-shift:3cqw}}

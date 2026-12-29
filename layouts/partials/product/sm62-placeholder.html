@@ -1,0 +1,4 @@
+{{- $ru := eq .page.Language.Lang "ru" -}}
+<div class="sm62-placeholder" role="img" aria-label="{{ if $ru }}Место для продуктового фото{{ else }}Product photograph placeholder{{ end }} — {{ .label }}">
+  <span class="sm62-placeholder__label" aria-hidden="true">{{ if $ru }}ПРОДУКТОВОЕ ФОТО{{ else }}PRODUCT PHOTOGRAPH{{ end }} / {{ .label }}</span>
+</div>

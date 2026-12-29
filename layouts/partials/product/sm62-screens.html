@@ -1,0 +1,53 @@
+{{ with resources.FromString "css/sm62-screens-copy.css" (readFile "assets/css/sm62-screens-copy.css") | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+{{ $page := .page }}{{ $c := .chapter }}{{ $ru := eq $page.Language.Lang "ru" }}
+{{ $prefix := "3d/sm62/screens-landing-v05/" }}
+{{ $catalog := transform.Unmarshal (dict "format" "json") (resources.Get (printf "%sresource-map.json" $prefix)).Content }}
+{{ if ne (len $catalog) 184 }}{{ errorf "SM62 resource map: expected 184 entries, got %d" (len $catalog) }}{{ end }}
+{{ $assetURLs := dict }}
+{{ range $name, $source := $catalog }}{{ $resource := resources.Get $source }}{{ if not $resource }}{{ errorf "SM62 screen asset missing: %s (%s)" $name $source }}{{ else }}{{ $assetURLs = merge $assetURLs (dict $name $resource.RelPermalink) }}{{ end }}{{ end }}
+{{ $powerCable := resources.Get "3d/sm62/screens-cable-overscan-v06/pc-joined.png" }}
+{{ $assetURLs = merge $assetURLs (dict "pc.png" $powerCable.RelPermalink) }}
+{{ $base := strings.TrimSuffix "geometry.json" (index $assetURLs "geometry.json") }}
+{{ $mobileBase := resources.Get "images/products/sm62/mobile-v01/base-1280.webp" }}{{ $mobileBase2 := resources.Get "images/products/sm62/mobile-v01/base-1920.webp" }}
+{{ $mobileForeground := resources.Get "images/products/sm62/mobile-v01/foreground-1280.webp" }}{{ $mobileForeground2 := resources.Get "images/products/sm62/mobile-v01/foreground-1920.webp" }}
+<div id="{{ $c.id }}" class="sm62-screens-track" data-sm62-screens data-mobile-presentation="static" data-assets-base="{{ $base }}" aria-labelledby="displays-title">
+  <script type="application/json" data-sm62-screen-assets>{{ $assetURLs | jsonify | safeJS }}</script>
+  <section class="sm62-screens" data-sm62-screen-pin>
+    <script>(()=>{const pin=document.currentScript.parentElement,root=pin.parentElement;
+      if(!window.IntersectionObserver||!Element.prototype.animate)return;
+      const chapters=[...root.parentElement.children].filter(n=>n.matches('section,[data-sm62-exploded],[data-sm62-screens],[data-sm62-folding]'));
+      const restored=performance.getEntriesByType('navigation')[0]?.type==='reload'&&(location.hash==='#'+root.id||(!location.hash&&chapters[history.state?.sm62Reading?.index]===root));
+      pin.dataset.screenArtwork='loading';
+      if(!restored&&!(window.sm62ReducedMotion ?? matchMedia('(prefers-reduced-motion: reduce)')).matches)pin.dataset.screenEntrance='pending';
+      const guard=new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)return;guard.disconnect();setTimeout(()=>{if(pin.dataset.screenEntrance==='pending')delete pin.dataset.screenEntrance;},2200);});guard.observe(pin);
+      addEventListener('DOMContentLoaded',()=>{
+        const art=[...pin.querySelectorAll('.plate,.foreground,.screen-shadow')];
+        const preload=new IntersectionObserver(entries=>{if(!entries.some(entry=>entry.isIntersecting))return;preload.disconnect();
+          art.forEach(img=>{img.loading='eager';});
+          Promise.allSettled(art.map(async img=>{if(!img.complete)await new Promise(resolve=>{img.addEventListener('load',resolve,{once:true});img.addEventListener('error',resolve,{once:true});});await img.decode();})).then(()=>{delete pin.dataset.screenArtwork;});
+        },{rootMargin:'160% 0px'});preload.observe(root);
+      },{once:true});
+    })();</script>
+    {{ $photo := resources.Get (index $page.Params.overview.features 1).image }}
+    {{ $small := $photo.Resize "960x webp q95" }}{{ $large := $photo.Resize "1600x webp q95" }}
+    <figure class="sm62-mobile-only sm62-mobile-ips-photo" hidden><img src="{{ $small.RelPermalink }}" srcset="{{ $small.RelPermalink }} 960w, {{ $large.RelPermalink }} 1600w" sizes="(max-width:980px) 100vw, 960px" width="{{ $photo.Width }}" height="{{ $photo.Height }}" alt="{{ (index $page.Params.overview.features 1).image_alt }}" loading="lazy" decoding="async"></figure>
+    <div class="sm62-screens-stage" data-sm62-screen-stage>
+      <img class="screen-shadow" src="{{ index $assetURLs "keyboard-shadow-v02.png" }}" width="1280" height="639" loading="lazy" alt="">
+      <img class="plate" src="{{ $mobileBase2.RelPermalink }}" srcset="{{ $mobileBase.RelPermalink }} 1280w, {{ $mobileBase2.RelPermalink }} 1920w" sizes="min(100vw, 200svh)" width="3840" height="1917" loading="lazy" alt="{{ if $ru }}Space Mission 62: прямой вид сверху, два независимых интерактивных дисплея{{ else }}Space Mission 62: top view with two independently interactive displays{{ end }}">
+      <img class="foreground" src="{{ $mobileForeground2.RelPermalink }}" srcset="{{ $mobileForeground.RelPermalink }} 1280w, {{ $mobileForeground2.RelPermalink }} 1920w" sizes="min(100vw, 200svh)" width="3840" height="1917" loading="lazy" alt="">
+    </div>
+    <div class="copy">
+      <h2 id="displays-title">{{ range $c.title_lines }}<span class="sm62-screen-heading-line">{{ . }}</span>{{ end }}</h2>
+      <dl class="sm62-screen-benefits">
+        {{ range $i, $benefit := $c.benefits }}
+        <div><span class="sm62-screen-benefit-number" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span><dt>{{ $benefit.title }}</dt><dd>{{ range $benefit.text_lines }}<span>{{ . }}</span>{{ end }}</dd></div>
+        {{ end }}
+      </dl>
+      <p>{{ range $c.text_lines }}<span class="sm62-screen-body-line">{{ . }}</span>{{ end }}</p>
+      <div class="screen-discovery-hint" id="sm62-screen-hint" data-screen-hint role="note">
+        {{ range $c.instruction_lines }}<span>{{ . }}</span>{{ end }}
+      </div>
+    </div>
+    <noscript><p class="screen-no-script">{{ if $ru }}Для переключения экранов и нажатия клавиш включите JavaScript{{ else }}Enable JavaScript to switch displays and press keys{{ end }}</p></noscript>
+  </section>
+</div>

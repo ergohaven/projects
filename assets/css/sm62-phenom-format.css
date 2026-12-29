@@ -1,0 +1,416 @@
+/* SM62: static editorial counterpart to the current Phenom. No scroll controller. */
+/* Entropy: measured Phenom 2560×1440 split (1521 screen / 128 gap / 640 copy),
+   SM62 video 2880×1658; Phenom corner treatment. Rules are product/chapter local. */
+.product-page--sm62 .sm62-entropy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,calc(40 * var(--sm-u)));gap:5vw;align-items:center;min-height:100svh;padding:calc(6.3 * var(--sm-u)) 5vw;background:var(--sm-bg);color:var(--sm-ink)}
+.product-page--sm62 .sm62-entropy__copy .sm62-lead{text-wrap:pretty}
+/* Center the complete visible copy stack against the video, without a tag's heading offset. */
+#software .sm62-entropy__copy>h2:first-child{margin-top:0}
+.sm62-entropy__media,.sm62-entropy__copy{min-width:0}
+#software.sm62-entropy{position:relative;isolation:isolate}
+.sm62-entropy__field{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;color:#514653;--entropy-grid-step:44px}
+:root[data-theme=dark] .sm62-entropy__field{color:#d4cbd7}
+.sm62-entropy__field canvas{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:980px){.sm62-entropy__field{--entropy-grid-step:36px}}
+.sm62-entropy__screen{position:relative;box-sizing:border-box;width:100%;aspect-ratio:2880/1658;border:1px solid rgb(96 79 86 / 28%);border-radius:calc(1.125 * var(--sm-u));background:#f7f6f5;box-shadow:0 calc(.25 * var(--sm-u)) var(--sm-u) rgb(72 58 64 / 8%),0 calc(1.5 * var(--sm-u)) calc(4 * var(--sm-u)) rgb(72 58 64 / 16%)}
+:root[data-theme=dark] .sm62-entropy__screen{background:#242124;border-color:rgb(247 244 243 / 16%);box-shadow:0 calc(.25 * var(--sm-u)) var(--sm-u) rgb(0 0 0 / 20%),0 calc(1.75 * var(--sm-u)) calc(4.5 * var(--sm-u)) rgb(0 0 0 / 34%)}
+.sm62-entropy__screen>video{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain;border-radius:inherit}
+/* The video surface cannot overpaint the rounded frame during playback. */
+#software .sm62-entropy__screen{isolation:isolate;overflow:hidden;border:0;--entropy-frame:rgb(96 79 86 / 42%)}
+:root[data-theme=dark] #software .sm62-entropy__screen{--entropy-frame:rgb(247 244 243 / 16%)}
+#software .sm62-entropy__screen::after{content:"";position:absolute;inset:0;z-index:2;border:1px solid var(--entropy-frame);border-radius:inherit;pointer-events:none}
+.sm62-entropy__screen>video[data-theme-video=dark],:root[data-theme=dark] .sm62-entropy__screen>video[data-theme-video=light]{visibility:hidden;pointer-events:none}
+:root[data-theme=dark] .sm62-entropy__screen>video[data-theme-video=dark]{visibility:visible;pointer-events:auto}
+.product-page--sm62 .sm62-entropy h2{font-size:max(38px,calc(5.5 * var(--sm-u)));line-height:.96;font-weight:650;letter-spacing:normal;margin:calc(1.5 * var(--sm-u)) 0 calc(1.75 * var(--sm-u))}
+.product-page--sm62 .sm62-entropy .section-title__line{display:block;white-space:nowrap}
+.product-page--sm62 .sm62-entropy .sm62-lead+.sm62-lead{margin-top:1em}
+/* Phenom's actual outlined Entropy action, scoped to this chapter. */
+.product-page--sm62 .sm62-entropy__action{position:relative;isolation:isolate;display:flex;width:max-content;min-height:clamp(3.25rem,3.2vw,3.75rem);padding:0 clamp(1.5rem,2vw,2.25rem);margin-top:calc(1.75 * var(--sm-u));overflow:hidden;align-items:center;justify-content:center;border:1px solid rgb(36 34 37 / 64%);border-radius:.3125rem;background:transparent;color:#242225;font-size:clamp(.84rem,.8vw,.95rem);font-weight:650;letter-spacing:.05em;line-height:1.2;text-transform:uppercase;text-decoration:none!important;transition:border-color 150ms ease,color 150ms ease,transform 150ms ease}
+:root[data-theme=dark] .product-page--sm62 .sm62-entropy__action{border-color:rgb(247 244 243 / 64%);color:#f7f4f3}
+.product-page--sm62 .sm62-entropy__action::before{position:absolute;z-index:-1;inset:0;content:"";background:#E0B85A;transform:translateX(-101%);transition:transform 160ms cubic-bezier(.22,1,.36,1)}
+:root .product-page--sm62 .sm62-entropy__action:is(:hover,:focus-visible){border-color:#E0B85A;color:#242225;transform:translateY(-.125rem)}
+.product-page--sm62 .sm62-entropy__action:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+#software .sm62-entropy__action{background-color:var(--sm-bg)}
+.product-page--sm62 .sm62-entropy__action:is(:hover,:focus-visible)::before{transform:translateX(0)}
+@media(max-width:980px){.product-page--sm62 .sm62-entropy h2{font-size:clamp(32px,7vw,60px)!important}.product-page--sm62 .sm62-entropy__action{min-height:3.25rem;padding:0 1.4rem;font-size:.75rem;font-weight:700;letter-spacing:.1em}}
+.product-page--sm62 .sm62-entropy__copy{font-size:max(1rem,calc(1.495 * var(--sm-u)));line-height:1.5}
+.product-page--sm62 .sm62-entropy .sm62-links{display:flex;flex-wrap:wrap;gap:calc(1.5 * var(--sm-u));font-size:max(.875rem,calc(.9375 * var(--sm-u)))}
+@media(max-width:980px){.product-page--sm62 .sm62-entropy{grid-template-columns:minmax(0,1fr);gap:36px;min-height:0;padding:56px clamp(20px,5.15vw,40px)}.sm62-entropy__copy{grid-row:1}.sm62-entropy__media{grid-row:2}.product-page--sm62 .sm62-entropy h2{font-size:clamp(38px,7vw,60px);margin:24px 0}.product-page--sm62 .sm62-entropy__copy{font-size:16px}.sm62-entropy__screen{border-radius:12px}}
+
+.product-page--sm62{--sm-bg:#f6f4f2;--sm-ink:#242424;--sm-muted:#64625f;--sm-rule:rgba(30,30,30,.2);background:var(--sm-bg);color:var(--sm-ink)}
+:root[data-theme=dark] .product-page--sm62{--sm-bg:#1e1e1e;--sm-ink:#e9e7e4;--sm-muted:#aaa7a3;--sm-rule:rgba(255,255,255,.2)}
+.product-page--sm62 .site-header{position:absolute;inset:0 0 auto;z-index:10;color:#e9e7e4;background:none;border:0}
+.product-page--sm62 .site-header__inner{min-height:80px;padding-block:20px;width:90%;max-width:none;margin-inline:auto;padding-inline:0}
+.product-page--sm62 .brand,.product-page--sm62 .language-link,.product-page--sm62 .theme-toggle{color:inherit}
+.sm62-story{font-family:'Zen Kaku Gothic New',sans-serif;font-size:clamp(16px,1.15vw,22px);line-height:1.5}
+.sm62-story h1,.sm62-story h2,.sm62-story h3,.sm62-story p{margin:0}
+.sm62-story h2{font-size:clamp(38px,3.82vw,82px);line-height:.98;letter-spacing:-.035em;font-weight:650;text-wrap:balance}
+.sm62-index{font-size:12px;font-weight:500;line-height:1.4;letter-spacing:.08em;text-transform:uppercase}
+.sm62-story a:not(.sm62-store){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.sm62-story a:focus-visible,.sm62-back-to-top:focus-visible{outline:2px solid currentColor;outline-offset:6px}
+/* Phenom chevron and restrained motion; anchored as in the supplied reference. */
+.sm62-hero__scroll-cue{position:absolute;z-index:2;left:50%;bottom:1rem;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;width:3rem;height:3rem;color:rgba(247,244,243,.72);text-decoration:none!important}
+.sm62-hero__scroll-cue svg{width:2.5rem;height:2.5rem;fill:none;stroke:currentColor;stroke-width:1.5;animation:sm62-hero-cue 1.8s cubic-bezier(.22,1,.36,1) infinite}
+.sm62-hero__scroll-cue:hover{color:#f7f4f3}
+.sm62-hero__scroll-cue:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:4px}
+@keyframes sm62-hero-cue{0%,100%{transform:translateY(-.2rem);opacity:.55}45%{transform:translateY(.2rem);opacity:1}}
+@media(max-width:980px) and (prefers-reduced-motion:reduce){.sm62-hero__scroll-cue svg{animation:none}}
+/* Full-bleed neutral media slots. No product images are rendered in this revision. */
+.sm62-hero,.sm62-photo,.sm62-editorial--software,.sm62-closing{position:relative;isolation:isolate;background:#242424;color:#f0eeeb;--sm-muted:#bcb8b4;--sm-rule:rgba(255,255,255,.2)}
+.sm62-hero__media,.sm62-photo__media{position:absolute;inset:0;z-index:-1;width:100%;height:100%;margin:0;min-width:0}
+.sm62-hero__media>picture,.sm62-hero__media>picture>img{display:block;width:100%;height:100%}
+.sm62-hero__media>picture>img{object-fit:cover;object-position:center}
+@media(max-aspect-ratio:4/3){.sm62-hero__media>picture>img{object-fit:contain}}
+.sm62-placeholder{position:absolute;inset:0;background:#292929}
+.sm62-placeholder__label{position:absolute;top:32px;right:5vw;max-width:70%;font-size:11px;line-height:1.5;letter-spacing:.08em;color:#aaa7a3;text-align:right}
+.sm62-hero .sm62-placeholder__label{top:100px}
+.sm62-hero{background:#030303;--sm-hero-u:clamp(10px,min(.625vw,1.111111vh),24px);min-height:100svh;padding:0 5vw}
+.sm62-hero__identity{position:relative;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(calc(18 * var(--sm-hero-u)),.55fr);grid-template-rows:minmax(calc(12 * var(--sm-hero-u)),1fr) auto;grid-template-areas:"media media" "title intro";column-gap:clamp(calc(3 * var(--sm-hero-u)),8vw,calc(10 * var(--sm-hero-u)));row-gap:clamp(calc(1.5 * var(--sm-hero-u)),3vh,calc(2.5 * var(--sm-hero-u)));min-height:100svh;width:100%;padding:clamp(calc(7 * var(--sm-hero-u)),11vh,calc(9 * var(--sm-hero-u))) 0 clamp(calc(2.75 * var(--sm-hero-u)),6vh,calc(5 * var(--sm-hero-u)));font-family:'Zen Kaku Gothic New',ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#f7f4f3}
+.sm62-hero h1{grid-area:title;align-self:end;width:100%;min-width:0;max-width:100%;font-family:inherit;font-size:clamp(calc(4.1 * var(--sm-hero-u)),5.2vw,calc(6.5 * var(--sm-hero-u)));line-height:.94;letter-spacing:normal;font-weight:650;color:#f7f4f3;text-transform:uppercase}
+.sm62-hero .sm62-hero__intro{grid-area:intro;align-self:end;justify-self:end;width:max-content;max-width:min(calc(34 * var(--sm-hero-u)),100%);font-family:inherit;font-size:clamp(calc(1.2075 * var(--sm-hero-u)),1.4375vw,calc(1.495 * var(--sm-hero-u)));font-weight:400;line-height:1.42;letter-spacing:normal;text-align:left;color:rgba(247,244,243,.88)}
+.sm62-hero__intro>span{display:block;white-space:nowrap}
+@media(min-width:1200px){.sm62-hero h1{font-size:calc(5 * var(--sm-hero-u));white-space:nowrap}}
+@media(max-width:980px) and (orientation:portrait){.sm62-hero{padding-inline:clamp(20px,5.13vw,40px)}.sm62-hero__identity{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"title" "media" "intro";gap:24px;justify-items:center;padding:108px 0 clamp(68px,12.16svh,112px)}.sm62-hero h1{align-self:center;font-size:clamp(28px,8.6vw,54px);font-weight:600;line-height:1.02;letter-spacing:-.045em;text-align:center;text-wrap:balance}.sm62-hero .sm62-hero__intro{align-self:center;justify-self:center;width:100%;font-size:clamp(14px,4.1vw,18px);letter-spacing:-.005em;text-align:center;color:rgba(247,244,243,.8)}}
+@media(max-width:980px) and (orientation:landscape){.sm62-hero{padding-inline:40px}.sm62-hero__identity{grid-template-columns:minmax(0,1fr) max-content;grid-template-rows:minmax(0,1fr) auto;gap:16px;padding:88px 0 34px}.sm62-hero h1{font-size:clamp(26px,3.4vw,44px);font-weight:600;line-height:1;letter-spacing:-.045em;white-space:nowrap}.sm62-hero .sm62-hero__intro{font-size:clamp(11px,1.45vw,15.99px);line-height:1.2;letter-spacing:-.005em;color:rgba(247,244,243,.8)}}
+.sm62-editorial{min-height:100svh;padding:100px 5vw;display:flex;align-items:center}
+.sm62-editorial__inner{width:100%}.sm62-editorial h2{max-width:16ch;margin:24px 0 30px;font-weight:520;font-size:clamp(38px,3.3vw,76px)}
+.sm62-lead{max-width:53ch;color:var(--sm-muted)}
+/* Overview: four portrait frames following Phenom's detail gallery. */
+.sm62-series{--sm-series-u:clamp(10px,min(.625vw,1.111111vh),24px);--sm-series-copy:clamp(calc(1.2075 * var(--sm-series-u)),1.4375vw,calc(1.495 * var(--sm-series-u)));display:flex;flex-direction:column;justify-content:center;min-height:100svh;padding:5svh 0;font-size:var(--sm-series-u);line-height:1.6;background:var(--sm-bg);color:var(--sm-ink)}
+.sm62-series__intro,.sm62-features{width:calc(100% - 10vw);max-width:none;margin-inline:auto}
+.sm62-series__intro{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);grid-template-areas:"title text";align-items:center;gap:calc(1.625 * var(--sm-series-u)) calc(7 * var(--sm-series-u));margin-bottom:calc(3.15 * var(--sm-series-u))}
+.sm62-story .sm62-series__intro h2{grid-area:title;max-width:none;margin:0;font-size:calc(4 * var(--sm-series-u));font-weight:520;line-height:.98;letter-spacing:-.045em;text-align:left}.sm62-series__intro h2>span{display:block}
+.sm62-series__intro>p{grid-area:text;justify-self:end;width:max-content;max-width:min(calc(34 * var(--sm-series-u)),100%);font-size:var(--sm-series-copy);font-weight:400;line-height:1.5;color:var(--sm-muted)}.sm62-series__intro>p>span{display:block}
+.sm62-features{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:stretch}
+.sm62-feature{display:flex;flex-direction:column;min-width:0}
+.sm62-feature__visual{position:relative;display:flex;flex:none;align-items:center;justify-content:center;width:100%;aspect-ratio:3/4;min-width:0;padding:20px;border:1px dashed #bcb4b1;border-radius:8px;background:#ebe7e4;color:#716b6e}
+.sm62-feature__placeholder{display:flex;flex-direction:column;gap:6px;text-align:center;font-size:clamp(9px,.7vw,12px);line-height:1.5;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.sm62-feature__placeholder strong{font-weight:900}
+:root[data-theme=dark] .sm62-feature__visual{background:#221f22;border-color:#403a40;color:#aaa3a6}
+.sm62-feature__visual--image{padding:0;border:0;overflow:hidden;background:#202020}
+/* Opaque inset frames match the connection chapter without altering gallery geometry. */
+/* Separate the four-card gallery from the following Autolayer chapter without changing flow. */
+.product-page--sm62 .sm62-series{background:#fcfbfa;box-shadow:none}
+:root[data-theme=dark] .product-page--sm62 .sm62-series{background:#262626}
+.sm62-series{--sm-overview-frame:#929292}
+:root[data-theme=dark] .sm62-series{--sm-overview-frame:#5b5b5b}
+.sm62-feature__visual--image::after{content:"";position:absolute;inset:0;z-index:1;border:1px solid var(--sm-overview-frame);border-radius:inherit;pointer-events:none}
+/* Keep current landscape originals complete until portrait render replacements arrive. */
+.sm62-feature__visual--image picture{position:absolute;inset:0;display:block}.sm62-feature__visual--image img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.sm62-feature__caption{display:grid;flex:1;grid-template-columns:calc(2.25 * var(--sm-series-u)) minmax(0,1fr);gap:calc(.75 * var(--sm-series-u));margin:0;padding:0}
+.sm62-feature__index{padding-top:calc(1.35 * var(--sm-series-u));font-size:var(--sm-series-copy);font-weight:500;line-height:1.35;letter-spacing:.08em;color:var(--sm-muted)}
+.sm62-feature__copy{min-width:0}.sm62-feature__copy h3{margin:0;padding:calc(1.35 * var(--sm-series-u)) 0;border-bottom:1px solid var(--sm-rule);font-size:var(--sm-series-copy);font-weight:700;line-height:1.4;letter-spacing:.055em;text-transform:uppercase}
+.sm62-feature__copy ul{list-style:none;padding:0;margin:0}.sm62-feature__copy li{display:flex;align-items:baseline;min-width:0;padding:calc(1.05 * var(--sm-series-u)) 0;border-bottom:1px solid var(--sm-rule);font-size:var(--sm-series-copy);font-weight:400;line-height:1.45;letter-spacing:.035em;color:var(--sm-muted)}.sm62-feature__copy li::before{content:"•";flex:none;width:1em}
+@media(min-width:981px) and (max-width:1199px){.sm62-series__intro{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "text";gap:10px}.sm62-story .sm62-series__intro h2{font-size:clamp(calc(2.97 * var(--sm-series-u)),3.25vw,calc(4 * var(--sm-series-u)))}.sm62-series__intro>p{justify-self:start;max-width:100%}}
+@media(max-width:980px){.sm62-series{--sm-series-copy:16px;display:block;min-height:0;padding:48px clamp(20px,5.15vw,40px);font-size:16px}.sm62-series__intro,.sm62-features{width:100%;margin-inline:0}.sm62-series__intro{display:flex;flex-direction:column;align-items:flex-start;gap:28px;margin-bottom:28px}.sm62-story .sm62-series__intro h2{font-size:clamp(28px,8vw,40px);font-weight:600;line-height:1.07;letter-spacing:-.025em}.sm62-series__intro>p{width:100%;max-width:100%;font-size:16px;line-height:1.5}.sm62-features{grid-template-columns:minmax(0,1fr);gap:36px;max-width:680px;margin-inline:auto}.sm62-feature__visual{aspect-ratio:3/4}.sm62-feature__placeholder{font-size:12px}.sm62-feature__caption{grid-template-columns:28px minmax(0,1fr);gap:12px}.sm62-feature__copy li::before{content:none}}
+@media(min-width:681px) and (max-width:1199px){.sm62-features{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none;gap:36px 24px}}
+/* Compact desktop keeps four portraits; reserve the ordinal only beside the
+   heading so full-width benefit lines retain the approved readable type. */
+@media(min-width:1200px) and (max-width:1359px){.sm62-feature__caption{position:relative;display:block}.sm62-feature__index{position:absolute;left:0;top:0;width:20px}.sm62-feature__copy h3{padding-left:22px;min-height:calc(2.8em + 2.7 * var(--sm-series-u))}.sm62-feature__copy li::before{width:.75em}}
+@media(max-width:350px){.sm62-feature__caption{grid-template-columns:20px minmax(0,1fr);gap:2px}.sm62-feature__index{font-size:14px}}
+@media(max-width:980px) and (orientation:landscape){.sm62-series{padding-block:64px}.sm62-series__intro h2>span{display:inline}.sm62-series__intro h2>span+span::before{content:" "}}
+/* A single image canvas fills every photographic chapter; copy overlays it. */
+.sm62-photo{display:block;min-height:112.5svh}
+.sm62-photo__copy{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;width:100%;min-height:112.5svh;padding:100px 5vw clamp(50px,5vw,96px)}
+.sm62-photo__copy>*{width:min(100%,clamp(320px,32vw,640px));max-width:100%}
+.sm62-photo__copy h2{margin:28px 0}
+.sm62-photo__copy>p:not(.sm62-index){color:#bcb8b4}
+.sm62-photo__copy a{display:inline-block;margin-top:24px;font-size:15px}
+.sm62-photo--reverse .sm62-photo__copy{align-items:flex-end}
+.sm62-photo+.sm62-photo{border-top:0}
+#choose-title[data-sm62-title-lines]>span{display:block}
+/* User-supplied original, unprocessed; preserve both complete switch housings. */
+.sm62-photo--gaming .sm62-photo__media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.sm62-photo--switches .sm62-photo__media{background:#080808}
+/* Keep the preceding light surface visible until the switch photo reveals from below. */
+:root[data-theme=light] .product-page--sm62 #switches:has(.sm62-photo__media[data-sm62-entrance="image"]){background:#e9e5df}
+.sm62-photo--switches .sm62-photo__media picture,.sm62-photo--switches .sm62-photo__media img{display:block;width:100%;height:100%}
+.sm62-photo--switches .sm62-photo__media img{object-fit:cover;object-position:center}
+@media(max-aspect-ratio:4/3){.sm62-photo--switches .sm62-photo__media img{object-fit:contain;object-position:center top}}
+.sm62-editorial--connection{border-bottom:0}.sm62-connection-grid{margin-top:70px;display:grid;grid-template-columns:repeat(3,1fr);gap:4vw}.sm62-connection-grid>div{border-top:1px solid var(--sm-rule);padding-top:20px}.sm62-connection-grid h3{font-size:18px;font-weight:700;margin-bottom:14px}.sm62-connection-grid p{font-size:16px;color:var(--sm-muted)}.sm62-links{display:flex;gap:32px;flex-wrap:wrap;font-size:15px}
+/* Specifications: measured Phenom grid, scoped to this product. */
+.product-page--sm62 #specifications{--sp-u:clamp(10px,min(.625vw,1.111111vh),24px);--sp-copy:clamp(calc(1.2075 * var(--sp-u)),1.4375vw,calc(1.495 * var(--sp-u)));--sp-card:#fff;--sp-canvas:#f5f3f0;--sp-text:#242225;--sp-soft:#716b6e;--sp-line:#d8d3d0;--sp-strong:#bcb4b1;--sp-label-gap:clamp(var(--sp-u),1.5vw,calc(2.4 * var(--sp-u)));display:flex;align-items:center;min-height:100svh;padding:5svh 5vw;border-block:0;background:var(--sp-canvas);color:var(--sp-text);font-size:var(--sp-u);line-height:1.6}
+:root[data-theme=dark] .product-page--sm62 #specifications{--sp-card:#211f22;--sp-canvas:#181719;--sp-text:#f0eced;--sp-soft:#aaa3a6;--sp-line:#302e32;--sp-strong:#4a464c;background:#181719}
+.product-page--sm62 #specifications .specs-chapter__inner{width:100%;max-width:none;margin:0;padding:0}
+@property --sm62-specs-border-progress{syntax:"<number>";initial-value:-1;inherits:false}
+.product-page--sm62 #connection .sm62-frame-wave{display:none}
+@media (prefers-reduced-motion:no-preference), (width > 980px){
+ .product-page--sm62 :is(#specifications .specs-chapter__groups,#connection .sm62-connection__bento){position:relative;container-type:inline-size}
+ .product-page--sm62 #specifications .specs-chapter__group{position:relative;isolation:isolate}
+ .product-page--sm62 #connection .sm62-frame-wave{display:block;position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;--frame-wave-ink:var(--connection-ink);--frame-wave-inset:0px}
+ .product-page--sm62 :is(#specifications .specs-chapter__group,#connection .sm62-frame-wave)::before,
+ .product-page--sm62 :is(#specifications .specs-chapter__group,#connection .sm62-frame-wave)::after{
+  content:"";position:absolute;inset:var(--frame-wave-inset,-1px);z-index:0;padding:var(--frame-wave-width,1px);border-radius:inherit;pointer-events:none;opacity:0;
+  /* Each pass covers the common grid, with its own start and angle. */
+  background-image:linear-gradient(var(--beam-tilt,67deg),transparent 47%,color-mix(in srgb,var(--frame-wave-ink,var(--sp-text)) var(--beam-strength,43%),transparent) 50%,transparent 53%);
+  background-size:240cqw calc(2.4 * var(--sm62-specs-field-h,100%));
+  background-repeat:no-repeat;
+  background-position:
+   calc(var(--sm62-specs-border-progress) * var(--beam-travel-x,0px) - 70cqw - var(--sm62-specs-x,0px))
+   calc(var(--sm62-specs-border-progress) * var(--beam-travel-y,0px) - .7 * var(--sm62-specs-field-h,0px) - var(--sm62-specs-y,0px));
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+ }
+ .product-page--sm62 :is(#specifications[data-specs-pass-a] .specs-chapter__group,#connection[data-specs-pass-a] .sm62-frame-wave)::before{
+  --beam-tilt:var(--sm62-specs-tilt-a);--beam-strength:var(--sm62-specs-strength-a);
+  --beam-travel-x:var(--sm62-specs-travel-x-a);--beam-travel-y:var(--sm62-specs-travel-y-a);
+  animation:sm62-specs-border-pass var(--sm62-specs-duration-a) linear;
+ }
+ .product-page--sm62 :is(#specifications[data-specs-pass-b] .specs-chapter__group,#connection[data-specs-pass-b] .sm62-frame-wave)::after{
+  --beam-tilt:var(--sm62-specs-tilt-b);--beam-strength:var(--sm62-specs-strength-b);
+  --beam-travel-x:var(--sm62-specs-travel-x-b);--beam-travel-y:var(--sm62-specs-travel-y-b);
+  animation:sm62-specs-border-pass var(--sm62-specs-duration-b) linear;
+ }
+}
+@keyframes sm62-specs-border-pass{
+ 0%{--sm62-specs-border-progress:-1;opacity:0}
+ 10%,87%{opacity:.8}
+ 100%{--sm62-specs-border-progress:1;opacity:0}
+}
+.product-page--sm62 #specifications .specs-chapter__header{display:block;margin:0 0 calc(3.6 * var(--sp-u));padding:0}
+.product-page--sm62 #specifications h2{max-width:none;margin:0;font-size:max(47px,calc(4.75 * var(--sp-u)));font-weight:520;line-height:1.04;letter-spacing:-.045em}
+.product-page--sm62:lang(ru) #specifications h2{text-wrap:pretty}
+.product-page--sm62 #specifications .specs-chapter__header>p{width:min(100%,calc(35 * var(--sp-u)));max-width:none;margin:calc(.45 * var(--sp-u)) 0 0;font-size:var(--sp-copy);line-height:1.6;color:var(--sp-soft)}
+.product-page--sm62 #specifications .specs-chapter__groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid color-mix(in srgb,var(--sp-strong) 78%,transparent);border-bottom:1px solid color-mix(in srgb,var(--sp-line) 82%,transparent)}
+.product-page--sm62 #specifications .specs-chapter__group{min-width:0;padding:calc(.75 * var(--sp-u)) clamp(calc(1.3 * var(--sp-u)),1.3vw,calc(2 * var(--sp-u)));border:0}
+.product-page--sm62 #specifications .specs-chapter__heading{display:flex;flex-flow:row wrap;align-items:baseline;align-content:center;min-height:calc(7 * var(--sp-u));margin:0;padding:0}
+.product-page--sm62 #specifications h3{margin:0;min-height:0;font-size:var(--sp-copy);font-weight:700;line-height:1.35;letter-spacing:0;text-transform:uppercase;color:var(--sp-text)}
+.product-page--sm62 #specifications dl{margin:0}
+.product-page--sm62 #specifications dl[hidden]{display:none}
+.product-page--sm62 #specifications .specs-chapter__row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:calc(.8 * var(--sp-u)) var(--sp-label-gap);min-height:calc(5.4 * var(--sp-u));padding:calc(.45 * var(--sp-u)) 0;border-top:1px solid color-mix(in srgb,var(--sp-line) 72%,transparent)}
+.product-page--sm62 #specifications :is(dt,dd){min-width:0;margin:0;font-size:var(--sp-copy);line-height:1.4;letter-spacing:0;overflow-wrap:normal;word-break:normal;font-variant-numeric:tabular-nums}
+.product-page--sm62 #specifications dt{font-weight:500;text-transform:uppercase;color:var(--sp-soft)}
+.product-page--sm62 #specifications dd{font-weight:400;color:var(--sp-text)}
+.product-page--sm62 #specifications a{color:inherit;font-weight:400;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 50%,transparent);text-underline-offset:.18em}
+.product-page--sm62 #specifications a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+/* Four independent frames; real 3/3 + 4/4 rows determine each paired height. */
+@media(min-width:981px){
+.product-page--sm62 #specifications .specs-chapter__header{margin-bottom:calc(4.5 * var(--sp-u))}
+.product-page--sm62 #specifications .specs-chapter__groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(3 * var(--sp-u)) calc(1.75 * var(--sp-u));border:0}
+.product-page--sm62 #specifications .specs-chapter__group{padding:calc(2.5 * var(--sp-u)) calc(2 * var(--sp-u));border:1px solid var(--sp-line);border-radius:calc(.75 * var(--sp-u));background:var(--sp-card)}
+.product-page--sm62 #specifications .specs-chapter__heading{min-height:0;padding:0 0 calc(2 * var(--sp-u))}
+.product-page--sm62 #specifications .specs-chapter__row{grid-template-columns:minmax(0,38%) minmax(0,1fr);min-height:calc(5 * var(--sp-u));gap:calc(.65 * var(--sp-u)) calc(1.5 * var(--sp-u));padding:var(--sp-u) 0}
+.product-page--sm62 #specifications :is(dt,dd){text-wrap:pretty}
+}
+@media(max-width:980px){
+.product-page--sm62 #specifications{display:block;min-height:0;padding:60px clamp(20px,5.15vw,40px) 24px;border:0;background:var(--sp-canvas);font-size:16px}
+:root[data-theme=dark] .product-page--sm62 #specifications{background:var(--sp-canvas)}
+.product-page--sm62 #specifications .specs-chapter__inner{max-width:736px;margin-inline:auto}
+.product-page--sm62 #specifications .specs-chapter__header{margin:0 0 28px}
+.product-page--sm62 #specifications h2{font-size:clamp(28px,8vw,40px);font-weight:600;line-height:1.07;letter-spacing:-.034em}
+.product-page--sm62 #specifications .specs-chapter__header>p{width:100%;max-width:544px;margin:14px 0 0;font-size:clamp(15px,4.1vw,17px);line-height:1.52}
+.product-page--sm62 #specifications .specs-chapter__groups{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;border:0}
+.product-page--sm62 #specifications .specs-chapter__group{padding:0 18px;border:1px solid var(--sp-strong);border-radius:10px;background:var(--sp-card)}
+.product-page--sm62 #specifications .specs-chapter__group dl{padding-bottom:12px}
+.product-page--sm62 #specifications .specs-chapter__heading{display:block;min-height:0}
+.product-page--sm62 #specifications h3{font-size:17px;line-height:1.35}
+.product-page--sm62 #specifications .specs-chapter__toggle{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:58px;padding:15px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;text-transform:inherit;cursor:pointer}
+.product-page--sm62 #specifications .specs-chapter__toggle::after{content:"";flex:none;width:8px;height:8px;margin-right:2px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.product-page--sm62 #specifications .is-open .specs-chapter__toggle::after{transform:translateY(2px) rotate(225deg)}
+.product-page--sm62 #specifications .specs-chapter__toggle:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.product-page--sm62 #specifications .specs-chapter__row{grid-template-columns:minmax(0,1fr);align-items:start;gap:4px;min-height:0;padding:12px 0 18px;border:0}
+.product-page--sm62 #specifications dt{font-size:14px;font-weight:600;line-height:1.4}
+.product-page--sm62 #specifications dd{font-size:14px;line-height:1.45;color:var(--sp-soft)}
+}
+.sm62-closing{min-height:100svh;padding:100px 5vw clamp(50px,5vw,96px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;border-top:0}.sm62-closing h2{max-width:16ch;margin:35px 0}.sm62-closing>p:not(.sm62-index){max-width:44ch;color:var(--sm-muted)}.sm62-store{display:flex;gap:50px;justify-content:space-between;align-items:center;border:1px solid var(--sm-ink);font-size:18px;padding:20px 28px;margin:42px 0;text-decoration:none}.sm62-store:hover{background:var(--sm-ink);color:var(--sm-bg)}
+.sm62-editorial--software{align-items:flex-end;padding-bottom:clamp(50px,5vw,96px)}
+.sm62-editorial--software .sm62-editorial__inner{position:relative;width:min(100%,560px)}
+.sm62-closing{--sm-ink:#f0eeeb}
+/* CTA v01: the native render already centres the display. Keep its optical axis. */
+.product-page--sm62 .sm62-closing .sm62-photo__media>picture,
+.product-page--sm62 .sm62-closing .sm62-photo__media img{display:block;width:100%;height:100%}
+.product-page--sm62 .sm62-closing .sm62-photo__media img{object-fit:cover;object-position:50% 50%}
+/* Quiet copy-side vignette; the central product stays outside the dark core. */
+.product-page--sm62 .sm62-closing .sm62-photo__media::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 42% 72% at 0% 100%,rgb(0 0 0 / .28) 0%,rgb(0 0 0 / .12) 45%,transparent 100%)}
+@media(max-width:980px),(max-aspect-ratio:4/3){
+ /* Narrow/tall frames cannot hold left copy beside the centred display. */
+ .product-page--sm62 #choose.sm62-closing{padding-top:0;min-height:0}
+ .product-page--sm62 .sm62-closing .sm62-photo__media{position:relative;inset:auto;z-index:0;flex:none;width:calc(100% + 10vw);height:auto;aspect-ratio:16/9;margin:0 -5vw 32px}
+ .product-page--sm62 .sm62-closing .sm62-photo__media>picture{position:absolute;inset:0}
+ .product-page--sm62 .sm62-closing .sm62-photo__media::after{display:none}
+}
+.sm62-closing>:not(.sm62-photo__media){position:relative}
+@media(min-width:981px) and (aspect-ratio>4/3){
+ :root .product-page--sm62 #choose>p.sm62-closing__authored-copy:not(.sm62-index){width:max-content;max-width:100%}
+ .product-page--sm62 #choose>.sm62-closing__authored-copy>span{display:block}
+ .product-page--sm62 #choose .sm62-photo__media::after{background:radial-gradient(ellipse 42% 72% at 0% 100%,rgb(0 0 0 / .48) 0%,rgb(0 0 0 / .31) 44%,rgb(0 0 0 / .10) 74%,transparent 100%)}
+ .product-page--sm62 #choose .sm62-store:not(:hover):not(:focus-visible){border-color:rgb(247 244 243 / 88%)}
+}
+.sm62-back-to-top{position:fixed;right:24px;bottom:24px;z-index:20;width:44px;height:44px;border:1px solid var(--sm-rule);border-radius:50%;background:var(--sm-bg);color:var(--sm-ink);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .2s}.sm62-back-to-top.is-visible{opacity:1;visibility:visible}.sm62-back-to-top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5}
+@media(min-width:1920px){.sm62-story{font-size:22px}.sm62-index{font-size:14px}}
+@media(max-width:760px){
+.product-page--sm62 .site-header__inner{min-height:68px;padding-block:18px}.product-page--sm62 .brand{font-size:13px}
+
+.sm62-placeholder__label{top:28px;font-size:10px}.sm62-hero .sm62-placeholder__label{top:84px}
+.sm62-editorial{min-height:0;padding:80px 5vw}.sm62-editorial h2{margin:22px 0 26px}
+.sm62-photo{min-height:85svh}.sm62-photo__copy,.sm62-photo--reverse .sm62-photo__copy{min-height:max(600px,85svh);align-items:flex-start;padding:96px 5vw 70px}.sm62-photo__copy>*{width:100%;max-width:38ch}.sm62-photo__copy h2{font-size:38px;max-width:16ch;margin:22px 0}
+.sm62-connection-grid{grid-template-columns:1fr;margin-top:42px;gap:28px}.sm62-editorial--software{position:relative;min-height:100svh;padding-top:96px}.sm62-editorial--software .sm62-editorial__inner{width:100%}
+.sm62-closing{min-height:100svh;padding:96px 5vw 80px}.sm62-closing h2{font-size:40px}.sm62-closing .sm62-links{justify-content:center}.sm62-back-to-top{bottom:16px;right:16px}
+}
+
+/* Official two-layer diagram. Product photographs remain placeholders. */
+.sm62-layout{--layout-u:clamp(10px,min(.625vw,1.111111vh),24px);--layout-gap:clamp(24px,calc(4 * var(--layout-u)),64px);--layout-canvas:#e9e6e1;--layout-line:#929292;--layout-text:#242424;--layout-muted:#64625f;--layout-active:#e3e1de;--sm-muted:var(--layout-muted);display:flex;flex-direction:column;justify-content:center;gap:var(--layout-gap);min-height:100svh;padding:clamp(40px,5svh,80px) 5vw;background:var(--layout-canvas);color:var(--layout-text)}
+:root[data-theme=dark] .sm62-layout{--layout-canvas:#2a2a29;--layout-line:#989898;--layout-text:#fff8e7;--layout-muted:#989898;--layout-active:#44474b}
+.sm62-layout__intro{margin:0;text-align:center}.sm62-layout__intro h2{font-size:calc(4 * var(--layout-u));line-height:1.04;font-weight:520;margin:0}.sm62-layout__intro .sm62-lead{max-width:64ch;margin-inline:auto;font-size:calc(1.495 * var(--layout-u));line-height:1.5}
+/* Phenom composition: two equal SVG tracks around a centered layer description.
+   SVG source geometry stays intact; only the containing layout changes. */
+.sm62-layout__explorer{--layout-u:clamp(10px,min(.625vw,1.111111vh),24px);width:100%;margin:0 auto}
+.sm62-layout__panel[hidden]{display:none!important}.sm62-layout__stage{display:flex;flex-direction:column;gap:var(--layout-gap)}
+.sm62-layout__panel{margin:0;min-height:0;display:flex;align-items:center}
+#layout .sm62-layout__halves{width:100%;margin:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(17 * var(--layout-u),24vw,30 * var(--layout-u)) minmax(0,1fr);align-items:center;gap:var(--layout-gap);background:transparent;padding:0}
+.sm62-layout__half{display:block;width:100%;height:auto;min-width:0;overflow:visible}
+.sm62-layout__half[data-half=right]{width:100%}
+.sm62-layout__layer-copy{min-width:0;text-align:center}.sm62-layout__layer-copy h3{font-size:calc(2.4 * var(--layout-u));line-height:1.08;font-weight:600;margin:0 0 16px}.sm62-layout__layer-copy p{font-size:calc(1.495 * var(--layout-u));line-height:1.5;color:var(--sm-muted);margin:0;text-wrap:balance}
+.sm62-key__face{fill:#44474b;stroke:#44474b;stroke-width:.8439200020751733}
+.sm62-layout__sentence{display:block;text-wrap:balance}
+.sm62-key__glyph{color:#fff8e7;fill:none}
+.sm62-key[data-keycode="MO(NAV)"] .sm62-key__glyph path{fill:#E0B85A}
+[data-sm62-source-layer=NAV] .sm62-key__face{fill:#252623;stroke:#fff8e7;stroke-width:.844173901013385}
+[data-sm62-source-layer=NAV] .sm62-key__glyph{color:#fff8e7}
+.sm62-key--inherited .sm62-key__face,[data-sm62-source-layer=NAV] .sm62-key[data-keycode="TG(NAV)"] .sm62-key__face{opacity:.5}
+.sm62-layout__tabs{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));box-sizing:border-box;width:min(100%,calc(33 * var(--layout-u) + 2px));margin:0 auto;border:1px solid var(--layout-line);border-radius:calc(.3125 * var(--layout-u));overflow:hidden}
+.sm62-layout__tabs button{position:relative;z-index:1;text-transform:uppercase;display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:0;min-height:clamp(46px,calc(4.6 * var(--layout-u)),64px);padding:0 calc(1.1 * var(--layout-u));border:0;background:transparent;color:var(--layout-muted);font-family:'Zen Kaku Gothic New',sans-serif;font-size:clamp(.92 * var(--layout-u),1.05vw,1.08 * var(--layout-u));line-height:1.2;font-weight:500;letter-spacing:.02em;cursor:pointer}
+.sm62-layout__tabs::before{content:"";position:absolute;inset:0 auto 0 0;width:50%;background:var(--layout-active);pointer-events:none;transform:translateX(0);transition:transform 240ms cubic-bezier(.22,.61,.36,1)}
+.sm62-layout__tabs:has([data-key-layout-layer-target=navigation][aria-selected=true])::before{transform:translateX(100%)}
+.sm62-layout__tabs button.is-active{background:transparent;color:var(--layout-text)}
+:root:not([data-theme=dark]) #layout .sm62-layout__tabs{--layout-active:#44474b}
+:root:not([data-theme=dark]) .product-page--sm62 #main-content #layout .sm62-layout__tabs button.is-active{color:#fff8e7}
+.sm62-layout__tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+@media(max-width:980px){.sm62-layout{--layout-gap:24px}.sm62-layout__explorer{--layout-u:16px}.sm62-layout__panel{min-height:0}#layout .sm62-layout__halves{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--layout-gap)}.sm62-layout__half[data-half=left]{grid-column:1;grid-row:1}.sm62-layout__half[data-half=right]{grid-column:2;grid-row:1}.sm62-layout__layer-copy{grid-column:1/-1;grid-row:2;width:100%;max-width:44ch;margin-inline:auto}.sm62-layout__layer-copy h3{font-size:22px}.sm62-layout__layer-copy p,.sm62-layout__intro .sm62-lead{font-size:15px}.sm62-layout__tabs{width:100%;max-width:528px;position:relative;transform:none;margin:0 auto;border-radius:5px}.sm62-layout__tabs button{min-height:46px;font-size:clamp(11px,3.05vw,13px);font-weight:600;line-height:1.25;padding:0 4px}}
+
+/* Keep individual legends readable on narrow phones. */
+@media(max-width:600px){#layout .sm62-layout__halves{grid-template-columns:minmax(0,1fr);gap:24px}.sm62-layout__half[data-half=left]{grid-column:1;grid-row:1}.sm62-layout__half[data-half=right]{grid-column:1;grid-row:2}.sm62-layout__layer-copy{grid-column:1;grid-row:3}}
+
+@media(max-width:760px){.sm62-layout{padding:48px 5vw;min-height:0}.sm62-layout__intro h2{font-size:30px}}
+
+/* Gaming scenarios are an editorial pause between photo chapters. */
+
+
+/* One reference unit, matching Phenom's limiting-axis desktop model.
+   16px at the approved 2560×1440. Do not resize the document root: shared
+   controls and user font preferences retain their native accessible size.
+   Reading text has a rem-based floor; short screens may grow with content. */
+.product-page--sm62{--sm-u:clamp(10px,min(.625vw,1.111111vh),24px)}
+@media(min-width:981px){
+ .product-page--sm62 .sm62-hero{--sm-hero-u:var(--sm-u)}
+ .product-page--sm62 .sm62-series{--sm-series-u:var(--sm-u)}
+ .product-page--sm62 :is(.sm62-layout,.sm62-layout__explorer){--layout-u:var(--sm-u)}
+ .product-page--sm62 #specifications{--sp-u:var(--sm-u)}
+ .product-page--sm62 .sm62-story{font-size:max(1rem,calc(1.375 * var(--sm-u)))}
+ .product-page--sm62 .sm62-index{font-size:max(.6875rem,calc(.875 * var(--sm-u)))}
+ .product-page--sm62 .sm62-story h2{font-size:max(38px,calc(5.125 * var(--sm-u)))}
+ .product-page--sm62 .sm62-editorial{padding:calc(6.25 * var(--sm-u)) 5vw}
+ .product-page--sm62 .sm62-editorial h2{font-size:max(38px,calc(4.75 * var(--sm-u)));margin:calc(1.5 * var(--sm-u)) 0 calc(1.875 * var(--sm-u))}
+ .product-page--sm62 .sm62-photo__copy{padding:calc(6.25 * var(--sm-u)) 5vw calc(6 * var(--sm-u))}
+ .product-page--sm62 .sm62-photo__copy>*{width:min(100%,max(320px,calc(40 * var(--sm-u))))}
+ .product-page--sm62 .sm62-photo__copy h2{margin:calc(1.75 * var(--sm-u)) 0}
+ .product-page--sm62 .sm62-photo__copy a{margin-top:calc(1.5 * var(--sm-u));font-size:max(.875rem,calc(.9375 * var(--sm-u)))}
+ .product-page--sm62 .sm62-connection-grid{margin-top:calc(4.375 * var(--sm-u))}
+ .product-page--sm62 .sm62-connection-grid>div,.product-page--sm62 .sm62-genres__grid article{padding-top:calc(1.25 * var(--sm-u))}
+ .product-page--sm62 :is(.sm62-connection-grid,.sm62-genres__grid) h3{margin-bottom:calc(.875 * var(--sm-u))}
+
+ .product-page--sm62 .sm62-editorial--software{padding-bottom:calc(6 * var(--sm-u))}
+ .product-page--sm62 .sm62-editorial--software .sm62-editorial__inner{width:min(100%,max(350px,calc(35 * var(--sm-u))))}
+ .product-page--sm62 .sm62-links{gap:calc(2 * var(--sm-u))}
+ .product-page--sm62 .sm62-closing{padding:calc(6.25 * var(--sm-u)) 5vw calc(6 * var(--sm-u))}
+ .product-page--sm62 .sm62-closing h2{margin:calc(2.1875 * var(--sm-u)) 0}
+ .product-page--sm62 .sm62-store{gap:calc(3.125 * var(--sm-u));padding:max(14px,calc(1.25 * var(--sm-u))) calc(1.75 * var(--sm-u));margin:calc(2.625 * var(--sm-u)) 0;font-size:max(1rem,calc(1.125 * var(--sm-u)))}
+ /* Keep existing product-specific heading tiers above the common photo tier. */
+ .product-page--sm62 .sm62-story .sm62-series__intro h2,.product-page--sm62 .sm62-layout__intro h2{font-size:calc(4 * var(--sm-u))}
+ .product-page--sm62 #specifications h2{font-size:max(47px,calc(4.75 * var(--sm-u)))}
+ /* 44px controls are intentional floors, not scaled miniature targets. */
+ .product-page--sm62 .site-header__inner{padding-block:max(12px,calc(1.25 * var(--sm-u)))}
+ .product-page--sm62 .sm62-back-to-top{right:max(16px,calc(1.5 * var(--sm-u)));bottom:max(16px,calc(1.5 * var(--sm-u)))}
+}
+/* Authored desktop lines must be allowed to wrap on narrow phones. */
+@media(max-width:980px){
+ .product-page--sm62 .sm62-hero__intro>span{white-space:normal}
+ .product-page--sm62 .sm62-store{max-width:100%;min-height:44px}
+}
+@media(max-width:980px) and (prefers-reduced-motion:reduce){.sm62-back-to-top,.sm62-layout__tabs::before{transition:none}}
+
+/* Switch annotations: housing-local hover/focus/tap, using the block 04 plate family. */
+.product-page--sm62 #switches .sm62-switch-plates{position:absolute;inset:0;z-index:2;pointer-events:none;cursor:default}
+.product-page--sm62 #switches .sm62-switch-plate{position:absolute;box-sizing:border-box;width:max(232px,calc(20 * var(--sm-u)));padding:calc(.8 * var(--sm-u)) calc(1.125 * var(--sm-u));border:1px solid rgba(225,223,219,.24);border-radius:0;background:rgba(20,20,20,.5);color:#f0eeeb;font:400 max(9px,calc(.875 * var(--sm-u)))/1.5 ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace;letter-spacing:.025em;text-align:center;cursor:default;transition:opacity 480ms ease}
+.product-page--sm62 #switches .sm62-switch-plate--red{left:50%;top:20%}
+.product-page--sm62 #switches .sm62-switch-plate--brown{left:25%;top:55%;transition-delay:140ms}
+.product-page--sm62 #switches .sm62-switch-plate h3{margin:0 auto .65em;padding-bottom:.6em;width:max-content;max-width:100%;border-bottom:1px solid rgba(225,223,219,.4);font:inherit;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.product-page--sm62 #switches .sm62-switch-plate p{margin:0;font:inherit;text-transform:uppercase;color:rgba(240,238,235,.82)}
+.product-page--sm62 #switches .sm62-switch-plate::before,.product-page--sm62 #switches .sm62-switch-plate::after{content:"";position:absolute;width:8px;height:8px;border-color:rgba(235,233,229,.9);border-style:solid}
+.product-page--sm62 #switches .sm62-switch-plate::before{top:-1px;left:-1px;border-width:1px 0 0 1px}
+.product-page--sm62 #switches .sm62-switch-plate::after{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
+.product-page--sm62 #switches .sm62-switch-plate__stem{position:absolute;left:0;top:0;width:calc(5.5 * var(--sm-u));height:1px;background:rgba(225,223,219,.24);transform:rotate(228deg);transform-origin:left center}
+.product-page--sm62 #switches .sm62-switch-plate--brown .sm62-switch-plate__stem{left:auto;right:0;top:0;bottom:auto;transform:translateX(100%) rotate(-45deg)}
+.product-page--sm62 #switches .is-waiting .sm62-switch-plate{opacity:0}
+/* Phones and narrow desktops: readable cards between the intact photograph and existing chapter copy. */
+@media(max-width:1200px){
+ .product-page--sm62 #switches{display:flex;flex-direction:column;min-height:0;background:#080808}
+ .product-page--sm62 #switches .sm62-photo__media{position:relative;inset:auto;z-index:0;aspect-ratio:16/9;height:auto;flex:none}
+ .product-page--sm62 #switches .sm62-photo__media img{object-fit:contain;object-position:center}
+ .product-page--sm62 #switches .sm62-switch-plates{position:relative;inset:auto;order:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:20px 5vw 0}
+ .product-page--sm62 #switches .sm62-switch-plate{position:relative;inset:auto;width:100%;padding:16px 10px;font-size:12px}
+ .product-page--sm62 #switches .sm62-switch-plate h3{white-space:normal}
+ .product-page--sm62 #switches .sm62-switch-plate__stem{display:none}
+ .product-page--sm62 #switches .sm62-photo__copy{order:2;min-height:0;padding:40px 5vw 56px}
+}
+@media(min-width:1201px) and (max-width:1600px){.product-page--sm62 #switches .sm62-switch-plate--brown{left:37%;width:180px}}
+@media(max-width:480px){.product-page--sm62 #switches .sm62-switch-plates{grid-template-columns:minmax(0,1fr);gap:14px}.product-page--sm62 #switches .sm62-switch-plate{font-size:13px}}
+/* Whole-housing interaction: no idle illumination and no intersection reveal. */
+/* Content-led plate, explicit local reset: no fixed photo-sized empty track. */
+.product-page--sm62 #switches .sm62-switch-plate{display:grid;grid-template-columns:max-content;justify-content:center;align-content:center;justify-items:center;gap:0;width:max(240px,calc(23.75 * var(--sm-u)));max-width:100%;height:auto;min-width:0;min-height:0;padding:calc(.85 * var(--sm-u)) calc(2.4 * var(--sm-u));font-size:max(10px,calc(.875 * var(--sm-u)));line-height:1.5;letter-spacing:.10em}
+.product-page--sm62 #switches .sm62-switch-plate>h3,.product-page--sm62 #switches .sm62-switch-plate>p{box-sizing:border-box;display:block;min-width:0;min-height:0;max-width:none;width:max-content;height:auto;margin:0;align-self:center;justify-self:center;text-align:center;white-space:nowrap}
+.product-page--sm62 #switches .sm62-switch-plate>h3{padding:0 0 .6em;margin:0 0 .6em;font-weight:700;letter-spacing:.10em}
+.product-page--sm62 #switches .sm62-switch-plate>p{padding:0}
+@media(max-width:1200px){.product-page--sm62 #switches .sm62-switch-plate{width:100%;grid-template-columns:minmax(0,1fr);padding:18px 14px;font-size:12px}.product-page--sm62 #switches .sm62-switch-plate>h3,.product-page--sm62 #switches .sm62-switch-plate>p{max-width:100%;white-space:normal}}
+.product-page--sm62 #switches .sm62-photo__copy{pointer-events:none}
+.product-page--sm62 #switches .sm62-switch-plate{opacity:0;visibility:hidden;transform:translateY(5px);transition:opacity 180ms ease,transform 180ms ease,visibility 180ms;pointer-events:none}
+.product-page--sm62 #switches .sm62-switch-plate.is-open{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto;transition-delay:0s}
+.product-page--sm62 #switches .sm62-switch-surface{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.product-page--sm62 #switches .sm62-switch-backlight{position:absolute;display:block;max-width:none;pointer-events:none;opacity:0;transition:opacity 180ms ease;object-fit:fill}
+.product-page--sm62 #switches .sm62-switch-backlight.is-open{opacity:1}
+.product-page--sm62 #switches .sm62-switch-target{position:absolute;display:block;min-width:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;pointer-events:auto;cursor:help;clip-path:polygon(15% 0,84% 0,100% 29%,87% 91%,53% 100%,5% 85%,0 47%);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.product-page--sm62 #switches .sm62-switch-target:focus-visible{background:transparent;outline:none}
+@media(max-width:980px) and (prefers-reduced-motion:reduce){.product-page--sm62 #switches .sm62-switch-plate,.product-page--sm62 #switches .sm62-switch-backlight{transition:none;transform:none}}
+/* Closing action repeats the local Entropy action, without moving its anchor. */
+.product-page--sm62 #choose .sm62-store{position:relative;isolation:isolate;display:flex;width:max-content;max-width:100%;min-height:clamp(3.25rem,3.2vw,3.75rem);padding:0 clamp(1.5rem,2vw,2.25rem);gap:.65em;overflow:hidden;align-items:center;justify-content:center;border:1px solid rgb(247 244 243 / 64%);border-radius:.3125rem;background:transparent;color:#f7f4f3;font-size:clamp(.84rem,.8vw,.95rem);font-weight:650;letter-spacing:.05em;line-height:1.2;text-transform:uppercase;text-decoration:none;transition:border-color 150ms ease,color 150ms ease,transform 150ms ease}
+.product-page--sm62 #choose .sm62-store::before{position:absolute;z-index:-1;inset:0;content:"";background:#E0B85A;transform:translateX(-101%);transition:transform 160ms cubic-bezier(.22,1,.36,1)}
+:root .product-page--sm62 #choose .sm62-store:is(:hover,:focus-visible){border-color:#E0B85A;color:#242225;background:transparent;transform:translateY(-.125rem)}
+.product-page--sm62 #choose .sm62-store:is(:hover,:focus-visible)::before{transform:translateX(0)}
+.product-page--sm62 #choose .sm62-store:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(max-width:980px){.product-page--sm62 #choose .sm62-store{min-height:3.25rem;padding:0 1.4rem;font-size:.75rem;font-weight:700;letter-spacing:.1em}}
+@media(max-width:980px) and (prefers-reduced-motion:reduce){.product-page--sm62 #switches .sm62-switch-plate,.product-page--sm62 #choose .sm62-store,.product-page--sm62 #choose .sm62-store::before{transition:none}.product-page--sm62 #switches .is-waiting .sm62-switch-plate{opacity:1}}
+
+/* Local discovery cue; no changes to other chapter copy or technical rows. */
+/* Discovery belongs immediately above the heading; hiding retains its flow space. */
+/* Keep the expanded editorial group near the lower photo edge. */
+@media(min-width:1201px){.product-page--sm62 #switches .sm62-photo__copy{padding-bottom:calc(16 * var(--sm-u))}}
+.product-page--sm62 #switches .sm62-index{display:none}
+.product-page--sm62 #switches .sm62-switch-hint{position:relative;display:grid;place-items:center;flex:none;z-index:4;box-sizing:border-box;margin:0;padding:14px 20px;width:max-content;max-width:100%;border:1px solid rgb(240 238 235 / .24);background:transparent;text-align:center;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;font-weight:400;line-height:1.25;letter-spacing:.04em;text-transform:none;color:var(--sm-text-muted);pointer-events:none;opacity:1}
+.product-page--sm62 #switches .sm62-switch-hint::before,.product-page--sm62 #switches .sm62-switch-hint::after{content:"";position:absolute;width:9px;height:9px;border-color:#f0eeeb;border-style:solid;pointer-events:none}
+.product-page--sm62 #switches .sm62-switch-hint::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
+.product-page--sm62 #switches .sm62-switch-hint::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+.product-page--sm62 #switches.has-active-switch .sm62-switch-hint{opacity:0}
+@media(min-width:1800px){.product-page--sm62 #switches .sm62-switch-hint{font-size:16px;padding:18px 26px}}
+@media(max-width:980px){.product-page--sm62 #switches .sm62-switch-hint{font-size:12px;padding:14px 16px}}
+.product-page--sm62 #switches .sm62-switch-hint__touch{display:none}
+.product-page--sm62 #switches .sm62-photo__copy>h2,.product-page--sm62 #switches .sm62-photo__copy>p:last-of-type{text-wrap:pretty}
+@media(hover:none),(pointer:coarse){.product-page--sm62 #switches .sm62-switch-hint__hover{display:none}.product-page--sm62 #switches .sm62-switch-hint__touch{display:inline}}
+/* One limiting-axis unit keeps the compact desktop photo and reading stack
+   proportional to the2560px composition, rather than keeping a10px type floor
+   while the native photograph shrinks. Hint metrics still match Screens. */
+@media(min-width:1201px) and (max-width:1600px){
+ .product-page--sm62 #switches{--sm-u:min(.625vw,1.111111svh);font-size:calc(1.375 * var(--sm-u))}
+ .product-page--sm62 #switches .sm62-photo__copy>h2{font-size:calc(5.125 * var(--sm-u))}
+}
+
+/* Authored switch copy only: retain inherited typography and natural intra-line wrap. */
+.product-page--sm62 #switches .sm62-switch-copy-line{display:block;max-width:100%}
+.product-page--sm62 #switches .sm62-switch-copy-paragraph{margin:0; text-wrap:pretty}
+.product-page--sm62 #switches .sm62-switch-copy-paragraph+.sm62-switch-copy-paragraph{margin-top:1em}
+.product-page--sm62 #switches .sm62-photo__copy>h2{width:max-content;max-width:90vw}
+/* Wide Russian heading must clear the registered Brown tooltip without
+   moving either housing/leader or reducing the accepted type scale. */
+@media(min-width:1601px){.product-page--sm62:lang(ru) #switches .sm62-photo__copy>h2{max-width:29vw}}
+.product-page--sm62 #switches .sm62-photo__copy>.sm62-switch-copy-paragraph{width:max-content;max-width:90vw}
+/* Desktop keeps the approved single photographic canvas at every width.
+   Physical 2880px displays may expose only ~1440 CSS pixels: do not switch
+   those windows to a tiny contained photo followed by detached editorial copy.
+   Native phone/narrow-desktop flow below1201px remains unchanged. */

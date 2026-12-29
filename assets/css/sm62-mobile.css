@@ -1,0 +1,249 @@
+/* Native SM62 phone composition, derived from the live Phenom mobile rhythm.
+   Desktop is intentionally untouched; native product artwork stays unmodified. */
+.sm62-mobile-only { display:none; }
+@media (max-width:980px) {
+  .product-page--sm62 {
+    --sm-mobile-gutter:clamp(20px,5.13vw,40px);
+    --sm-mobile-heading:clamp(28px,8vw,40px);
+    --sm-mobile-space:48px;
+    --sm-mobile-ink:#242424;--sm-mobile-muted:#64625f;--sm-mobile-rule:rgb(30 30 30 / .2);
+  }
+  :root[data-theme=dark] .product-page--sm62 { --sm-mobile-ink:#e9e7e4;--sm-mobile-muted:#bcb8b4;--sm-mobile-rule:rgb(255 255 255 / .2); }
+  :root .product-page--sm62 :is(.sm62-photo,.sm62-closing,#switches,#gaming,#choose) {
+    --sm-ink:var(--sm-mobile-ink);--sm-muted:var(--sm-mobile-muted);--sm-rule:var(--sm-mobile-rule);
+    --sm-text-heading:var(--sm-mobile-ink);--sm-text-body:var(--sm-mobile-muted);--sm-text-muted:var(--sm-mobile-muted);--sm-text-link:var(--sm-mobile-ink);
+    background:var(--sm-bg);color:var(--sm-mobile-ink);
+  }
+  @media (orientation:landscape) { .product-page--sm62 .sm62-hero .sm62-hero__intro { font-size:14px;line-height:1.4; } }
+  .product-page--sm62 .sm62-mobile-only { display:flex; }
+  .product-page--sm62 .site-header { height:68px;min-height:0; }
+  .product-page--sm62 .site-header__inner { min-height:68px;padding-block:10px;gap:12px;width:calc(100% - 2 * var(--sm-mobile-gutter)); }
+  .product-page--sm62 .site-header__actions { gap:8px; }
+  .product-page--sm62 :is(.language-link,.theme-toggle) { display:inline-flex;align-items:center;justify-content:center;min-width:44px;width:44px;height:44px;padding:0;border-radius:6px; }
+  .product-page--sm62 .brand--return { font-size:13px; }
+  .product-page--sm62 .sm62-story { font-size:16px; }
+  :root .product-page--sm62 :is(.sm62-story h2,#connection h2,#software h2,#switches h2,#specifications h2,.sm62-screens .copy h2) {
+    font-size:var(--sm-mobile-heading);line-height:1.07;font-weight:600;letter-spacing:normal;
+    text-align:center;text-wrap:balance;max-width:100%;width:100%;
+  }
+  :root .product-page--sm62 :is(#software,#specifications) h2 { text-align:left; }
+  :root .product-page--sm62 .sm62-story :is(.sm62-lead,.sm62-layout__intro p,.sm62-photo__copy>p:not(.sm62-index):not(.sm62-switch-hint),.sm62-exploded__paragraph,.sm62-layout__layer-copy p,.sm62-closing>p:not(.sm62-index)) {
+    font-size:16px;line-height:1.6;font-weight:400;text-wrap:pretty;
+  }
+  .product-page--sm62 :is(.sm62-series,.sm62-layout,.sm62-entropy) { padding:48px var(--sm-mobile-gutter);min-height:0; }
+  .product-page--sm62 .sm62-series__intro { gap:20px;margin-bottom:28px; }
+  .product-page--sm62 .sm62-series__intro>p { margin:0;max-width:none; }
+  .product-page--sm62 .sm62-series__intro>p>span { display:inline;white-space:normal; }
+  .product-page--sm62 .sm62-series__intro>p>span+span::before { content:' '; }
+  .product-page--sm62 .sm62-features { grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px;max-width:none; }
+  .product-page--sm62 .sm62-feature__visual { aspect-ratio:3/4; }
+  .product-page--sm62 .sm62-feature__caption { position:relative;display:block; }
+  .product-page--sm62 .sm62-feature__index { position:absolute;left:0;top:15px;padding:0;font-size:12px;line-height:1.4; }
+  .product-page--sm62 .sm62-feature__copy h3 { display:flex;align-items:center;min-height:88px;padding:14px 0 14px 24px;font-size:14px;line-height:1.35;letter-spacing:.025em;overflow-wrap:normal; }
+  .product-page--sm62 .sm62-feature__copy li { align-items:flex-start;min-height:76px;padding:12px 0;font-size:14px;line-height:1.5;letter-spacing:normal;text-wrap:pretty; }
+  .product-page--sm62 .sm62-feature__copy li::before { content:none; }
+  @media(max-width:350px) {
+    .product-page--sm62 .sm62-feature__index { position:static;display:block;margin:14px 0 8px; }
+    .product-page--sm62 .sm62-feature__copy h3 { padding:0 0 14px;min-height:72px; }
+  }
+  /* The same touch callouts remain available after rotating a phone. */
+  .product-page--sm62 .sm62-exploded__media canvas { height:calc(100% - 56px); }
+  .product-page--sm62 .sm62-exploded__media picture { bottom:56px; }
+  .product-page--sm62 .sm62-exploded__annotation { width:44px;height:44px;font-size:12px; }
+  .product-page--sm62 .sm62-exploded__annotation::before { display:none; }
+  .product-page--sm62 .sm62-exploded__annotation button { width:44px;height:44px;border:0;background:transparent;pointer-events:auto; }
+  .product-page--sm62 .sm62-exploded__annotation button::before,.product-page--sm62 .sm62-exploded__annotation button::after { display:none; }
+  .product-page--sm62 .sm62-exploded__badge { display:flex;align-items:center;justify-content:center;width:26px;height:23px;border:1px solid rgb(225 223 219 / .3);background:rgb(67 69 70 / .78); }
+  :root[data-theme=light] .product-page--sm62 :is(.sm62-exploded__badge,.sm62-exploded__readout) { background:rgb(255 255 255 / .82);border-color:rgb(60 58 56 / .28);color:#64625f; }
+  .product-page--sm62 .sm62-exploded__part-name { display:none; }
+  .product-page--sm62 .sm62-exploded__annotations .sm62-exploded__readout { display:block;position:absolute;left:16px;right:16px;width:auto;max-width:none;margin:0;padding:5px 10px;border:1px solid rgb(225 223 219 / .2);background:rgb(67 69 70 / .67);color:#deddd9;font:12px/1.4 ui-monospace,monospace;pointer-events:none; }
+  .product-page--sm62 .sm62-mobile-photo-open { position:absolute;inset:0;z-index:2;display:grid;place-items:start end;padding:8px;border:0;border-radius:inherit;background:none;color:#f0eeeb;cursor:zoom-in;touch-action:manipulation; }
+  .sm62-mobile-photo-open span { display:grid;place-items:center;width:32px;height:32px;border:1px solid #ffffff50;border-radius:5px;background:#15151599;font-size:18px; }
+  .sm62-mobile-photo-open:focus-visible { outline:2px solid #e0b85a;outline-offset:3px; }
+
+  /* Phenom-style photo chapter: centered title, intact image, readable copy. */
+  :root .product-page--sm62 .sm62-photo { display:flex;flex-direction:column;min-height:0; }
+  .product-page--sm62 .sm62-mobile-chapter-heading { order:-2;padding:40px var(--sm-mobile-gutter) 24px; }
+  .product-page--sm62 .sm62-mobile-chapter-heading h2 { margin:0; }
+  :root .product-page--sm62 .sm62-photo .sm62-photo__media { position:relative;inset:auto;z-index:0;flex:none;width:100%;height:auto;min-height:0;aspect-ratio:16/9; }
+  :root .product-page--sm62 .sm62-photo .sm62-photo__copy { order:3;min-height:0;padding:24px var(--sm-mobile-gutter) 48px; }
+  .product-page--sm62 .sm62-photo__copy>* { width:100%;max-width:none; }
+  .product-page--sm62 .sm62-photo__copy .sm62-index { display:none; }
+  .product-page--sm62 .sm62-photo__copy>p { margin:0; }
+  .product-page--sm62 #gaming { background:var(--sm-bg); }
+  .product-page--sm62 #gaming .sm62-photo__media { aspect-ratio:2/1;background:var(--sm-bg); }
+  .product-page--sm62 #gaming .sm62-placeholder { min-height:0;height:100%; }
+  .product-page--sm62 #gaming .sm62-placeholder__label { top:50%;left:var(--sm-mobile-gutter);right:var(--sm-mobile-gutter);text-align:center; }
+  :root .product-page--sm62 #gaming :is(h2,.sm62-photo__copy>p) { color:var(--sm-ink); }
+  :root .product-page--sm62 #switches .sm62-photo__media { aspect-ratio:16/9; }
+  :root .product-page--sm62 #switches .sm62-switch-plates { position:relative;inset:auto;order:2;display:block;padding:0 var(--sm-mobile-gutter); }
+  :root .product-page--sm62 #switches .sm62-switch-plate { width:100%;margin-top:16px; }
+  :root .product-page--sm62 #switches .sm62-switch-plate:not(.is-open) { display:none; }
+  :root .product-page--sm62 #switches .sm62-switch-plate.is-open { display:grid; }
+  :root .product-page--sm62 #switches .sm62-switch-copy-paragraph { width:100%;max-width:none; }
+  .product-page--sm62 #switches .sm62-switch-copy-line { display:inline;white-space:normal; }
+  .product-page--sm62 #switches .sm62-switch-copy-line+.sm62-switch-copy-line::before { content:' '; }
+  :root .product-page--sm62 #switches .sm62-switch-hint { margin:20px auto 0;font-size:12px;border-color:var(--sm-mobile-rule);color:var(--sm-mobile-muted); }
+  :root .product-page--sm62 #switches .sm62-switch-hint::before,:root .product-page--sm62 #switches .sm62-switch-hint::after { border-color:var(--sm-mobile-ink); }
+  :root .product-page--sm62 #switches .sm62-switch-plate { background:var(--sm-bg);border-color:var(--sm-mobile-rule);color:var(--sm-mobile-ink); }
+  :root .product-page--sm62 #switches .sm62-switch-plate p { color:var(--sm-mobile-muted); }
+
+  .product-page--sm62 .sm62-layout { gap:24px; }
+  .product-page--sm62 .sm62-layout__intro h2 { margin:0; }
+  .product-page--sm62 #layout .sm62-layout__halves { grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px; }
+  .product-page--sm62 #layout .sm62-layout__half[data-half=left] { grid-column:1;grid-row:1; }
+  .product-page--sm62 #layout .sm62-layout__half[data-half=right] { grid-column:2;grid-row:1; }
+  .product-page--sm62 #layout .sm62-layout__layer-copy { grid-column:1/-1;grid-row:2; }
+  .product-page--sm62 .sm62-layout__layer-copy h3 { font-size:22px;line-height:1.2; }
+  .product-page--sm62 .sm62-layout__sentence { display:inline; }
+  .product-page--sm62 .sm62-layout__sentence+.sm62-layout__sentence::before { content:' '; }
+  .product-page--sm62 .sm62-layout__tabs button { font-size:12px;min-height:48px; }
+  .sm62-mobile-open { align-items:center;justify-content:center;gap:12px;width:100%;min-height:48px;padding:12px 16px;border:1px solid var(--sm-rule);border-radius:5px;background:transparent;color:inherit;font-family:inherit;font-size:14px;font-weight:600;line-height:1.35;cursor:pointer;touch-action:manipulation; }
+  .sm62-mobile-open:focus-visible { outline:2px solid #e0b85a;outline-offset:3px; }
+
+  :root .product-page--sm62 #connection { padding:48px var(--sm-mobile-gutter); }
+  .product-page--sm62 #connection .sm62-connection__header { margin-bottom:28px; }
+  .product-page--sm62 #connection .sm62-connection__header .sm62-lead { margin-top:20px; }
+  .product-page--sm62 #connection .sm62-connection__bento { gap:24px; }
+  .product-page--sm62 #connection .sm62-connection__pair { gap:16px; }
+  .product-page--sm62 #connection .sm62-connection__card { padding:20px;gap:16px; }
+  .product-page--sm62 #connection .sm62-connection__copy h3 { font-size:22px;margin-bottom:16px; }
+  .product-page--sm62 #connection .sm62-connection__copy p { font-size:16px;line-height:1.6; }
+  .product-page--sm62 #connection .sm62-connection__media { aspect-ratio:1.8; }
+  .product-page--sm62 #connection .sm62-connection__kit { aspect-ratio:1.3;min-height:0;max-height:320px; }
+  .product-page--sm62 #games { padding:48px var(--sm-mobile-gutter); }
+  .product-page--sm62 #games .sm62-scenarios__intro h2 { margin:0 0 20px; }
+  .product-page--sm62 #games .sm62-editorial__inner { row-gap:48px; }
+  .product-page--sm62 #games .sm62-scenarios__side-copy { text-wrap:pretty; }
+
+  .product-page--sm62 .sm62-entropy { gap:28px; }
+  .product-page--sm62 #software h2 { font-size:var(--sm-mobile-heading)!important;margin-bottom:24px; }
+  .product-page--sm62 .sm62-entropy__copy .sm62-lead { margin:0; }
+  .product-page--sm62 .sm62-entropy__copy .sm62-lead+.sm62-lead { margin-top:16px; }
+  .product-page--sm62 .sm62-entropy__action { min-height:48px; }
+  .product-page--sm62 #specifications { padding:48px var(--sm-mobile-gutter); }
+  .product-page--sm62 #specifications .specs-chapter__header { margin-bottom:28px; }
+  .product-page--sm62 .sm62-folding { padding:40px var(--sm-mobile-gutter); }
+  :root .product-page--sm62 #choose { min-height:0;padding:0 var(--sm-mobile-gutter) 48px; }
+  .product-page--sm62 #choose .sm62-photo__media { width:calc(100% + 2 * var(--sm-mobile-gutter));margin:0 calc(-1 * var(--sm-mobile-gutter)) 28px; }
+  .product-page--sm62 #choose h2 { margin:0 0 20px; }
+  .product-page--sm62 #choose>p:not(.sm62-index) { margin:0;max-width:none; }
+  .product-page--sm62 #choose .sm62-index { display:none; }
+  :root .product-page--sm62 #choose .sm62-store { width:100%;min-height:52px;margin:28px 0;border-color:var(--sm-mobile-rule);color:var(--sm-mobile-ink); }
+  .product-page--sm62 #choose .sm62-links { justify-content:space-between;gap:16px;font-size:14px; }
+  .product-page--sm62 .sm62-back-to-top { width:44px;height:44px;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom)); }
+
+  /* v02: a single square feature rail, without ordinal or zoom affordances. */
+  :root .product-page--sm62 #overview .sm62-features { display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(80vw,340px);gap:20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;width:calc(100% + 2 * var(--sm-mobile-gutter));margin-inline:calc(-1 * var(--sm-mobile-gutter));padding-inline:var(--sm-mobile-gutter);padding-bottom:12px; }
+  :root .product-page--sm62 #overview .sm62-feature { min-width:0;scroll-snap-align:center; }
+  :root .product-page--sm62 #overview .sm62-feature__visual { aspect-ratio:1; }
+  :root .product-page--sm62 #overview .sm62-feature__visual img { object-fit:cover;object-position:50% 50%; }
+  :root .product-page--sm62 #overview .sm62-feature__index { display:none; }
+  :root .product-page--sm62 #overview .sm62-feature__copy h3 { padding:18px 0;min-height:74px; }
+  :root .product-page--sm62 #overview .sm62-feature__copy li { min-height:64px; }
+  :root .product-page--sm62 #games .sm62-scenarios__tabs { display:none; }
+  :root .product-page--sm62 #games .sm62-scenarios__chrome { top:-1px;height:calc(100% + 2px - .789cqw); }
+  :root .product-page--sm62 #games .sm62-editorial__inner { grid-template-rows:auto auto auto;gap:28px; }
+  :root .product-page--sm62 #games .sm62-scenarios__intro h2 { margin:0; }
+  :root .product-page--sm62 #games .sm62-scenarios__scene-slot { margin:0;padding:20px 0 0; }
+  :root .product-page--sm62 #games .sm62-scenarios__mobile-copy { margin:0;font-size:16px;line-height:1.6;text-align:left;text-wrap:pretty; }
+  :root .product-page--sm62 .sm62-exploded__sentence { display:inline; }
+  :root .product-page--sm62 .sm62-exploded__copy { padding-inline:var(--sm-mobile-gutter); }
+  :root .product-page--sm62 .sm62-exploded__copy>* { width:100%;max-width:none; }
+  :root .product-page--sm62 .sm62-exploded__paragraph { text-align:left;text-wrap:pretty; }
+  :root .product-page--sm62 #switches :is(.sm62-switch-hint,.sm62-switch-plates,.sm62-switch-surface) { display:none; }
+  :root .product-page--sm62 #switches .sm62-photo__copy { padding-bottom:24px; }
+  :root .product-page--sm62 #switches .sm62-mobile-switch-specs { order:4;display:grid;gap:16px;padding:0 var(--sm-mobile-gutter) 48px; }
+  .sm62-mobile-switch-summary { position:relative;border:1px solid var(--sm-mobile-rule);padding:18px 16px; }
+  .sm62-mobile-switch-summary::before,.sm62-mobile-switch-summary::after { content:'';position:absolute;width:5px;height:5px;border:solid var(--sm-mobile-ink); }
+  .sm62-mobile-switch-summary::before { left:-1px;top:-1px;border-width:1px 0 0 1px; }
+  .sm62-mobile-switch-summary::after { right:-1px;bottom:-1px;border-width:0 1px 1px 0; }
+  .sm62-mobile-switch-summary h3 { margin:0 0 10px;font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.025em; }
+  .sm62-mobile-switch-summary p { margin:0;font-size:14px;line-height:1.6;color:var(--sm-mobile-muted); }
+  :root .product-page--sm62 #connection .sm62-connection__header .sm62-lead { text-align:center; }
+  :root .product-page--sm62 #displays { min-height:0!important;height:auto!important;background:var(--sm-bg);--sm-ink:var(--sm-mobile-ink);--sm-muted:var(--sm-mobile-muted);--sm-text-heading:var(--sm-mobile-ink);--sm-text-body:var(--sm-mobile-muted);color:var(--sm-mobile-ink); }
+  :root .product-page--sm62 #displays .sm62-screens { position:relative!important;min-height:0;height:auto;padding:48px var(--sm-mobile-gutter);display:flex;flex-direction:column;gap:28px;background:transparent; }
+  :root .product-page--sm62 #displays :is(.sm62-screens-stage,.screen-discovery-hint,.screen-no-script) { display:none!important; }
+  :root .product-page--sm62 #displays .copy { display:contents;opacity:1!important;transform:none!important;clip-path:none!important; }
+  :root .product-page--sm62 #displays .copy h2 { order:0;margin:0;opacity:1!important;clip-path:none!important;transform:none!important;color:var(--sm-mobile-ink); }
+  :root .product-page--sm62 #displays .sm62-mobile-ips-photo { order:1;display:block;width:100%;margin:0;aspect-ratio:1;overflow:hidden;border-radius:8px; }
+  :root .product-page--sm62 #displays .sm62-screen-benefits dd span+span::before,:root .product-page--sm62 #displays .sm62-screen-body-line+.sm62-screen-body-line::before { content:" "; }
+  .sm62-mobile-ips-photo img { display:block;width:100%;height:100%;object-fit:cover;object-position:center; }
+  :root .product-page--sm62 #displays .sm62-screen-benefits { order:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px;width:100%;margin:0;opacity:1!important;clip-path:none!important;transform:none!important; }
+  :root .product-page--sm62 #displays .sm62-screen-benefits>div { display:block;opacity:1!important;transform:none!important; }
+  :root .product-page--sm62 #displays .sm62-screen-benefit-number { display:none; }
+  :root .product-page--sm62 #displays .sm62-screen-benefits dt { font-size:17px;font-weight:600;line-height:1.35;color:var(--sm-mobile-ink); }
+  :root .product-page--sm62 #displays .sm62-screen-benefits dd { margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--sm-mobile-muted); }
+  :root .product-page--sm62 #displays .sm62-screen-benefits dd span,:root .product-page--sm62 #displays .sm62-screen-body-line { display:inline; }
+  :root .product-page--sm62 #displays .copy>p { order:3;margin:0;font-size:16px;line-height:1.6;text-align:left;color:var(--sm-mobile-muted);opacity:1!important;clip-path:none!important;transform:none!important; }
+
+  /* Native dialogs preserve original vector geometry; touch pans the viewport. */
+  .sm62-mobile-dialog { position:fixed;inset:12px;width:calc(100% - 24px);max-width:760px;height:calc(100dvh - 24px);max-height:calc(100dvh - 24px);margin:auto;padding:16px;border:1px solid var(--sm-rule);border-radius:10px;background:var(--sm-bg);color:var(--sm-ink);overflow:hidden; }
+  .sm62-mobile-dialog[open] { display:flex;flex-direction:column;gap:14px; }
+  .sm62-mobile-dialog::backdrop { background:#000b; }
+  .sm62-mobile-layout-dialog {
+    --sheet:#f5f4f1;--sheet-ink:#242422;--sheet-muted:#55554d;--sheet-rule:#d5d4ce;
+    --sheet-key:#30312d;--sheet-inherited:#a5a69c;
+    position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;
+    box-sizing:border-box;margin:0;padding:0;border:0;background:var(--sheet);color:var(--sheet-ink);
+    overflow:auto;overscroll-behavior:contain;
+  }
+  :root[data-theme=dark] .sm62-mobile-layout-dialog {
+    --sheet:#191a18;--sheet-ink:#f4f1e9;--sheet-muted:#c6c5ba;--sheet-rule:#494a43;
+    --sheet-key:#454741;--sheet-inherited:#777972;
+  }
+  .sm62-mobile-layout-dialog__frame {
+    box-sizing:border-box;min-height:100%;max-width:520px;margin-inline:auto;display:flex;flex-direction:column;
+    padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+  }
+  .sm62-mobile-layout-dialog header { display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px; }
+  .sm62-mobile-layout-dialog header span { color:var(--sheet-muted);font:600 10px/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase; }
+  .sm62-mobile-layout-dialog button { min-width:44px;min-height:44px;padding:0 12px;border:1px solid var(--sheet-rule);border-radius:6px;background:transparent;color:inherit;font:inherit;white-space:nowrap; }
+  .sm62-mobile-layout-dialog button:focus-visible { outline:2px solid currentColor;outline-offset:2px; }
+  .sm62-mobile-layout-dialog button b { margin-inline-start:5px;font-size:20px;font-weight:400; }
+  .sm62-mobile-layout-dialog h2 { margin:0;padding:0 2px 14px;border-bottom:1px solid var(--sheet-rule);font-size:clamp(23px,6.8vw,30px);line-height:1.04;font-weight:700;letter-spacing:-.035em; }
+  .sm62-mobile-layout-dialog__boards { flex:1;display:grid;grid-template-rows:1fr 1fr; }
+  .sm62-mobile-layout-dialog__boards section { display:grid;align-content:center;min-width:0;gap:8px;padding:12px 0; }
+  .sm62-mobile-layout-dialog__boards section + section { border-top:1px solid var(--sheet-rule); }
+  .sm62-mobile-layout-dialog__boards h3 { margin:0 4px;color:var(--sheet-muted);font-size:13px;font-weight:600;line-height:1.35; }
+  .sm62-mobile-layout-dialog .sm62-layout__half { display:block;width:100%;max-width:365px;height:auto;margin:0;grid-area:auto;justify-self:center; }
+  .sm62-mobile-layout-dialog .sm62-key__face { fill:var(--sheet-key);stroke:var(--sheet-key); }
+  .sm62-mobile-layout-dialog .sm62-key--inherited .sm62-key__face,
+  .sm62-mobile-layout-dialog [data-sm62-source-layer=NAV] .sm62-key[data-keycode="TG(NAV)"] .sm62-key__face { fill:var(--sheet-inherited);stroke:var(--sheet-inherited);opacity:1; }
+  .sm62-mobile-layout-dialog footer:not([hidden]) { display:flex;flex-wrap:wrap;gap:8px 14px;padding:14px 2px 0;border-top:1px solid var(--sheet-rule);color:var(--sheet-muted);font-size:11px; }
+  .sm62-mobile-layout-dialog footer span { display:flex;gap:7px;align-items:center; }
+  .sm62-mobile-layout-dialog footer span::before { content:"";width:9px;height:9px;border-radius:2px;background:var(--sheet-key); }
+  .sm62-mobile-layout-dialog footer span + span::before { background:var(--sheet-inherited); }
+  @media (max-height:730px) {
+    .sm62-mobile-layout-dialog__frame { padding-block:max(12px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-bottom)); }
+    .sm62-mobile-layout-dialog header { margin-bottom:6px; }
+    .sm62-mobile-layout-dialog h2 { padding-bottom:7px; }
+    .sm62-mobile-layout-dialog__boards section { padding-block:8px; }
+    .sm62-mobile-layout-dialog .sm62-layout__half { max-width:min(100%,max(230px,44dvh)); }
+    .sm62-mobile-layout-dialog footer:not([hidden]) { padding-top:8px; }
+  }
+  .sm62-mobile-dialog__header { display:flex;align-items:center;justify-content:space-between;gap:12px; }
+  .sm62-mobile-dialog__header h2 { margin:0;font:600 19px/1.2 'Zen Kaku Gothic New',sans-serif; }
+  :root .product-page--sm62 #displays .sm62-mobile-dialog h2 { font-size:19px;line-height:1.2;text-align:left;width:auto;min-width:0; }
+  .sm62-mobile-dialog button { min-width:44px;min-height:44px;padding:8px 12px;border:1px solid var(--sm-rule);border-radius:5px;background:transparent;color:inherit;font:500 14px/1.2 'Zen Kaku Gothic New',sans-serif;touch-action:manipulation; }
+  .sm62-mobile-dialog button:focus-visible { outline:2px solid #e0b85a;outline-offset:2px; }
+  .sm62-mobile-dialog__header>button { white-space:nowrap;flex-shrink:0; }
+  .sm62-mobile-dialog__sides { display:flex;gap:12px; }
+  .sm62-mobile-dialog__sides[hidden] { display:none; }
+  .sm62-mobile-dialog__sides button { flex:1; }
+  .sm62-mobile-dialog__controls { display:flex;align-items:center;gap:8px; }
+  .sm62-mobile-dialog__controls output { min-width:44px;text-align:center;font-size:13px; }
+  .sm62-mobile-dialog__hint { margin:0;font-size:13px;line-height:1.5;color:var(--sm-muted); }
+  .sm62-mobile-dialog__viewport { flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y; }
+  .sm62-mobile-dialog__content { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:16px;min-height:100%;width:100%;padding:12px; }
+  .sm62-mobile-dialog__content[data-kind=photo] { display:block;padding:0; }
+  .sm62-mobile-dialog__content>img { display:block;max-width:none;width:100%;height:auto; }
+  .sm62-mobile-dialog__content>.sm62-layout__half { display:block;max-width:none;width:100%;height:auto; }
+  .sm62-mobile-dialog__content[data-kind=screens] { display:block;padding:0;min-height:100%; }
+  .sm62-mobile-dialog .sm62-screens-stage { width:100%;max-width:none;margin:auto;overflow:visible; }
+  .sm62-mobile-dialog .sm62-screens-stage .dots { opacity:1; }
+  .sm62-mobile-dialog .screen-tap-hint { visibility:hidden; }
+  @media (max-width:980px) and (prefers-reduced-motion:reduce) {
+    .sm62-mobile-dialog *, .product-page--sm62 .sm62-mobile-open { scroll-behavior:auto;transition:none; }
+  }
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>window.sm62ReducedMotion = matchMedia('(max-width:980px) and (prefers-reduced-motion: reduce)');</script>
+{{ $alternate := printf "%ssm62/" site.Params.alternateBaseURL }}
+{{ if hugo.IsServer }}{{ with index .Translations 0 }}{{ $alternate = .RelPermalink }}{{ else }}{{ $alternate = "" }}{{ end }}{{ end }}
+<script>
+(() => {
+  const preferred = (navigator.languages?.[0] || navigator.language || '').toLowerCase();
+  if (!preferred) return;
+  const wanted = /^ru(?:-|$)/.test(preferred) ? 'ru' : 'en';
+  const current = {{ .Language.Lang | jsonify | safeJS }};
+  const alternate = {{ $alternate | jsonify | safeJS }};
+  if (wanted === current || !alternate) return;
+  const url = new URL(alternate, location.href);
+  url.search = location.search;
+  url.hash = location.hash;
+  if (url.href !== location.href) location.replace(url.href);
+})();
+</script>
+{{ $desktopScaleJS := resources.Get "js/sm62-desktop-scale-v01.js" | minify | fingerprint "sha256" }}
+<script src="{{ $desktopScaleJS.RelPermalink }}" integrity="{{ $desktopScaleJS.Data.Integrity }}"></script>
+{{ partial "product/sm62-hero-fonts.html" . }}
+{{ partial "product/sm62-head.html" . }}
+{{ $css := resources.Get "css/sm62-phenom-format.css" | minify | fingerprint "sha256" }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{ $signal := resources.Get "js/sm62-layout-signal.js" | minify | fingerprint "sha256" }}
+<script src="{{ $signal.RelPermalink }}" integrity="{{ $signal.Data.Integrity }}" defer></script>
+{{ $starflight := resources.FromString "js/sm62-layout-starflight.js" (readFile "assets/js/sm62-layout-starflight.js") | minify | fingerprint "sha256" }}
+<script src="{{ $starflight.RelPermalink }}" integrity="{{ $starflight.Data.Integrity }}" defer></script>
+{{ $explodedCSS := resources.Get "css/sm62-exploded.css" | minify | fingerprint "sha256" }}
+<link rel="stylesheet" href="{{ $explodedCSS.RelPermalink }}" integrity="{{ $explodedCSS.Data.Integrity }}">
+{{ $screensCSS := resources.Get "css/sm62-screens.css" | minify | fingerprint "sha256" }}
+<link rel="stylesheet" href="{{ $screensCSS.RelPermalink }}" integrity="{{ $screensCSS.Data.Integrity }}">
+{{ $screensJS := resources.Get "js/sm62-screens.js" | minify | fingerprint "sha256" }}
+<script src="{{ $screensJS.RelPermalink }}" integrity="{{ $screensJS.Data.Integrity }}" defer></script>
+{{ $explodedJS := slice (resources.Get "js/sm62-frame-cache.js") (resources.Get "js/sm62-exploded.js") | resources.Concat "js/sm62-exploded-bundle.js" | minify | fingerprint "sha256" }}
+<script src="{{ $explodedJS.RelPermalink }}" integrity="{{ $explodedJS.Data.Integrity }}" defer></script>
+{{ $portabilityCSS := resources.Get "css/sm62-portability.css" | minify | fingerprint "sha256" }}
+<link rel="stylesheet" href="{{ $portabilityCSS.RelPermalink }}" integrity="{{ $portabilityCSS.Data.Integrity }}">
+{{ $scenariosCSS := resources.Get "css/sm62-scenarios.css" | minify | fingerprint "sha256" }}
+<link rel="stylesheet" href="{{ $scenariosCSS.RelPermalink }}" integrity="{{ $scenariosCSS.Data.Integrity }}">
+{{ $scenariosJS := resources.Get "js/sm62-scenarios.js" | minify | fingerprint "sha256" }}
+<script src="{{ $scenariosJS.RelPermalink }}" integrity="{{ $scenariosJS.Data.Integrity }}" defer></script>
+{{ $motionJS := resources.Get "js/sm62-motion.js" | minify | fingerprint "sha256" }}
+<script src="{{ $motionJS.RelPermalink }}" integrity="{{ $motionJS.Data.Integrity }}" defer></script>
+{{ $connectionCSS := resources.Get "css/sm62-connection.css" | minify | fingerprint "sha256" }}
+<link rel="stylesheet" href="{{ $connectionCSS.RelPermalink }}" integrity="{{ $connectionCSS.Data.Integrity }}">
+{{ $textColors := resources.Get "css/sm62-text-colors.css" | minify | fingerprint "sha256" }}
+<link rel="stylesheet" href="{{ $textColors.RelPermalink }}" integrity="{{ $textColors.Data.Integrity }}">
+{{ $titleReviewCSS := resources.Get "css/sm62-hero-title-review.css" | minify | fingerprint "sha256" }}
+<link rel="stylesheet" href="{{ $titleReviewCSS.RelPermalink }}" integrity="{{ $titleReviewCSS.Data.Integrity }}">
+{{ $titleReviewJS := resources.Get "js/sm62-hero-title-review.js" | minify | fingerprint "sha256" }}
+<script src="{{ $titleReviewJS.RelPermalink }}" integrity="{{ $titleReviewJS.Data.Integrity }}" defer></script>
+{{ $heroCopyCSS := resources.Get "css/sm62-hero-phenom-copy.css" | resources.ExecuteAsTemplate "css/sm62-hero-phenom-copy.css" . | minify | fingerprint "sha256" }}
+<link rel="stylesheet" href="{{ $heroCopyCSS.RelPermalink }}" integrity="{{ $heroCopyCSS.Data.Integrity }}">
+{{ $mobileCSS := resources.Get "css/sm62-mobile.css" | minify | fingerprint "sha256" }}
+<link rel="stylesheet" href="{{ $mobileCSS.RelPermalink }}" integrity="{{ $mobileCSS.Data.Integrity }}" media="(max-width:980px) and (pointer:coarse)">
+{{ $readingCSS := resources.Get "css/sm62-mobile-reading-v02.css" | minify | fingerprint "sha256" }}
+<link rel="stylesheet" href="{{ $readingCSS.RelPermalink }}" integrity="{{ $readingCSS.Data.Integrity }}" media="(max-width:980px) and (pointer:coarse)">
+{{ $polishCSS := resources.Get "css/sm62-mobile-polish-v03.css" | minify | fingerprint "sha256" }}
+<link rel="stylesheet" href="{{ $polishCSS.RelPermalink }}" integrity="{{ $polishCSS.Data.Integrity }}" media="(max-width:980px) and (pointer:coarse)">
+{{ $reviewCSS := resources.Get "css/sm62-mobile-review-v04.css" | minify | fingerprint "sha256" }}
+<link rel="stylesheet" href="{{ $reviewCSS.RelPermalink }}" integrity="{{ $reviewCSS.Data.Integrity }}" media="(max-width:980px) and (pointer:coarse)">
+{{ $desktopScaleCSS := resources.Get "css/sm62-desktop-scale-v01.css" | minify | fingerprint "sha256" }}
+<link rel="stylesheet" href="{{ $desktopScaleCSS.RelPermalink }}" integrity="{{ $desktopScaleCSS.Data.Integrity }}">
+{{ range slice "css/sm62-desktop-scenes-v01.css" "css/sm62-desktop-content-v01.css" }}{{ $sheet := resources.Get . | minify | fingerprint "sha256" }}<link rel="stylesheet" href="{{ $sheet.RelPermalink }}" integrity="{{ $sheet.Data.Integrity }}">{{ end }}
+{{ $posterCSS := resources.Get "css/sm62-exploded-poster.css" | minify | fingerprint "sha256" }}
+<link rel="stylesheet" href="{{ $posterCSS.RelPermalink }}" integrity="{{ $posterCSS.Data.Integrity }}">
+{{ $mobileJS := resources.Get "js/sm62-mobile.js" | minify | fingerprint "sha256" }}
+<script src="{{ $mobileJS.RelPermalink }}" integrity="{{ $mobileJS.Data.Integrity }}" defer></script>
+</head>
+<body id="top" class="product-page product-page--sm62 hero-layout-immersive">
+<a class="skip-link" href="#main-content">{{ site.Home.Params.ui.skip_to_content }}</a>
+{{ partial "product/sm62-header.html" . }}
+<main id="main-content">{{ block "main" . }}{{ end }}</main>
+</body>
+</html>

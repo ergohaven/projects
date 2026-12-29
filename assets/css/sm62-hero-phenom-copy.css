@@ -1,0 +1,8 @@
+/* Reuse Phenom's actual local regular faces; do not restyle SM62's title. */
+
+.product-page--sm62 .site-header .brand--return{font-family:"SM62 Phenom Hero","Zen Kaku Gothic New",sans-serif;font-size:calc(1.495 * clamp(10px,min(.625vw,1.111111vh),24px));font-weight:400;line-height:1.5;letter-spacing:normal;color:#f7f4f3;opacity:.68;transition:opacity 150ms ease}
+.product-page--sm62 .site-header .brand--return:is(:hover,:focus-visible){opacity:1}
+.sm62-hero .sm62-hero__intro{font-family:"SM62 Phenom Hero","Zen Kaku Gothic New",ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:clamp(calc(1.15 * var(--sm-hero-u)),1.38vw,calc(1.495 * var(--sm-hero-u)));font-weight:400;line-height:1.42;letter-spacing:normal}
+@media(min-width:981px){.sm62-hero .sm62-hero__intro{text-align:right}}
+@media(max-width:980px) and (orientation:portrait){.sm62-hero .sm62-hero__intro{font-size:clamp(15.5px,4.1vw,17px)}}
+@media(max-width:980px) and (orientation:landscape){.sm62-hero .sm62-hero__intro{font-size:clamp(11px,1.45vw,15.99px);line-height:1.2;letter-spacing:-.005em}}

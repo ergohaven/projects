@@ -1,0 +1,413 @@
+/* Opt-in editorial layout, based on the approved Phenom chapter hierarchy.
+   Loaded only by pages that opt in to editorial_layout. */
+.product-story {
+  --editorial-title-size: clamp(2.75rem, 4vw, 4.75rem);
+  --editorial-body-size: clamp(0.95rem, 1.05vw, 1.1rem);
+  --editorial-column-gap: clamp(3rem, 6vw, 7rem);
+  --editorial-row-gap: clamp(1.25rem, 1.75vw, 1.625rem);
+  --editorial-media-gap: clamp(6rem, 7.5vw, 7rem);
+  --editorial-copy-width: 32rem;
+}
+
+/* Authored lines preserve the original wording and its semantic groups.
+   Short nonbreaking groups keep prepositions with the words they introduce. */
+.product-story :is(h1, h2, h3) {
+  text-wrap: balance;
+  hyphens: none;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.product-story :is(p, li, dd) {
+  text-wrap: pretty;
+  hyphens: none;
+}
+
+/* Large display type must still fit the shared 32rem copy column. */
+.product-story .visual-chapter__copy > h2 {
+  font-size: clamp(3.5rem, 6vw, 4.75rem);
+}
+
+.product-story .visual-chapter--split-left .visual-chapter__copy > h2 {
+  font-size: var(--editorial-title-size);
+}
+
+.product-story .product-hero--immersive h1 {
+  max-width: 100%;
+  white-space: normal;
+}
+
+@media (min-width: 681px) and (max-width: 1199px) {
+  html[lang^="ru"] .product-story .product-hero--immersive h1 {
+    font-size: clamp(2.1rem, 3.8vw, 3rem);
+  }
+}
+
+@media (max-width: 680px) {
+  .product-story .product-hero--immersive h1 {
+    font-size: clamp(2.25rem, 10.5vw, 4.75rem);
+  }
+
+  html[lang^="ru"] .product-story .product-hero--immersive h1 {
+    font-size: clamp(1.6rem, 7.2vw, 3rem);
+  }
+}
+
+@media (max-width: 360px) {
+  .product-story #k04-layout-title {
+    font-size: 2rem;
+  }
+}
+
+/* All four editorial chapter types share the same reading order and grid. */
+.product-story :is(.series-showcase__intro, .layout-preview__intro,
+  .detail-sequence__intro, .specs-chapter__header) {
+  display: grid;
+  grid-template-areas: "eyebrow ." "title text";
+  grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 0.65fr);
+  column-gap: var(--editorial-column-gap);
+  row-gap: var(--editorial-row-gap);
+  margin-bottom: var(--editorial-media-gap);
+}
+
+.product-story :is(.series-showcase__intro--untagged,
+  .detail-sequence__intro--untagged, .specs-chapter__header--untagged) {
+  grid-template-areas: "title text";
+  row-gap: 0;
+}
+
+.product-story--phenom .key-layout-chapter__intro--untagged {
+  grid-template-areas: "title text";
+  grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 0.65fr);
+  column-gap: var(--editorial-column-gap);
+  row-gap: 0;
+}
+
+.product-story :is(.series-showcase__intro, .layout-preview__intro,
+  .detail-sequence__intro, .specs-chapter__header) > .eyebrow {
+  grid-area: eyebrow;
+  margin: 0;
+}
+
+.product-story :is(.series-showcase__intro, .layout-preview__intro,
+  .detail-sequence__intro, .specs-chapter__header) > h2 {
+  grid-area: title;
+  align-self: center;
+  max-width: 20ch;
+  margin: 0;
+  font-size: var(--editorial-title-size);
+}
+
+.product-story :is(.series-showcase__intro, .layout-preview__intro,
+  .detail-sequence__intro, .specs-chapter__header) > p:last-child {
+  grid-area: text;
+  align-self: center;
+  justify-self: end;
+  width: 100%;
+  max-width: 35rem;
+  margin: 0;
+  padding: 0;
+  font-size: var(--editorial-body-size);
+  line-height: 1.6;
+}
+
+/* Media-led chapters retain their left/right direction, but not different
+   widths for the number, title and supporting paragraph. */
+.product-story .visual-chapter__copy > :is(.eyebrow, h2, p:not(.eyebrow)) {
+  width: min(100%, var(--editorial-copy-width));
+  max-width: var(--editorial-copy-width);
+  text-align: left;
+}
+
+.product-story .visual-chapter--copy-center .visual-chapter__copy > :is(.eyebrow, h2, p:not(.eyebrow)) {
+  text-align: center;
+}
+
+.product-story .visual-chapter__action {
+  border-radius: 0.3125rem;
+}
+
+/* Preserve full specification wording at narrow card widths. */
+.product-story .specs-chapter__row {
+  grid-template-columns: minmax(7rem, 0.7fr) minmax(0, 1.3fr);
+}
+
+/* Keep each opening statement together, while allowing mobile reflow. */
+.product-story .section-title__line {
+  display: block;
+}
+
+@media (max-width: 400px) {
+  .product-story .specs-chapter__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .product-story--macropad #macropad-designed-for-title {
+    font-size: 2rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .product-story .series-showcase {
+    padding-block: clamp(9.2rem, calc(13.75vw - 1.11rem), 11.18rem);
+  }
+}
+
+@media (min-width: 981px) {
+  .product-story .visual-chapter--split-left {
+    --editorial-edge: max(var(--gutter), calc((100vw - 112rem) / 2));
+    grid-template-columns: minmax(0, 1.5fr) minmax(28rem, 0.8fr);
+  }
+
+  .product-story .visual-chapter--split-left .visual-chapter__copy {
+    padding-right: var(--editorial-edge);
+    padding-bottom: clamp(8rem, calc(8vw + 3rem), 12rem);
+    align-items: flex-end;
+  }
+
+  .product-story .visual-chapter--closing .visual-chapter__copy {
+    padding-bottom: clamp(1.75rem, 4vh, 3.5rem);
+  }
+
+  .product-story .visual-chapter--closing .visual-chapter__copy > :is(h2, p:not(.eyebrow)) {
+    width: auto;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 1199px) {
+  .product-story :is(.series-showcase__intro, .layout-preview__intro,
+    .detail-sequence__intro, .specs-chapter__header) {
+    grid-template-areas: "eyebrow" "title" "text";
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.25rem;
+    margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .product-story :is(.series-showcase__intro, .layout-preview__intro,
+    .detail-sequence__intro, .specs-chapter__header) > p:last-child {
+    justify-self: start;
+    max-width: 36rem;
+  }
+}
+
+@media (max-width: 980px) {
+  .product-story {
+    --editorial-title-size: clamp(2.4rem, 7vw, 4.75rem);
+    --editorial-copy-width: 36rem;
+  }
+
+  .product-story .visual-chapter__copy > h2 {
+    font-size: var(--editorial-title-size);
+    line-height: 1.04;
+  }
+
+  .product-story .visual-chapter__copy > p:not(.eyebrow) {
+    font-size: var(--editorial-body-size);
+    line-height: 1.6;
+  }
+
+  .product-story .visual-chapter__copy > .eyebrow {
+    margin-bottom: 1.25rem;
+  }
+
+  .product-story .visual-chapter__copy > p:not(.eyebrow) {
+    margin-top: 1.25rem;
+  }
+
+  .product-story .visual-chapter--copy-center .visual-chapter__copy > :is(.eyebrow, h2, p:not(.eyebrow)) {
+    text-align: left;
+  }
+}
+
+/* Full original phrases, sized to fit the existing copy columns. */
+html[lang^="ru"] .product-story :is(#k04-modularity-title,
+  #macropad-display-title, #macropad-entropy-title,
+  #macropad-layout-title, #macropad-compact-title) {
+  font-size: clamp(1.85rem, 4vw, 3rem);
+}
+.product-story #macropad-compact-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+@media (max-width: 400px) {
+  html[lang^="en"] .product-story #k04-comfort-title {
+    font-size: 1.85rem;
+  }
+  html[lang^="en"] .product-story #macropad-cta-title {
+    font-size: 2rem;
+  }
+}
+
+html[lang^="ru"] .product-story #macropad-entropy-title {
+  font-size: clamp(1.85rem, 4vw, 2.6rem);
+}
+@media (max-width: 400px) {
+  html[lang^="en"] .product-story #k04-comfort-title {
+    font-size: 1.6rem;
+  }
+  html[lang^="ru"] .product-story #macropad-cta-title {
+    font-size: 1.85rem;
+  }
+}
+
+/* Wrap the label/value pair, never the protected phrase inside either one.
+   The surrounding specification card grid and all type sizes stay unchanged. */
+.product-story .specs-chapter__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+}
+.product-story .specs-chapter__row > dt {
+  flex: 0.7 1 7rem;
+  min-width: min-content;
+}
+.product-story .specs-chapter__row > dd {
+  flex: 1.3 1 10rem;
+  min-width: min-content;
+}
+
+/* Match Phenom's specification table, without the other editorial overrides. */
+#k04-specs .specs-chapter__header > h2 { max-width: 11ch; align-self: start; }
+#k04-specs .specs-chapter__row {
+  display: grid;
+  grid-template-columns: minmax(7.25rem, 0.8fr) minmax(0, 1.2fr);
+  gap: 1rem;
+}
+#k04-specs .specs-chapter__row > dt,
+#k04-specs .specs-chapter__row > dd { min-width: 0; }
+@media (min-width: 1360px) {
+  #k04-specs .specs-chapter__row {
+    grid-template-columns: minmax(6rem, 0.7fr) minmax(0, 1.3fr);
+  }
+}
+@media (max-width: 700px) {
+  #k04-specs .specs-chapter__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}
+
+/* Macropad specifications use the same measured table rhythm as Phenom,
+   while keeping Macropad's own three-part hardware hierarchy. */
+#macropad-specs .specs-chapter__header > h2 {
+  max-width: 11ch;
+  align-self: start;
+}
+
+#macropad-specs .specs-chapter__groups {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+#macropad-specs .specs-chapter__group {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.75rem, 2.5vw, 2.5rem);
+}
+
+#macropad-specs .specs-chapter__group h3 {
+  min-height: 2.7em;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+#macropad-specs .specs-chapter__group dl {
+  margin-top: auto;
+}
+
+#macropad-specs .specs-chapter__row {
+  display: grid;
+  grid-template-columns: minmax(7.25rem, 0.8fr) minmax(0, 1.2fr);
+  align-items: baseline;
+  gap: 1rem;
+}
+
+#macropad-specs .specs-chapter__row > dt,
+#macropad-specs .specs-chapter__row > dd {
+  min-width: 0;
+}
+
+#macropad-specs .specs-chapter__row > dd {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 1360px) {
+  #macropad-specs .specs-chapter__row {
+    grid-template-columns: minmax(6rem, 0.7fr) minmax(0, 1.3fr);
+  }
+}
+
+@media (max-width: 700px) {
+  #macropad-specs .specs-chapter__header {
+    gap: 0.75rem;
+    margin-bottom: 1.75rem;
+  }
+
+  #macropad-specs .specs-chapter__header > h2 {
+    width: 100%;
+    max-width: 18ch;
+    margin-inline: auto;
+    align-self: center;
+    text-align: center;
+  }
+
+  #macropad-specs .specs-chapter__groups {
+    display: block;
+    border: 0;
+  }
+
+  #macropad-specs .specs-chapter__group,
+  #macropad-specs .specs-chapter__group:nth-child(2n) {
+    display: block;
+    padding: 1.25rem 0 0.5rem;
+    border: 0;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  #macropad-specs .specs-chapter__group h3 {
+    min-height: 0;
+    margin: 0 0 0.75rem;
+  }
+
+  #macropad-specs .specs-chapter__row {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.65fr);
+    gap: 1rem;
+    padding-block: 0.8125rem;
+  }
+
+  #macropad-specs .specs-chapter__row > dt {
+    font-size: 0.6875rem;
+    letter-spacing: 0.035em;
+  }
+
+  #macropad-specs .specs-chapter__row > dd {
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+}
+
+/* K:04 layout follows the dedicated Phenom layout-showcase composition on
+   desktop: a single centered heading above the model controls and diagram. */
+@media (min-width: 981px) {
+  .product-story--k04 #k04-layout .layout-preview__intro {
+    display: flex;
+    margin-bottom: 6rem;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .product-story--k04 #k04-layout .layout-preview__intro > .eyebrow,
+  .product-story--k04 #k04-layout .layout-preview__intro > p:last-child {
+    display: none;
+  }
+
+  .product-story--k04 #k04-layout .layout-preview__intro > h2 {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    font-size: clamp(2.5rem, 3.25vw, 4rem);
+    line-height: 1.04;
+    text-align: center;
+  }
+}

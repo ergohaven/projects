@@ -1,0 +1,18 @@
+{{- $layout := hugo.Data.key_layouts.sm62 -}}
+{{- $locale := .Language.Lang -}}
+<div class="sm62-scenario-layout" data-scenario-layout data-style-revision="sm62-outside-examples-v2" role="group" aria-label="{{ if eq $locale "ru" }}Полная раскладка SM62 — пример управления{{ else }}Full SM62 layout — example bindings{{ end }}">
+  {{ range $half := $layout.halves }}
+  <svg viewBox="{{ $half.viewbox }}" role="img" aria-label="{{ if eq $locale "ru" }}{{ if eq $half.side "left" }}Левая{{ else }}Правая{{ end }} половина SM62{{ else }}{{ $half.side }} half of SM62{{ end }}" data-half="{{ $half.side }}" data-source-commit="{{ (index $layout.provenance "keyboard.json").commit }}">
+    {{ range $key := $half.keys }}{{ $legend := index $key.layers "MAIN" }}
+    <g class="sm62-key sm62-key--{{ $legend.kind }}" transform="rotate({{ $key.r }} {{ $key.rx }} {{ $key.ry }})" data-matrix="{{ $key.matrix }}" data-position="{{ $key.position }}" data-keycode="{{ $legend.keycode }}">
+      <rect class="sm62-key__face" x="{{ $key.x }}" y="{{ $key.y }}" width="{{ $key.w }}" height="{{ $key.h }}" rx="{{ mul $key.w 0.10548969762997934 }}" style="stroke-width:{{ mul $key.w 0.0091730435008171 }}"/>
+      {{ $glyphs := index hugo.Data.key_layouts.sm62_phenom_glyphs.glyphs $locale }}
+      {{ $glyph := index $glyphs $legend.keycode }}
+      {{ if isset $glyphs (printf "%s__base" $legend.keycode) }}{{ $glyph = index $glyphs (printf "%s__base" $legend.keycode) }}{{ end }}
+
+      {{ if $glyph.svg }}<g class="sm62-key__glyph" transform="translate({{ $key.cx }} {{ $key.cy }}) scale({{ div $key.w 100.0 }})" data-glyph-source="{{ $glyph.source }}" aria-hidden="true">{{ $glyph.svg | safeHTML }}</g>{{ end }}
+    </g>
+    {{ end }}
+  </svg>
+  {{ end }}
+</div>

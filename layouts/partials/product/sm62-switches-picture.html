@@ -1,0 +1,5 @@
+{{- $image := resources.Get (printf "images/products/sm62/%s" .chapter.image) -}}
+{{- if not $image }}{{ errorf "SM62 switches source missing: %s" .chapter.image }}{{ end -}}
+{{ $mobile := resources.Get "images/products/sm62/mobile-v01/switches-960.webp" }}{{ $mobile2 := resources.Get "images/products/sm62/mobile-v01/switches-1600.webp" }}
+{{ $desktop := $image.Resize "2560x webp q95" }}{{ $native := $image.Resize (printf "%dx webp q95" $image.Width) }}
+<picture><img src="{{ $image.RelPermalink }}" srcset="{{ $mobile.RelPermalink }} 960w, {{ $mobile2.RelPermalink }} 1600w, {{ $desktop.RelPermalink }} {{ $desktop.Width }}w, {{ $native.RelPermalink }} {{ $native.Width }}w" sizes="(max-width:980px) 100vw, max(100vw, 177.78svh)" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="{{ if eq .page.Language.Lang "ru" }}Переключатели Gateron KS-33 Red и Brown в прозрачных корпусах{{ else }}Gateron KS-33 Red and Brown switches in transparent housings{{ end }}" loading="lazy" decoding="async" data-sm62-switch-photo></picture>

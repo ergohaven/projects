@@ -1,0 +1,25 @@
+{{- $ru := eq .Language.Lang "ru" -}}
+<section id="overview" class="sm62-series" aria-labelledby="overview-title">
+  <header class="sm62-series__intro">
+    <h2 id="overview-title" aria-label="{{ .Params.overview.title }}">{{ range .Params.overview.title_lines }}<span aria-hidden="true">{{ . }}</span>{{ end }}</h2>
+    <p>{{ range .Params.overview.intro_lines }}<span>{{ . }}</span>{{ end }}</p>
+  </header>
+  <div class="sm62-features" role="list" aria-label="{{ if $ru }}Четыре особенности SM62{{ else }}Four SM62 features{{ end }}">
+    {{ range $i,$feature := .Params.overview.features }}
+    <article class="sm62-feature" role="listitem">
+      {{ if .image }}
+      {{ $source := resources.Get .image }}
+      {{ $small := $source.Resize (printf "%dx webp q92" (int (math.Min 720 $source.Width))) }}{{ $medium := $source.Resize (printf "%dx webp q94" (int (math.Min 1280 $source.Width))) }}{{ $large := $source.Resize (printf "%dx webp q95" (int (math.Min 2400 $source.Width))) }}
+      <div class="sm62-feature__visual sm62-feature__visual--image">
+        <picture><source type="image/webp" srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $medium.RelPermalink }} {{ $medium.Width }}w, {{ $large.RelPermalink }} {{ $large.Width }}w" sizes="(max-width:430px) 80vw, (max-width:980px) 340px, (max-width:1199px) 44vw, 22vw"><img src="{{ $source.RelPermalink }}" width="{{ $source.Width }}" height="{{ $source.Height }}" alt="{{ .image_alt }}" loading="lazy" decoding="async"></picture>
+      </div>
+      {{ else }}
+      <div class="sm62-feature__visual" role="img" aria-label="{{ if $ru }}Место для фото SM62 — {{ else }}SM62 photograph placeholder — {{ end }}{{ .title }}">
+        <span class="sm62-feature__placeholder" aria-hidden="true"><strong>{{ if .image_pending }}{{ if $ru }}Ожидается рендер{{ else }}Render pending{{ end }}{{ else }}{{ if $ru }}Фотография ещё не добавлена{{ else }}Photograph not added yet{{ end }}{{ end }}</strong><span>{{ if .image_pending }}3:4{{ else }}{{ if $ru }}Изображение продукта{{ else }}Product image{{ end }} / {{ .title }}{{ end }}</span></span>
+      </div>
+      {{ end }}
+      <div class="sm62-feature__caption"><span class="sm62-feature__index" aria-hidden="true">0{{ add $i 1 }}</span><div class="sm62-feature__copy"><h3>{{ .title }}</h3><ul>{{ range .traits }}<li>{{ . }}</li>{{ end }}</ul></div></div>
+    </article>
+    {{ end }}
+  </div>
+</section>

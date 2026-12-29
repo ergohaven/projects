@@ -1,0 +1,45 @@
+{{- $title := resources.Get "fonts/phenom/zen-kaku-gothic-new-700-latin.woff2" -}}
+{{- $digits := resources.Get "fonts/sm62/title-review-v01/spacegrotesk-600-62.ttf" -}}
+{{- $latin := resources.Get "fonts/phenom/zen-kaku-gothic-new-400-latin.woff2" -}}
+{{- $cyrillic := resources.Get "fonts/phenom/zen-kaku-gothic-new-400-cyrillic.woff2" -}}
+<link rel="preload" href="{{ $title.RelPermalink }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ $digits.RelPermalink }}" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="{{ $latin.RelPermalink }}" as="font" type="font/woff2" crossorigin>
+{{ if eq .Language.Lang "ru" }}<link rel="preload" href="{{ $cyrillic.RelPermalink }}" as="font" type="font/woff2" crossorigin>{{ end }}
+<style>
+@font-face{font-family:"SM62 Hero Title";font-style:normal;font-weight:700;font-display:block;src:url("{{ $title.RelPermalink }}") format("woff2");unicode-range:U+0000-00FF}
+@font-face{font-family:"SM62 digits spacegrotesk";font-style:normal;font-weight:600;font-display:block;src:url("{{ $digits.RelPermalink }}") format("truetype");unicode-range:U+0032,U+0036}
+@font-face{font-family:"SM62 Phenom Hero";font-style:normal;font-weight:400;font-display:swap;src:url("{{ $latin.RelPermalink }}") format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"SM62 Phenom Hero";font-style:normal;font-weight:400;font-display:swap;src:url("{{ $cyrillic.RelPermalink }}") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+html[data-sm62-hero-ready="pending"] .sm62-hero__identity{visibility:hidden}
+.sm62-hero #product-title{font-family:"SM62 Hero Title","Zen Kaku Gothic New",ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+html[data-sm62-hero-ready="fallback"] .sm62-hero #product-title,html[data-sm62-hero-ready="fallback"] .sm62-hero #product-title .sm62-title-final-digits,html[data-sm62-hero-ready="fallback"] .sm62-hero .sm62-hero__intro{font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+</style>
+<script>
+(() => {
+  const root = document.documentElement;
+  if (!document.fonts || !document.fonts.load) return;
+  root.dataset.sm62HeroReady = 'pending';
+  let registered = false, fontsSettled = false, valid = false, released = false;
+  const release = fallback => {
+    if (released) return;
+    released = true;
+    clearTimeout(deadline);
+    root.dataset.sm62HeroReady = fallback ? 'fallback' : 'ready';
+    dispatchEvent(new Event('sm62-hero-ready'));
+  };
+  const tryRelease = () => { if (registered && fontsSettled) release(!valid); };
+  // Scoped fail-open: a failed font or motion script must not strand hero copy.
+  const deadline = setTimeout(() => release(!valid), 5000);
+  window.sm62HeroBootstrap = { registered() { registered = true; tryRelease(); } };
+  Promise.allSettled([
+    document.fonts.load('700 16px "SM62 Hero Title"', 'SPACE MISSION'),
+    document.fonts.load('600 16px "SM62 digits spacegrotesk"', '62'),
+    document.fonts.load('400 16px "SM62 Phenom Hero"', {{ delimit .Params.hero_text_lines " " | jsonify | safeJS }})
+  ]).then(results => {
+    fontsSettled = true;
+    valid = results.every(result => result.status === 'fulfilled' && result.value.length > 0);
+    tryRelease();
+  });
+})();
+</script>
