@@ -60,7 +60,8 @@ def check(root, base_url, *, include_sm62=False):
             assert canonicals == [base_url + prefix + (slug or "phenom") + "/"], f"wrong canonical: {relative}"
         if slug:
             alternates = {a.get("hreflang"): a.get("href") for t, a in page.tags if t == "link" and a.get("rel") == "alternate"}
-            assert alternates == {"en": base_url + slug + "/", "ru": base_url + "ru/" + slug + "/", "x-default": base_url + slug + "/"}, f"wrong hreflang: {relative}"
+            english = "https://projects.eh.industries/sm62/" if slug == "sm62" and language == "ru" else base_url + slug + "/"
+            assert alternates == {"en": english, "ru": base_url + "ru/" + slug + "/", "x-default": base_url + slug + "/"}, f"wrong hreflang: {relative}"
         if relative == prefix + "index.html":
             assert any(t == "meta" and a.get("http-equiv", "").lower() == "refresh" and
                        a.get("content", "").endswith("url=" + url_prefix + prefix + "phenom/")
@@ -72,7 +73,10 @@ def check(root, base_url, *, include_sm62=False):
             if tag == "meta" and attrs.get("property") in ("og:url", "og:image"):
                 urls.append(attrs.get("content", ""))
             for url in urls:
-                assert not re.search(r"projects\.eh\.(works|industries)", url), f"old publication domain: {url}"
+                alternate_sm62_en = (slug == "sm62" and language == "ru" and tag == "link" and
+                                     attrs.get("rel") == "alternate" and attrs.get("hreflang") == "en" and
+                                     url == "https://projects.eh.industries/sm62/")
+                assert alternate_sm62_en or not re.search(r"projects\.eh\.(works|industries)", url), f"old publication domain: {url}"
                 assert not re.search(r"/(k04|macropad)/", url), f"draft navigation: {url}"
                 if local(url, document):
                     references += 1

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>window.sm62ReducedMotion = matchMedia('(max-width:980px) and (prefers-reduced-motion: reduce)');</script>
-{{ $alternate := printf "%ssm62/" site.Params.alternateBaseURL }}
+{{ $alternate := site.Params.sm62AlternateURL | default (printf "%ssm62/" site.Params.alternateBaseURL) }}
 {{ if hugo.IsServer }}{{ with index .Translations 0 }}{{ $alternate = .RelPermalink }}{{ else }}{{ $alternate = "" }}{{ end }}{{ end }}
 <script>
 (() => {

@@ -29,7 +29,7 @@
 {{ $pageTitle := .Params.meta_title | default .Title }}
 {{ $description := .Params.description | default site.Home.Params.description }}
 {{ $alternatePath := strings.TrimPrefix "/" (.Params.alternate_path | default "") }}
-{{ $alternateURL := printf "%s%s" site.Params.alternateBaseURL $alternatePath }}
+{{ $alternateURL := site.Params.sm62AlternateURL | default (printf "%s%s" site.Params.alternateBaseURL $alternatePath) }}
 
 <title>{{ $pageTitle }}</title>
 <meta name="description" content="{{ $description }}">

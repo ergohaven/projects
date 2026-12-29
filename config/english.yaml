@@ -2,3 +2,5 @@ baseURL: https://projects.eh.industries/
 defaultContentLanguage: en
 disableLanguages:
   - ru
+params:
+  sm62AlternateURL: https://ergohaven.github.io/projects/ru/sm62/

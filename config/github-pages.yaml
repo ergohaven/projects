@@ -12,3 +12,4 @@ languages:
     params:
       localeDomain: https://ergohaven.github.io/projects/ru/
       alternateBaseURL: https://ergohaven.github.io/projects/
+      sm62AlternateURL: https://projects.eh.industries/sm62/
